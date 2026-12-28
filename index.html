@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Stay finder</title>
-<meta name="claude:search" content="A phone-sized app for comparing places to stay in Malaysia. Search by name, filter by nightly price, rating and type, see prices and review scores from several travel sites side by side, and browse current and upcoming discounts. Pick dates, shortlist places, open each booking site on those dates and record what is available. Sunset header with stilt houses over the sea. Also: hotel comparison, accommodation finder, trip planner.">
+<meta name="claude:search" content="A phone-sized app for comparing places to stay in any country. Pick a country and filter by city, search by name, filter by nightly price, rating and type, see prices and review scores from several travel sites side by side, and browse current and upcoming discounts. Pick dates, shortlist places, open each booking site on those dates and record what is available. Illustrated header that changes with the country, such as stilt houses at sunset or Machu Picchu. Also: hotel comparison, accommodation finder, trip planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&display=swap">
 <style>
@@ -20,7 +20,7 @@ label{display:block;font-size:14px;font-weight:600}label>select,label>input{marg
 header{position:relative;color:#3a1408;background:#ffb066;padding:20px 0 118px;overflow:hidden}
 header>svg{position:absolute;inset:0;width:100%;height:100%}header .in{position:relative}
 .top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:12px;max-width:640px}
-.top2 input,.top2 select{background:#fff;color:#12292d;border:0;font-weight:600;color-scheme:light}.wide{grid-column:1/-1}
+.top2 input,.top2 select{background:#fff;color:#12292d;border:0;font-weight:600;color-scheme:light}.wide{grid-column:1/-1}#other{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px}
 main{padding-top:20px}
 .pick{background:var(--sun);color:#3a1408;border-radius:14px;padding:16px 18px}.pick b{display:block;font-size:38px;line-height:1.08;font-weight:900}.pick p+p{margin-top:4px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -55,22 +55,24 @@ nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:14p
 <path fill="url(#s)" d="M0 0h800v420H0z"/><circle cx="330" cy="334" r="40" fill="#fff3cf"/>
 <path fill="#e98e5e" d="M0 344q80-22 170-12 90-20 200 4 120-18 220 0 110-18 210-4v24H0z"/>
 <path fill="url(#w)" d="M0 350h800v70H0z"/><path fill="#fff3cf" d="M300 356h62v3h-62zM312 366h40v3h-40zM288 377h78v2h-78z"/>
-<g id="hut"><path fill="#4a1d12" d="M424 372h4v34h-4zM448 372h4v34h-4zM474 372h4v34h-4zM500 372h4v34h-4z"/><path fill="#7b3420" d="M426 338h76v32h-76z"/><path fill="#5d2616" d="M476 338h26v32h-26z"/><path fill="#3a1408" d="M414 340l22-26h56l22 26z"/><path fill="#c65a2e" d="M414 340l22-26h30l-10 26z"/><path fill="#ffd166" d="M436 347h13v13h-13zM455 347h13v13h-13zM483 347h12v13h-12z"/><path fill="#4a1d12" d="M416 368h96v5h-96z"/></g>
+<g id="sc-MY"><g id="hut"><path fill="#4a1d12" d="M424 372h4v34h-4zM448 372h4v34h-4zM474 372h4v34h-4zM500 372h4v34h-4z"/><path fill="#7b3420" d="M426 338h76v32h-76z"/><path fill="#5d2616" d="M476 338h26v32h-26z"/><path fill="#3a1408" d="M414 340l22-26h56l22 26z"/><path fill="#c65a2e" d="M414 340l22-26h30l-10 26z"/><path fill="#ffd166" d="M436 347h13v13h-13zM455 347h13v13h-13zM483 347h12v13h-12z"/><path fill="#4a1d12" d="M416 368h96v5h-96z"/></g>
 <use href="#hut" x="112" y="6"/><use href="#hut" transform="translate(362 116) scale(.7)"/>
 <path fill="#4a1d12" d="M504 372h40v4h-40zM506 376h3v28h-3zM534 376h3v28h-3z"/>
-<path d="M210 398q8-26 2-62" stroke="#3a1408" stroke-width="6" fill="none"/><path fill="#1c5a46" d="M212 336q-30-18-46 8 24-10 46-8zM212 336q-14-30-42-22 28 4 42 22zM212 336q8-30 38-24-28 4-38 24zM212 336q32-14 46 12-22-14-46-12zM212 336q6 16-6 34-6-20 6-34z"/><path fill="#0a5059" d="M150 420q20-28 62-28t66 28z"/></svg>
+<path d="M210 398q8-26 2-62" stroke="#3a1408" stroke-width="6" fill="none"/><path fill="#1c5a46" d="M212 336q-30-18-46 8 24-10 46-8zM212 336q-14-30-42-22 28 4 42 22zM212 336q8-30 38-24-28 4-38 24zM212 336q32-14 46 12-22-14-46-12zM212 336q6 16-6 34-6-20 6-34z"/><path fill="#0a5059" d="M150 420q20-28 62-28t66 28z"/></g>
+<g id="sc-PE" hidden><g transform="translate(0 210) scale(1 .5)"><path fill="#5f8f72" d="M330 420q40-70 74-150 26-66 48-92 14-12 26 6 26 50 44 106 20 46 60 70 40 24 90 60z"/><path fill="#3f6f57" d="M452 178q14-12 26 6 26 50 44 106 20 46 60 70 40 24 90 60H500q-14-60-30-110-16-60-18-132z"/><path fill="#5f8f72" d="M196 420q40-52 70-96 16-20 30 0 30 50 66 96z"/></g><path fill="#7fae7c" d="M160 420v-22q60-26 130-22t150 0 160 8 200 4v32z"/><path fill="#c9b48e" d="M282 392h34v-16h14v-10h26v10h16v-6h30v22h20v-14h34v14h22v10H282z"/><path fill="#8d7857" d="M300 384h8v8h-8zM338 372h7v9h-7zM384 377h7v9h-7zM434 384h8v8h-8z"/><path fill="#a08a66" d="M262 404h240v4H262zM248 412h272v4H248z"/></g>
+<g id="sc-any" hidden><path fill="#5d2616" d="M330 420v-78h44v78zM430 420V318h40v102zM520 420v-66h52v66zM610 420v-90h40v90z"/><path fill="#7b3420" d="M374 420v-56h56v56zM470 420v-48h50v48zM572 420v-52h38v52z"/><path fill="#c65a2e" d="M324 342l28-22 28 22zM368 364l34-20 34 20zM424 318l26-34 26 34zM464 372l31-18 31 18zM514 354l32-24 32 24zM566 368l25-16 25 16zM604 330l26-26 26 26z"/><path fill="#ffd166" d="M340 352h10v13h-10zM356 352h10v13h-10zM340 376h10v13h-10zM384 376h11v13h-11zM408 376h11v13h-11zM444 332h12v15h-12zM444 360h12v15h-12zM480 382h10v12h-10zM500 382h10v12h-10zM530 366h11v14h-11zM552 366h11v14h-11zM584 380h12v12h-12zM624 344h12v15h-12zM624 372h12v15h-12z"/></g></svg>
 <div class="in"><h1>Stay finder</h1><div class="top2">
-<label for="city" class="wide">Where in Malaysia<select id="city"></select></label>
+<label for="cc">Country<select id="cc"></select></label><label for="city">City<select id="city"></select></label><form id="other" class="wide" hidden><input id="oc" autocomplete="off" placeholder="Name of the town or area" aria-label="Another town or area"><button class="go">Use</button></form>
 <label for="din">Check in<input type="date" id="din"></label><label for="dout">Check out<input type="date" id="dout"></label></div></div></header>
 <main class="in"><div id="prog" role="status" hidden></div>
-<section id="v-compare"><div id="pick"></div>
-<label for="q" style="margin-top:16px">Search by name<input id="q" type="search" autocomplete="off" placeholder="Hilton, Jesselton, Sutera"></label>
+<section id="v-compare"><div class="chips" id="towns" style="margin:0 -3px 12px"></div><div id="pick"></div>
+<label for="q" style="margin-top:16px">Search by name<input id="q" type="search" autocomplete="off" placeholder="Hotel, area or town"></label>
 <div class="three" style="margin-top:12px"><label for="lo">Min a night<input id="lo" inputmode="numeric" placeholder="Any"></label><label for="hi">Max a night<input id="hi" inputmode="numeric" placeholder="Any"></label><label for="mr">Rating<select id="mr"><option value="0">Any</option><option value="7">7 up</option><option value="8">8 up</option><option value="8.5">8.5 up</option><option value="9">9 up</option></select></label></div>
 <div class="chips" id="chips"></div>
-<div class="two"><label for="sort">Sort by<select id="sort"><option value="value">Best value</option><option value="price">Cheapest</option><option value="rate">Highest rated</option></select></label><label for="cur">Show prices in<select id="cur"><option value="GBP">Pounds (£)</option><option value="MYR">Ringgit (RM)</option></select></label></div>
+<div class="two"><label for="sort">Sort by<select id="sort"><option value="value">Best value</option><option value="price">Cheapest</option><option value="rate">Highest rated</option></select></label><label for="cur">Show prices in<select id="cur"></select></label></div>
 <button class="go" data-go style="margin-top:12px">Refresh prices, reviews and offers</button>
 <p class="soft" id="count" style="margin-top:12px"></p><div class="list" id="list"></div>
-<div class="foot"><p>The nightly figure is the middle of the lowest rates each site advertises, so one teaser price can’t skew it. It is a guide, not a quote for your dates. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p>Converted at £1 = RM5.32 = US$1.28 on 28 December 2026. Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
+<div class="foot"><p>The nightly figure is the middle of the lowest rates each site advertises, so one teaser price can’t skew it. It is a guide, not a quote for your dates. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p><span id="fxn"></span> Town lists use GeoNames data (CC BY 4.0). Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
 <section id="v-offers" hidden><h2>Discounts</h2><p class="soft" id="ohead" style="margin:6px 0 4px"></p><div class="list" id="offs"></div><button class="go" data-off style="margin-top:20px">Search for new discounts</button></section>
 <section id="v-plan" hidden><h2>Plan your stay</h2><div class="cols"><form class="plan" id="pf">
 <div class="chips" id="lens" style="margin:0 -3px"></div>
@@ -89,12 +91,259 @@ const link=(u,h,c='row')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel=
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 
 // ---- money: everything is stored in pounds
-const FX={GBP:1,USD:1.2777,MYR:5.3236},gbp=(n,c)=>n/FX[c];
-const show=n=>cur==='MYR'?'RM'+Math.round(n*FX.MYR).toLocaleString('en-GB'):'£'+Math.round(n).toLocaleString('en-GB');
+const FX={GBP:1,USD:1.2759,EUR:1.1956,MYR:5.3218,PEN:4.4674,AUD:1.9625,NZD:2.3753,CAD:1.8336,JPY:207.573,THB:43.402,SGD:1.66,IDR:23555.32,VND:33164.59,PHP:82.261,INR:119.3518,CNY:8.528,HKD:9.999,TWD:42.248,KRW:1706.3,AED:4.6855,TRY:65.8972,ZAR:22.7705,EGP:68.8577,MAD:13.094,KES:165.64,BRL:7.2537,ARS:2081.3345,CLP:1298.39,COP:4360.5,MXN:25.3837,CHF:1.1038,SEK:13.4118,NOK:12.685,DKK:8.94,PLN:5.3001,CZK:29.3337,HUF:437.23,ISK:162.53,LKR:426.07},gbp=(n,c)=>n/FX[c];
+const LOC={AT:'EUR',BE:'EUR',HR:'EUR',CY:'EUR',EE:'EUR',FI:'EUR',FR:'EUR',DE:'EUR',GR:'EUR',IE:'EUR',IT:'EUR',LV:'EUR',LT:'EUR',LU:'EUR',MT:'EUR',NL:'EUR',PT:'EUR',SK:'EUR',SI:'EUR',ES:'EUR',LI:'CHF',EC:'USD',SV:'USD',PR:'USD',...Object.fromEntries(Object.keys(FX).filter(c=>c!=='EUR').map(c=>[c.slice(0,2),c]))};
+const SY={MYR:'RM',PEN:'S/'},sym=c=>SY[c]||new Intl.NumberFormat('en-GB',{style:'currency',currency:c,maximumFractionDigits:0}).format(0).replace(/[\d\s]/g,'');
+const show=n=>{const y=sym(cur);return y+(/[A-Z]{3}$/.test(y)?' ':'')+Math.round(n*FX[cur]).toLocaleString('en-GB')};
 
 // ---- starting data, read from search results on the date in C
-const C='2026-12-28',CITIES=['Kota Kinabalu','Kundasang and Kinabalu Park','Sandakan','Semporna','Kuala Lumpur','Penang','Langkawi','Kuching','Melaka','Johor Bahru','Ipoh','Cameron Highlands','Desaru','Tioman Island'];
-const TA='https://www.tripadvisor.com/Hotel_Review-g298307-',KY='https://www.kayak.com.my/Kota-Kinabalu-Hotels-',MO='https://www.momondo.com/hotels/kota-kinabalu/',BK='https://www.booking.com/hotel/my/',HC='https://www.hotelscombined.com/Hotel/',PH='https://en.planetofhotels.com/malaysia/kota-kinabalu/',TE='-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Sabah.html';
+const C='2026-12-28',CT=Object.fromEntries(`AF|Kabul,Kandahār,Mazār-e Sharīf,Herāt,Jalālābād,Kunduz,Ghazni,Balkh,Baghlān,Gardez,Khōst,Maymana,Khanabad,Bāzārak
+AX|Mariehamn,Jomala,Finström,Lemland,Saltvik,Hammarland,Sund,Eckerö,Föglö,Brändö,Geta,Vårdö,Kumlinge,Kökar
+AL|Tirana,Durrës,Elbasan,Vlorë,Shkodër,Pogradec,Patos,Korçë,Fier,Berat,Lushnjë,Kavajë,Laç,Gjirokastër
+DZ|Algiers,Boumerdas,Oran,Tébessa,Constantine,Biskra,Sétif,Batna,Bab Ezzouar,Annaba,Sidi Bel Abbès,Blida,Tiaret,Chlef
+AS|Pago Pago,Tāfuna,Leone,Faleniu,Aūa,Mapusagafou,Fagatogo,Vaitogi,Malaeimi,Vailoatai,Ofu,Taulaga,Faleāsao
+AD|Andorra la Vella,les Escaldes,Encamp,Sant Julià de Lòria,la Massana,Canillo,Ordino,Pas de la Casa,Arinsal,El Tarter
+AO|Luanda,N’dalatando,Huambo,Lobito,Benguela,Cuito,Lubango,Malanje,Namibe,Soio,Cabinda,Uíge,Saurimo,Sumbe
+AI|The Valley,Blowing Point Village,Sandy Ground Village,West End Village,The Quarter,Farrington,Stoney Ground,South Hill Village,North Side,North Hill Village,Island Harbour,George Hill,East End Village,Sandy Hill
+AQ|McMurdo Station
+AG|Saint John’s,All Saints,Piggotts,Liberta,Bolands,Potters Village,Codrington,Parham,Falmouth
+AR|Buenos Aires,Mendoza,Bariloche,El Calafate,Puerto Iguazu,Salta,Ushuaia,El Chalten,Córdoba,Rosario,San Miguel de Tucumán,La Plata,Mar del Plata,Santa Fe
+AM|Yerevan,Gyumri,Vanadzor,Vagharshapat,Hrazdan,Abovyan,Kapan,Ararat,Armavir,Step’anavan,Gavarr,Artashat,Goris,Masis
+AW|Oranjestad,Tanki Leendert,San Nicolas,Santa Cruz,Paradera,Savaneta
+AU|Sydney,Melbourne,Brisbane,Cairns,Perth,Gold Coast,Adelaide,Hobart,Uluru,Canberra,Newcastle,Wollongong,Logan City,Geelong,Townsville
+AT|Vienna,Salzburg,Innsbruck,Hallstatt,Graz,Linz,Klagenfurt am Wörthersee,Villach,Dornbirn,Wiener Neustadt,Steyr
+AZ|Baku,Ganja,Sumqayıt,Lankaran,Yevlakh,Mingelchaur,Saatlı,Qaraçuxur,Şirvan,Bakıxanov,Nakhchivan,Sheki,Xankandi,Bilajari
+BS|Nassau,Lucaya,Freeport,West End,Cooper’s Town,San Andros,George Town,Marsh Harbour,High Rock,Andros Town,Clarence Town,Dunmore Town,Spanish Wells,Arthur’s Town
+BH|Manama,Al Muharraq,Ar Rifā‘,Dār Kulayb,Madīnat Ḩamad,Madīnat ‘Īsá,Sitrah,Jidd Ḩafş,Al Ḩadd
+BD|Dhaka,Chittagong,Khulna,Rājshāhi,Comilla,Shibganj,Natore,Rangpur,Tungi,Narsingdi,Bagerhat,Cox’s Bāzār,Jessore,Nāgarpur
+BB|Bridgetown,Speightstown,Oistins,Bathsheba,Holetown,Crane,Greenland,Welchman Hall,Four Cross Roads,Checker Hall
+BY|Minsk,Homyel',Mahilyow,Vitebsk,Hrodna,Brest,Babruysk,Baranovichi,Barysaw,Pinsk,Orsha,Mazyr,Salihorsk,Maladzyechna
+BE|Brussels,Antwerpen,Gent,Charleroi,Liège,Brugge,Namur,Leuven,Mons,Deurne,Aalst,Mechelen,La Louvière,Kortrijk
+BZ|Belize City,San Ignacio,Orange Walk,Belmopan,Dangriga,Corozal,San Pedro,Benque Viejo el Carmen,Punta Gorda,Placencia,Shipyard,Valley of Peace
+BJ|Cotonou,Abomey-Calavi,Djougou,Porto-Novo,Parakou,Bohicon,Kandi,Lokossa,Ouidah,Abomey,Natitingou,Savé,Nikki,Dogbo
+BM|Saint George,Hamilton
+BT|Thimphu,Punākha,Tsirang,Phuntsholing,Pemagatshel,Sarpang,Wangdue Phodrang,Samdrup Jongkhar,Samtse,Jakar,Pajo,Trashi Yangtse,Mongar,Tsimasham
+BO|La Paz,Uyuni,Copacabana,Sucre,Santa Cruz de la Sierra,Cochabamba,Oruro,Tarija,Potosí,Sacaba,Montero,Quillacollo
+BA|Sarajevo,Banja Luka,Zenica,Tuzla,Mostar,Bihać,Bugojno,Brčko,Bijeljina,Prijedor,Trebinje,Travnik,Doboj,Cazin
+BW|Gaborone,Francistown,Molepolole,Selebi-Phikwe,Maun,Serowe,Kanye,Mahalapye,Mogoditshane,Mochudi,Lobatse,Palapye,Ramotswa,Thamaga
+BR|Rio de Janeiro,Sao Paulo,Salvador,Foz do Iguacu,Florianopolis,Paraty,Manaus,Fortaleza,Belo Horizonte,Brasília,Curitiba,Recife,Belém
+VG|Road Town
+BN|Bandar Seri Begawan,Kuala Belait,Seria,Tutong,Kapok,Bangar,Mentiri
+BG|Sofia,Plovdiv,Varna,Burgas,Ruse,Stara Zagora,Pleven,Sliven,Dobrich,Shumen,Pernik,Yambol,Haskovo,Pazardzhik
+BF|Ouagadougou,Bobo-Dioulasso,Koudougou,Ouahigouya,Banfora,Dédougou,Kaya,Dori,Tenkodogo,Réo,Houndé,Fada N'gourma,Koupéla,Kombissiri
+BI|Bujumbura,Muyinga,Gitega,Ruyigi,Ngozi,Rutana,Bururi,Makamba,Kayanza,Muramvya,Cibitoke,Bubanza,Karuzi,Cankuzo
+KH|Siem Reap,Phnom Penh,Sihanoukville,Kampot,Takeo,Battambang,Paoy Paet,Kampong Chhnang,Kampong Cham,Pursat
+CM|Douala,Yaoundé,Garoua,Kousséri,Bamenda,Maroua,Bafoussam,Mokolo,Ngaoundéré,Bertoua,Edéa,Loum,Kumba,Nkongsamba
+CA|Toronto,Vancouver,Montreal,Banff,Quebec City,Niagara Falls,Whistler,Victoria,Calgary,Ottawa,Edmonton,Mississauga,North York,Winnipeg
+CV|Praia,Mindelo,Santa Maria,Cova Figueira,Santa Cruz,Pedra Badejo,São Filipe,Assomada,Tarrafal,Espargos,Porto Novo,Calheta,Ribeira Brava,Tarrafal de São Nicolau
+BQ|Kralendijk,Dorp Antriol,Upper Hell's Gate,Dorp Rincón,Dorp Tera Kora,Oranjestad,The Bottom
+KY|George Town,West Bay,Bodden Town,East End,North Side,Little Cayman
+CF|Bangui,Bimbo,Mbaïki,Berbérati,Kaga Bandoro,Bozoum,Carnot,Sibut,Bambari,Bria,Bouar,Bossangoa,Nola,Bangassou
+TD|N'Djamena,Moundou,Sarh,Abéché,Kelo,Koumra,Pala,Am Timan,Bongor,Mongo,Doba,Ati,Fada,Laï
+CL|Santiago,San Pedro de Atacama,Valparaiso,Puerto Natales,Easter Island,Punta Arenas,Puente Alto,Antofagasta,Viña del Mar,Talcahuano,San Bernardo,Temuco
+CN|Beijing,Shanghai,Xi'an,Guilin,Chengdu,Hangzhou,Guangzhou,Lijiang,Zhangjiajie,Tianjin,Shenzhen,Wuhan,Dongguan,Chongqing,Nanjing
+CX|Flying Fish Cove
+CC|West Island
+CO|Bogota,Cartagena,Medellin,Santa Marta,Salento,Cali,Barranquilla,Cúcuta,Bucaramanga,Pereira,Ibagué,Bello
+KM|Moroni,Moutsamoudou,Fomboni,Domoni,Tsimbeo,Adda-Douéni,Sima,Ouani,Mirontsi,Koni-Djodjo,Moya,Mbéni,Mitsamiouli,Chandra
+CG|Brazzaville,Pointe-Noire,Dolisie,Kayes,Owando,Ouésso,Loandjili,Madingou,Gamboma,Impfondo,Sibiti,Mossendjo,Kinkala,Makoua
+CD|Kinshasa,Lubumbashi,Mbuji-Mayi,Kisangani,Masina,Kananga,Likasi,Kolwezi,Tshikapa,Beni,Bukavu,Mwene-Ditu,Kikwit,Mbandaka
+CK|Avarua
+CR|San Jose,La Fortuna,Tamarindo,Manuel Antonio,Monteverde,Puerto Viejo,Limón,San Francisco,Alajuela,Liberia,Paraíso,Puntarenas
+CI|Abidjan,Abobo,Bouaké,Daloa,San-Pédro,Yamoussoukro,Korhogo,Man,Divo,Gagnoa,Abengourou,Anyama,Agboville,Grand-Bassam
+HR|Dubrovnik,Split,Zagreb,Hvar,Zadar,Rijeka,Osijek,Slavonski Brod,Pula,Sesvete,Karlovac
+CU|Havana,Santiago de Cuba,Camagüey,Holguín,Guantánamo,Santa Clara,Arroyo Naranjo,Las Tunas,Bayamo,Pinar del Río,Cienfuegos,San Miguel del Padrón,Matanzas,Ciego de Ávila
+CW|Willemstad,Sint Michiel Liber,Barber,Dorp Soto
+CY|Nicosia,Limassol,Larnaca,Stróvolos,Famagusta,Paphos,Kyrenia,Protaras,Pérgamos,Mórfou,Aradíppou,Paralímni,Geroskipou,Léfka
+CZ|Prague,Brno,Ostrava,Pilsen,Olomouc,Liberec,České Budějovice,Hradec Králové,Ústí nad Labem,Pardubice,Havířov,Zlín,Kladno,Most
+DK|Copenhagen,Århus,Odense,Aalborg,Frederiksberg,Esbjerg,Horsens,Randers,Kolding,Vejle,Hvidovre,Greve,Herning,Roskilde
+DJ|Djibouti,'Ali Sabieh,Tadjourah,Obock,Dikhil,Arta,Holhol,Goubétto,Dorra,Gâlâfi,Loyada,Alaïli Ḏaḏḏa‘
+DM|Roseau,Portsmouth,Marigot,Berekua,Mahaut,Saint Joseph,Wesley,Soufrière,Salisbury,Castle Bruce,La Plaine,Pointe Michel,Woodford Hill,Calibishie
+DO|Santo Domingo,Santiago de los Caballeros,Santo Domingo Oeste,Santo Domingo Este,San Pedro de Macorís,La Romana,San Cristóbal,Puerto Plata,San Francisco de Macorís,Salvaleón de Higüey,Concepción de La Vega,Punta Cana,Santa Cruz de Barahona,Bonao
+EC|Quito,Guayaquil,Cuenca,Banos,Galapagos Islands,Otavalo,Santo Domingo de los Colorados,Machala,Manta,Portoviejo,Eloy Alfaro,Esmeraldas
+EG|Cairo,Luxor,Aswan,Hurghada,Sharm el-Sheikh,Alexandria,Dahab,Giza,Port Said,Suez,Al Maḩallah al Kubrá,Asyūţ,Al Manşūrah
+SV|San Salvador,Soyapango,Santa Ana,San Miguel,Mejicanos,Santa Tecla,Apopa,Delgado,Sonsonate,San Marcos,Usulután,Cojutepeque,Cuscatancingo,San Vicente
+GQ|Bata,Malabo,Ebebiyin,Aconibe,Añisoc,Luba,Evinayong,Mongomo,Mikomeseng,Rebola,Cogo,San Antonio de Palé,Mbini,Nsok
+ER|Asmara,Keren,Massawa,Assab,Mendefera,Barentu,Adi Keyh,Edd,Dek’emhāre,Ak’ordat,Mai-Mne
+EE|Tallinn,Tartu,Narva,Kohtla-Järve,Pärnu,Viljandi,Rakvere,Sillamäe,Maardu,Kuressaare,Võru,Valga,Haapsalu,Jõhvi
+SZ|Manzini,Mbabane,Big Bend,Malkerns,Nhlangano,Mhlume,Hluti,Siteki,Piggs Peak,Lobamba,Vuvulane,Kwaluseni,Bhunya,Mhlambanyatsi
+ET|Addis Ababa,Dire Dawa,Mek'ele,Nazrēt,Bahir Dar,Gondar,Desē,Hawassa,Jimma,Bishoftu,Kombolcha,Harar,Sodo,Shashemenē
+FK|Stanley
+FO|Tórshavn,Klaksvík,Hoyvík,Argir,Vágur,Fuglafjørður,Vestmanna,Tvøroyri,Sørvágur,Kollafjørður,Miðvágur,Sandavágur,Hvalba,Eiði
+FJ|Suva,Lautoka,Nadi,Labasa,Ba,Levuka,Ahau,Tubou
+FI|Helsinki,Espoo,Tampere,Vantaa,Turku,Oulu,Lahti,Kuopio,Jyväskylä,Pori,Lappeenranta,Vaasa,Kotka,Joensuu
+FR|Paris,Nice,Lyon,Bordeaux,Marseille,Strasbourg,Chamonix,Annecy,Avignon,Cannes,Toulouse,Nantes,Montpellier,Lille,Rennes,Reims
+GF|Cayenne,Matoury,Saint-Laurent-du-Maroni,Kourou,Rémire-Montjoly,Macouria,Mana,Apatou,Grand-Santi,Sinnamary,Saint-Georges,Roura,Iracoubo,Camopi
+PF|Faaa,Papeete,Punaauia,Pirae,Mahina,Paea,Papao,Arue,Afaahiti,Vaitape,Otutara,Paopao,Taunoa,Haapiti
+TF|Port-aux-Français
+GA|Libreville,Port-Gentil,Franceville,Oyem,Moanda,Mouila,Lambaréné,Tchibanga,Koulamoutou,Makokou,Bitam,Gamba,Mounana,Ntoum
+GM|Serekunda,Brikama,Bakau,Banjul,Farafenni,Lamin,Sukuta,Basse Santa Su,Gunjur,Soma,Sabi,Bansang,Abuko,Essau
+GE|Tbilisi,Kutaisi,Batumi,Sokhumi,Zugdidi,Rustavi,P’ot’i,Gori,Ts’khinvali,Samtredia,Khashuri,Senak’i,Stantsiya Novyy Afon,Zest’aponi
+DE|Berlin,Munich,Hamburg,Cologne,Frankfurt,Dresden,Heidelberg,Köln,Frankfurt am Main,Essen,Stuttgart,Dortmund,Düsseldorf
+GH|Accra,Kumasi,Tamale,Takoradi,Atsiaman,Tema,Cape Coast,Sekondi-Takoradi,Obuase,Medina Estates,Koforidua,Japekrom,Wa,Ejura
+GI|Gibraltar
+GR|Athens,Santorini,Mykonos,Crete,Rhodes,Corfu,Naxos,Thessaloniki,Pátra,Piraeus,Lárisa,Peristéri,Irákleion,Kallithéa
+GL|Nuuk,Sisimiut,Ilulissat,Qaqortoq,Aasiaat,Maniitsoq,Paamiut,Tasiilaq,Narsaq,Nanortalik,Qasigiannguit,Uummannaq,Upernavik
+GD|Saint George's,Gouyave,Grenville,Victoria,Saint David’s,Sauteurs,Hillsborough
+GP|Les Abymes,Baie-Mahault,Le Gosier,Petit-Bourg,Sainte-Anne,Le Moule,Sainte-Rose,Capesterre-Belle-Eau,Pointe-à-Pitre,Lamentin,Saint-François,Basse-Terre,Saint-Claude,Trois-Rivières
+GU|Dededo Village,Yigo Village,Tamuning-Tumon-Harmon Village,Mangilao Village,Barrigada Village,Santa Rita Village,Mongmong-Toto-Maite Village,Chalan Pago-Ordot Village,Yona Village,Agat Village,Agana Heights Village,Talofofo Village,Inarajan Village,Sinajana Village
+GT|Guatemala City,Mixco,Villa Nueva,Petapa,San Juan Sacatepéquez,Quetzaltenango,Villa Canales,Escuintla,Chinautla,Chimaltenango,Chichicastenango,Huehuetenango,Amatitlán,Totonicapán
+GG|Saint Peter Port,Torteval,Saint Sampson,St Anne,Saint Saviour,Castel,Saint Andrew,St Martin
+GN|Camayenne,Conakry,Nzérékoré,Kindia,Kankan,Gueckedou,Coyah,Labé,Kissidougou,Fria,Siguiri,Macenta,Mamou,Télimélé
+GW|Bissau,Bafatá,Gabú,Bissorã,Bolama,Cacheu,Catió,Bubaque,Mansôa,Buba,Quebo,Canchungo,Farim,Quinhámel
+GY|Georgetown,Linden,New Amsterdam,Anna Regina,Bartica,Skeldon,Rosignol,Mahaica Village,Mahdia,Parika,Vreed-en-Hoop,Mahaicony Village,Mabaruma,Lethem
+HT|Port-au-Prince,Delmas 73,Pétionville,Port-de-Paix,Croix-des-Bouquets,Jacmel,Okap,Léogâne,Les Cayes,Tigwav,Jérémie,Miragoâne,Gonaïves,Saint-Marc
+HN|Tegucigalpa,San Pedro Sula,Choloma,La Ceiba,El Progreso,Ciudad Choluteca,Comayagua,Puerto Cortez,La Lima,Danlí,Siguatepeque,Juticalpa,Villanueva,Tocoa
+HK|Hong Kong,Kowloon,Tsuen Wan,Yuen Long Kau Hui,Tung Chung,Sha Tin,Tuen Mun,Tai Po,Sai Kung,Yung Shue Wan,Ngong Ping,Sok Kwu Wan,Tai O,Wong Tai Sin
+HU|Budapest,Debrecen,Miskolc,Szeged,Pécs,Győr,Nyíregyháza,Kecskemét,Székesfehérvár,Szombathely,Parádsasvár,Szolnok,Tatabánya,Kaposvár
+IS|Reykjavik,Vik,Akureyri,Selfoss,Husavik,Kópavogur,Hafnarfjörður,Garðabær,Mosfellsbær,Akranes,Seltjarnarnes
+IN|Delhi,Agra,Jaipur,Mumbai,Goa,Udaipur,Varanasi,Kochi,Rishikesh,Bengaluru,Kolkata,Chennai,Ahmedabad,Hyderabad,Pune,Sūrat
+ID|Ubud (Bali),Seminyak (Bali),Canggu (Bali),Jakarta,Yogyakarta,Lombok,Gili Islands,Labuan Bajo,Surabaya,Bandung,Medan,Bekasi,Palembang,Tangerang,Makassar,South Tangerang
+IR|Tehran,Mashhad,Isfahan,Karaj,Tabriz,Shiraz,Qom,Ahvaz,Pasragad Branch,Kahrīz,Kermanshah,Rasht,Kerman,Orūmīyeh
+IQ|Baghdad,Basrah,Mosul,Erbil,Abū Ghurayb,As Sulaymānīyah,Kirkuk,Najaf,Karbala,Nasiriyah,Al ‘Amārah,Ad Dīwānīyah,Al Kūt,Al Ḩillah
+IE|Dublin,Galway,Cork,Killarney,Luimneach,Gaillimh,Tallaght,Waterford,Swords,Drogheda
+IM|Douglas,Ramsey,Peel,Port Erin,Castletown,Laxey,Santon,Port Saint Mary,Patrick,Onchan,Maughold,Lezayre,Kirkmichael,Kirk Braddan
+IL|Jerusalem,Tel Aviv,Haifa,Ashdod,Rishon LeẔiyyon,Petaẖ Tiqwa,Beersheba,Netanya,H̱olon,Bnei Brak,Reẖovot,Bat Yam,Ramat Gan,Ashkelon
+IT|Rome,Florence,Venice,Milan,Naples,Amalfi Coast,Cinque Terre,Bologna,Verona,Palermo,Lake Como,Turin,Genoa,Catania,Bari,Messina,Padova,Trieste
+JM|Kingston,Spanish Town,Portmore,Montego Bay,Mandeville,May Pen,Old Harbour,Linstead,Half Way Tree,Savanna-la-Mar,Port Antonio,Saint Ann’s Bay,Bog Walk,Constant Spring
+JP|Tokyo,Kyoto,Osaka,Hiroshima,Nara,Hakone,Sapporo,Fukuoka,Kanazawa,Okinawa,Takayama,Nikko,Yokohama,Nagoya,Kobe,Kawasaki,Saitama,Yono
+JE|Saint Helier,Le Hocq
+JO|Amman,Zarqa,Irbid,Russeifa,Wādī as Sīr,‘Ajlūn,Aqaba,Rukban,Mādabā,As Salţ,Ar Ramthā,Mafraq,Ma'an,Al Jubayhah
+KZ|Almaty,Karagandy,Shymkent,Taraz,Nur-Sultan,Pavlodar,Ust-Kamenogorsk,Kyzylorda,Semey,Aktobe,Kostanay,Petropavl,Oral,Atyrau
+KE|Nairobi,Mombasa,Diani Beach,Maasai Mara,Nakuru,Eldoret,Kisumu,Thika,Malindi,Kitale
+KI|Tarawa,Betio Village,Bikenibeu Village,Teaoraereke Village,Bairiki Village,Eita Village,Bonriki Village,Temaiku Village,Tabwakea Village,Makin Village,London Village,Banraeaba Village,Nawerewere Village,Ambo Village
+XK|Pristina,Prizren,Mitrovicë,Gjakovë,Suva Reka,Ferizaj,Glogovac,Gjilan,Deçan,Peć,Vitina,Istok,Shtime,Podujeva
+KW|Al Aḩmadī,Ḩawallī,Şabāḩ as Sālim,Al Farwānīyah,Al Faḩāḩīl,Kuwait City,Ar Riqqah,Al Manqaf,Al Jahrā’,Al Finţās,Janūb as Surrah,Al Mahbūlah,Ad Dasmah,Al Wafrah
+KG|Bishkek,Osh,Jalal-Abad,Karakol,Tokmok,Kara-Balta,Naryn,Uzgen,Balykchy,Talas,Kyzyl-Kyya,Bazar-Korgon,Iradan,Tash-Kumyr
+LA|Vientiane,Pakse,Thakhèk,Savannakhet,Luang Prabang,Xam Nua,Muang Phônsavan,Muang Xay,Vangviang,Pakxan,Ban Houakhoua,Muang Không,Phôngsali,Sainyabuli
+LV|Riga,Daugavpils,Liepāja,Jelgava,Jūrmala,Ventspils,Rēzekne,Jēkabpils,Valmiera,Ogre,Tukums,Cēsis,Salaspils,Kuldīga
+LB|Beirut,Tripoli,Sidon,Tyre,Nabatîyé et Tahta,Habboûch,Jounieh,Zahlé,Ghazieh,Baalbek,En Nâqoûra,Jbaïl,Bcharré,Batroûn
+LS|Maseru,Mafeteng,Leribe,Maputsoe,Mohale’s Hoek,Qacha’s Nek,Quthing,Butha-Buthe,Nako,Mokhotlong,Thaba-Tseka,Teyateyaneng
+LR|Monrovia,Gbarnga,Kakata,Bensonville,Harper,Voinjama,Buchanan,Zwedru,New Yekepa,Greenville,Ganta,Robertsport,Sanniquellie,Fish Town
+LY|Tripoli,Benghazi,Mişrātah,Tarhuna,Al Khums,Az Zāwīyah,Zawiya,Ajdabiya,Al Ajaylat,Sabhā,Sirte,Al Jadīd,Tobruk,Zliten
+LI|Schaan,Vaduz,Triesen,Balzers,Eschen,Mauren,Triesenberg,Ruggell,Gamprin,Schellenberg,Planken
+LT|Vilnius,Kaunas,Klaipėda,Šiauliai,Panevėžys,Alytus,Marijampolė,Mazeikiai,Jonava,Utena,Kėdainiai,Telsiai,Visaginas,Taurage
+LU|Luxembourg,Esch-sur-Alzette,Dudelange,Schifflange,Bettembourg,Pétange,Ettelbruck,Diekirch,Strassen,Bertrange,Belvaux,Differdange,Mamer,Soleuvre
+MO|Macau
+MG|Antananarivo,Toamasina,Antsirabe,Fianarantsoa,Mahajanga,Toliara,Antsiranana,Antanifotsy,Ambovombe,Ambilobe,Amparafaravola,Tôlanaro,Ambatondrazaka,Mananara
+MW|Lilongwe,Blantyre,Mzuzu,Zomba,Kasungu,Mangochi,Karonga,Salima,Nkhotakota,Liwonde,Nsanje,Rumphi,Mzimba,Balaka
+MY|Kota Kinabalu,Kundasang and Kinabalu Park,Sandakan,Semporna,Kuala Lumpur,Penang,Langkawi,Kuching,Melaka,Johor Bahru,Ipoh,Cameron Highlands,Desaru,Tioman Island
+MV|Male,Fuvahmulah,Hithadhoo,Kulhudhuffushi,Thinadhoo,Naifaru,Hulhumale,Dhidhdhoo,Maafushi,Viligili,Funadhoo,Eydhafushi,Mahibadhoo,Vilufushi
+ML|Bamako,Sikasso,Mopti,Koutiala,Ségou,Gao,Kayes,Markala,Kolokani,Kati,Bougouni,Timbuktu,Banamba,Bafoulabé
+MT|Birkirkara,Qormi,Mosta,Żabbar,San Pawl il-Baħar,Saint John,Żejtun,Sliema,Haz-Zebbug,Ħamrun,Naxxar,Marsaskala,Attard,Paola
+MH|Majuro,Ebaye,Arno,Jabor,Wotje,Mili,Namdrik,Ebon,Kili,Likiep,Ailuk,Ujae,Aur,Utrik
+MQ|Fort-de-France,Le Lamentin,Le Robert,Sainte-Marie,Le François,Ducos,Saint-Joseph,La Trinité,Rivière-Pilote,Le Gros-Morne,Sainte-Luce,Saint-Esprit,Le Lorrain,Le Marin
+MR|Nouakchott,Nouadhibou,Néma,Kaédi,Rosso,Kiffa,Zouerate,Atar,Tékane,Sélibaby,Aleg,Aioun,Akjoujt,Tidjikja
+MU|Port Louis,Beau Bassin-Rose Hill,Vacoas,Curepipe,Quatre Bornes,Triolet,Goodlands,Centre de Flacq,Bel Air Rivière Sèche,Mahébourg,Saint Pierre,Bambous,Le Hochet,Rose Belle
+YT|Mamoudzou,Koungou,Dzaoudzi,Dembeni,Sada,Pamandzi,Bandraboua,Mtsamboro,Tsingoni,Ouangani,Chiconi,Bandrélé,Chirongui,Bouéni
+MX|Mexico City,Cancun,Playa del Carmen,Tulum,Oaxaca,Puerto Vallarta,Merida,San Cristobal de las Casas,Iztapalapa,Ecatepec de Morelos,Guadalajara,Puebla,Juárez,Tijuana
+FM|Weno,Tofol,Colonia,Kolonia,Kolonia Town,Nema,Ngatik,Murilo,Fais,Palikir - National Government Center,Rumung,Kapingamarangi,Nukuoro,Pingelap
+MD|Chisinau,Tiraspol,Bălţi,Bender,Rîbniţa,Cahul,Ungheni,Soroca,Orhei,Dubăsari,Comrat,Edineţ,Ceadîr-Lunga,Căuşeni
+MC|Monaco
+MN|Ulan Bator,Erdenet,Darhan,Khovd,Ölgii,Ulaangom,Hovd,Murun-kuren,Bayanhongor,Arvayheer,Sühbaatar,Saynshand,Dzüünharaa,Зуунмод
+ME|Podgorica,Nikšić,Herceg Novi,Pljevlja,Budva,Bar,Bijelo Polje,Cetinje,Berane,Ulcinj,Rožaje,Tivat,Dobrota,Kotor
+MS|Brades,Saint Peters,Plymouth
+MA|Marrakesh,Fes,Casablanca,Chefchaouen,Essaouira,Merzouga,Agadir,Rabat,Sale,Tangier,Meknès,Oujda-Angad,Al Hoceïma
+MZ|Maputo,Matola,Beira,Nampula,Chimoio,Nacala,Quelimane,Tete,Xai-Xai,Maxixe,Mandimba,Ressano Garcia,Lichinga,Pemba
+MM|Yangon,Mandalay,Nay Pyi Taw,Mawlamyine,Kyain Seikgyi Township,Bago,Pathein,Monywa,Sittwe,Meiktila,Myeik,Taunggyi,Myingyan,Dawei
+NA|Windhoek,Rundu,Walvis Bay,Oshakati,Swakopmund,Katima Mulilo,Grootfontein,Rehoboth,Otjiwarongo,Okahandja,Gobabis,Keetmanshoop,Lüderitz,Mariental
+NR|Arijejen,Denigomodu,Menen,Yaren,Baiti,Anabar,Uaboe,Ijuw,Yangor,Anibare
+NP|Kathmandu,Pokhara,Chitwan,Bhaktapur,Pātan,Biratnagar,Birgañj,Dharān,Bharatpur,Janakpur
+NL|Amsterdam,Rotterdam,The Hague,Utrecht,Eindhoven,Tilburg,Groningen,Almere Stad,Breda,Nijmegen,Enschede,Haarlem,Arnhem,Zaanstad
+NC|Nouméa,Mont-Dore,Dumbéa,Païta,Wé,Tadine,Poindimié,Bourail,Koné,Houaïlou,Fayaoué,Canala,Koumac,La Foa
+NZ|Auckland,Queenstown,Wellington,Christchurch,Rotorua,Wanaka,Manukau City,Hamilton,Dunedin,Tauranga,Lower Hutt,Palmerston North
+NI|Managua,León,Masaya,Chinandega,Matagalpa,Estelí,Granada,Jinotega,El Viejo,Nueva Guinea,Tipitapa,Juigalpa,Ciudad Sandino,Bluefields
+NE|Niamey,Zinder,Maradi,Agadez,Alaghsas,Tahoua,Dosso,Birni N Konni,Tessaoua,Gaya,Dogondoutchi,Diffa,Ayorou,Madaoua
+NG|Lagos,Kano,Ibadan,Kaduna,Port Harcourt,Benin City,Maiduguri,Zaria,Aba,Jos,Ilorin,Oyo,Enugu,Abeokuta
+NU|Alofi
+NF|Kingston
+KP|Pyongyang,Hamhŭng,Namp’o,Sunch’ŏn,Hŭngnam,Kaesŏng,Wŏnsan,Chongjin,Sariwŏn,Sinŭiju,Haeju,Kanggye,Hyesan,Songnim
+MK|Skopje,Bitola,Kumanovo,Prilep,Tetovo,Čair,Kisela Voda,Veles,Ohrid,Gostivar,Shtip,Strumica,Centar Župa,Kavadarci
+MP|Saipan,San Jose Village
+NO|Oslo,Bergen,Trondheim,Stavanger,Drammen,Fredrikstad,Kristiansand,Sandnes,Asker,Tromsø,Sarpsborg,Skien,Ålesund,Sandefjord
+OM|Muscat,Seeb,Şalālah,Bawshar,Sohar,As Suwayq,‘Ibrī,Şaḩam,Rustaq,Al Buraymī,Nizwá,Sur,Bahlā’,Al Khābūrah
+PK|Karachi,Lahore,Faisalabad,Rawalpindi,Multan,Hyderabad,Gujranwala,Peshawar,Rahim Yar Khan,Quetta,Muzaffarābād,Battagram,Kotli,Islamabad
+PW|Koror,Koror Town,Kloulklubed,Ulimang,Mengellang,Ngchesar Hamlet,Melekeok Village,Ngchemiangel,Ngerkeai,Ngardmau,Angaur State,Kayangel,Imeong Hamlet,Ngetkib
+PS|Gaza,Khān Yūnis,Jabālyā,Hebron,Nablus,Rafaḩ,Dayr al Balaḩ,Bayt Lāhyā,Ţūlkarm,Qalqīlyah,Yuta,Al Bīrah,Bayt Ḩānūn,An Nuşayrāt
+PA|Panamá,San Miguelito,Juan Díaz,David,Arraiján,Colón,La Chorrera,Pedregal,Tocumen,Santiago de Veraguas,Chilibre,Cativá,Ancón,Alcalde Díaz
+PG|Port Moresby,Lae,Arawa,Mount Hagen,Popondetta,Madang,Kokopo,Mendi,Kimbe,Goroka,Wewak,Bulolo,Daru,Wau
+PY|Asunción,Ciudad del Este,San Lorenzo,Capiatá,Lambaré,Fernando de la Mora,Limpio,Nemby,Pedro Juan Caballero,Encarnación,Mariano Roque Alonso,Itauguá,Villa Elisa,Villa Hayes
+PE|Cusco,Lima,Aguas Calientes (Machu Picchu),Ollantaytambo,Arequipa,Puno,Paracas,Huacachina,Urubamba,Pisac,Chivay (Colca Canyon),Nazca,Huaraz,Iquitos,Puerto Maldonado,Mancora,Trujillo,Chachapoyas,Ayacucho,Callao,Chiclayo,Huancayo,Piura,Chimbote,Pucallpa
+PH|Manila,Cebu,Boracay,El Nido,Coron,Bohol,Siargao,Davao,Quezon City,Caloocan City,Budta,Malingao,Cebu City,General Santos
+PN|Adamstown
+PL|Warsaw,Łódź,Kraków,Wrocław,Poznań,Gdańsk,Szczecin,Bydgoszcz,Lublin,Katowice,Białystok,Gdynia,Częstochowa,Sosnowiec
+PT|Lisbon,Porto,Lagos,Albufeira,Sintra,Madeira,Faro,Coimbra,Amadora,Braga,Setúbal,Queluz,Funchal,Cacém
+PR|San Juan,Bayamón,Carolina,Ponce,Caguas,Guaynabo,Mayagüez,Trujillo Alto,Arecibo,Fajardo,Levittown,Vega Baja,Cataño,Barceloneta
+QA|Doha,Ar Rayyān,Umm Şalāl Muḩammad,Al Wakrah,Al Khawr,Ash Shīḩānīyah,Dukhān,Musay‘īd,Madīnat ash Shamāl,Al Wukayr,Ar Ruways,Umm Bāb,Al Ghuwayrīyah,Al Jumaylīyah
+RE|Saint-Denis,Saint-Paul,Saint-Pierre,Le Tampon,Saint-André,Saint-Louis,Le Port,Saint-Benoît,Saint-Joseph,Sainte-Marie,Piton Saint-Leu,Saint-Leu,La Possession,Sainte-Suzanne
+RO|Bucharest,Iaşi,Cluj-Napoca,Timişoara,Craiova,Constanţa,Galaţi,Braşov,Ploieşti,Brăila,Oradea,Bacău,Arad,Piteşti
+RU|Moscow,Saint Petersburg,Novosibirsk,Yekaterinburg,Nizhniy Novgorod,Samara,Omsk,Kazan,Rostov-na-Donu,Chelyabinsk,Ufa,Volgograd,Perm,Krasnoyarsk
+RW|Kigali,Butare,Gitarama,Musanze,Gisenyi,Byumba,Cyangugu,Kibuye,Rwamagana,Kibungo,Nzega,Gikongoro,Nyanza
+WS|Apia,Asau,Mulifanua,Faleula,Siusega,Malie,Fasito‘outa,Vaiusu,Afega,Nofoali‘i,Solosolo,Vailima,Leulumoega,Satapuala
+SM|Serravalle,Borgo Maggiore,San Marino,Domagnano,Fiorentino,Acquaviva,Faetano,Poggio di Chiesanuova,Monte Giardino
+ST|São Tomé,Santo António,Trindade,São João dos Angolares,Guadalupe
+SA|Riyadh,Jeddah,Mecca,Medina,Sulţānah,Dammam,Ta’if,Tabuk,Al Kharj,Buraydah,Khamis Mushait,Al Hufūf,Al Mubarraz,Hafar Al-Batin
+SN|Dakar,Pikine,Touba,Thiès,Thiès Nones,Saint-Louis,Kaolack,Ziguinchor,Tiébo,Tambacounda,Mbaké,Louga,Kolda,Richard-Toll
+RS|Belgrade,Niš,Novi Sad,Zemun,Kragujevac,Čačak,Subotica,Leskovac,Novi Pazar,Kraljevo,Zrenjanin,Pančevo,Kruševac,Užice
+SC|Victoria,Anse Boileau,Bel Ombre,Beau Vallon,Cascade,Anse Royale,Takamaka,Port Glaud,La Passe
+SL|Freetown,Bo,Kenema,Koidu,Makeni,Lunsar,Port Loko,Waterloo,Kabala,Segbwema,Magburaka,Kailahun,Binkolo,Bumpe
+SG|Singapore,Sentosa
+SX|Cul de Sac,Lower Prince’s Quarter,Koolbaai,Philipsburg
+SK|Bratislava,Košice,Prešov,Nitra,Žilina,Banská Bystrica,Trnava,Trenčín,Poprad,Martin,Prievidza,Zvolen,Považská Bystrica,Nové Zámky
+SI|Ljubljana,Maribor,Celje,Kranj,Velenje,Koper,Novo Mesto,Ptuj,Trbovlje,Kamnik,Jesenice,Nova Gorica,Domžale,Škofja Loka
+SB|Honiara,Malango,Auki,Gizo,Buala,Tulagi,Kirakira,Lata,Taro
+SO|Mogadishu,Hargeysa,Berbera,Kismayo,Marka,Jamaame,Baidoa,Burao,Bosaso,Afgooye,Gaalkacyo,Laascaanood,Garoowe,Beledweyne
+ZA|Cape Town,Johannesburg,Durban,Stellenbosch,Knysna,Kruger National Park,Soweto,Pretoria,Port Elizabeth,Pietermaritzburg,Benoni,Tembisa
+GS|Grytviken
+KR|Seoul,Busan,Jeju,Gyeongju,Incheon,Daegu,Daejeon,Gwangju,Suwon,Goyang-si,Seongnam-si
+SS|Juba,Winejok,Malakal,Wau,Pajok,Yei,Yambio,Aweil,Gogrial,Rumbek,Bor,Torit,Tonj,Maridi
+ES|Barcelona,Madrid,Seville,Granada,Valencia,Malaga,San Sebastian,Palma de Mallorca,Tenerife,Ibiza,Bilbao,Sevilla,Zaragoza,Murcia,Palma,Las Palmas de Gran Canaria,Alicante
+LK|Colombo,Kandy,Ella,Galle,Sigiriya,Mirissa,Nuwara Eliya,Dehiwala-Mount Lavinia,Moratuwa,Jaffna,Negombo,Pita Kotte,Sri Jayewardenepura Kotte
+BL|Gustavia
+SH|Jamestown,Georgetown,Edinburgh of the Seven Seas
+KN|Basseterre,Fig Tree,Market Shop,Saint Paul’s,Middle Island,Nicola Town,Trinity,Charlestown,Cayon,Sandy Point Town,Monkey Hill,Dieppe Bay Town,Newcastle,Cotton Ground
+LC|Castries,Bisee,Vieux Fort,Micoud,Soufrière,Dennery,Gros Islet,Praslin,Canaries,Anse La Raye,Laborie,Choiseul
+MF|Marigot
+PM|Saint-Pierre,Miquelon
+VC|Kingstown,Georgetown,Byera Village,Biabou,Barrouallie,Port Elizabeth,Chateaubelair,Layou
+SD|Khartoum,Omdurman,Nyala,Port Sudan,Kassala,El Obeid,Al Qadarif,Kosti,Wad Medani,El Daein,El Fasher,Singa,Ad-Damazin,Geneina
+SR|Paramaribo,Lelydorp,Brokopondo,Nieuw Nickerie,Moengo,Nieuw Amsterdam,Mariënburg,Wageningen,Albina,Groningen,Brownsweg,Onverwacht,Totness
+SJ|Longyearbyen,Olonkinbyen
+SE|Stockholm,Göteborg,Malmö,Uppsala,Sollentuna,Västerås,Örebro,Linköping,Helsingborg,Jönköping,Norrköping,Huddinge,Lund,Umeå
+CH|Zurich,Geneva,Lucerne,Interlaken,Zermatt,Bern,Genève,Basel,Lausanne,Winterthur,Sankt Gallen,Lugano
+SY|Aleppo,Damascus,Homs,Ḩamāh,Latakia,Deir ez-Zor,Ar Raqqah,Al Bāb,Idlib,Douma,Manbij,Dar‘ā,As Salamīyah,Tartouss
+TW|Taipei,Tainan,Hualien,Taichung,Kaohsiung,Jiufen,Banqiao,Hsinchu,Taoyuan City,Keelung,Hualien City,Yuanlin
+TJ|Dushanbe,Khujand,Kŭlob,Qŭrghonteppa,Istaravshan,Konibodom,Vahdat,Isfara,Tursunzoda,Panjakent,Khorugh,Ishqoshim,Hisor,Boshkengash
+TZ|Zanzibar,Arusha,Dar es Salaam,Moshi,Serengeti,Mwanza,Mbeya,Morogoro,Tanga,Dodoma,Kigoma
+TH|Bangkok,Chiang Mai,Phuket,Krabi,Koh Samui,Pattaya,Hua Hin,Chiang Rai,Koh Phangan,Koh Tao,Ayutthaya,Samut Prakan,Mueang Nonthaburi,Udon Thani,Chon Buri,Nakhon Ratchasima,Hat Yai
+TL|Dili,Maliana,Suai,Likisá,Aileu,Lospalos,Maubara,Baukau,Venilale,Ainaro,Gleno,Same,Viqueque,Pante Makasar
+TG|Lomé,Sokodé,Kara,Atakpamé,Kpalimé,Bassar,Tsévié,Aného,Sansanné-Mango,Dapaong,Tchamba,Badou,Niamtougou,Bafilo
+TK|Atafu Village,Nukunonu,Fale old settlement
+TO|Nuku‘alofa,Lapaha,Neiafu,Haveluloto,Tatakamotonga,Vaini,Pangai,‘Ohonua,Kolonga,Hihifo
+TT|Chaguanas,Mon Repos,San Fernando,Port of Spain,Rio Claro,Arima,Marabella,Laventille,Point Fortin,Tunapuna,Scarborough,Sangre Grande,Paradise,Peñal
+TN|Tunis,Sfax,Sousse,Kairouan,Bizerte,Gabès,Ariana,Kasserine,Gafsa,La Goulette,Zarzis,Ben Arous,Monastir,La Mohammedia
+TR|Istanbul,Cappadocia,Antalya,Bodrum,Izmir,Fethiye,Pamukkale,Ankara,Bursa,Adana,Gaziantep,Konya,Çankaya
+TM|Ashgabat,Türkmenabat,Daşoguz,Mary,Balkanabat,Bayramaly,Türkmenbaşy,Tejen,Abadan,Yolöten,Gowurdak,Atamyrat,Köneürgench,Annau
+TC|Cockburn Town
+TV|Funafuti,Savave Village,Tanrake Village,Toga Village,Asau Village,Kulia Village
+UG|Kampala,Gulu,Lira,Mbarara,Jinja,Bwizibwera,Mbale,Mukono,Kasese,Masaka,Entebbe,Njeru,Kitgum,Soroti
+UA|Kyiv,Kharkiv,Dnipro,Donetsk,Odessa,Zaporizhia,Lviv,Kryvyi Rih,Mykolayiv,Mariupol,Luhansk,Sevastopol,Khmelnytskyi,Makiyivka
+AE|Dubai,Abu Dhabi,Sharjah,Ras Al Khaimah,Ajman City,Ras Al Khaimah City,Musaffah,Al Fujairah City,Khalifah A City,Reef Al Fujairah City
+GB|London,Edinburgh,Bath,York,Oxford,Cambridge,Brighton,Manchester,Liverpool,Bristol,Cardiff,Glasgow,Inverness,Lake District,Cornwall,Birmingham,Nottingham,Sheffield,Leicester,Leeds,Stoke-on-Trent
+US|New York,Los Angeles,San Francisco,Las Vegas,Miami,Orlando,Chicago,Washington DC,Boston,New Orleans,Honolulu,Seattle,San Diego,New York City,Brooklyn,Houston,Queens,Philadelphia,Phoenix
+UY|Montevideo,Salto,Paysandú,Las Piedras,Rivera,Maldonado,Tacuarembó,Melo,Mercedes,Artigas,Minas,San José de Mayo,Durazno,Florida
+VI|Saint Croix,Charlotte Amalie,Cruz Bay
+UZ|Tashkent,Namangan,Samarkand,Andijon,Bukhara,Nukus,Qarshi,Qo‘qon,Chirchiq,Fergana,Jizzax,Urganch,Tirmiz,Marg‘ilon
+VU|Port-Vila,Luganville,Norsup,Port-Olry,Isangel,Sola,Lakatoro,Saratamata
+VA|Vatican City
+VE|Caracas,Maracaibo,Maracay,Valencia,Barquisimeto,Ciudad Guayana,Barcelona,Maturín,Puerto La Cruz,Petare,Barinas,Turmero,Ciudad Bolívar,Mérida
+VN|Hanoi,Ho Chi Minh City,Hoi An,Da Nang,Ha Long,Hue,Nha Trang,Sapa,Phu Quoc,Da Lat,Ninh Binh,Haiphong,Biên Hòa,Cần Thơ,Rạch Giá,Qui Nhon,Vũng Tàu
+WF|Mata-Utu,Leava,Alo
+EH|Laayoune,Dakhla,Laayoune Plage
+YE|Sanaa,Al Ḩudaydah,Ta‘izz,Aden,Mukalla,Ibb,Dhamār,‘Amrān,Sayyān,Zabīd,Sa'dah,Bājil,Ḩajjah,Dhī as Sufāl
+ZM|Lusaka,Kitwe,Ndola,Kabwe,Chingola,Mufulira,Luanshya,Livingstone,Kasama,Chipata,Kalulushi,Mazabuka,Chililabombwe,Mongu
+ZW|Harare,Bulawayo,Chitungwiza,Mutare,Gweru,Kwekwe,Kadoma,Masvingo,Chinhoyi,Marondera,Norton,Chegutu,Bindura,Zvishavane`.split('\n').map(l=>{const[k,v]=l.split('|');return[k,v?v.split(','):[]]})),RN=new Intl.DisplayNames(['en-GB'],{type:'region'}),cname=k=>RN.of(k);
+const TH='https://www.tripadvisor.com/Hotel_Review-',TA=TH+'g298307-',KY='https://www.kayak.com.my/Kota-Kinabalu-Hotels-',MO='https://www.momondo.com/hotels/kota-kinabalu/',BK='https://www.booking.com/hotel/my/',HC='https://www.hotelscombined.com/Hotel/',PH='https://en.planetofhotels.com/malaysia/kota-kinabalu/',TE='-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Sabah.html';
 const hilTA=TA+'d10260537-Reviews-Hilton_Kota_Kinabalu'+TE;
 // name, type, area, prices [site, low, high, currency, url, what], reviews [site, score, out of, count, url], note, offers page
 const RAW=[
@@ -117,29 +366,73 @@ const RAW=[
 ['Jesselton Quay with City View','Apartment','Jesselton Quay',[['Booking.com',38,0,'USD',BK+'jesselton-quay-kota-kinabalu1.html']],[['Booking.com',8.6,10,85,BK+'jesselton-quay-kota-kinabalu1.html']],'Location scores 9.2. The price comes from a 2025 copy of the page.'],
 ['Jesselton Quay Suites','Apartment','Jesselton Quay',[['Booking.com',38,0,'USD',BK+'jesselton-quay-suites.html']],[['Booking.com',7.6,10,50,BK+'jesselton-quay-suites.html']],'Another copy of the page showed 8.4 from 41 reviews. The price comes from a 2025 copy.'],
 ['Jesselton Quay Seaview Suites','Apartment','Jesselton Quay',[['Booking.com',60,0,'USD',BK+'jesselton-quay-citypads-seaview-suites-with-washing-machine-kota-kinabalu.en-gb.html']],[['Booking.com',9.6,10,27,BK+'jesselton-quay-citypads-seaview-suites-with-washing-machine-kota-kinabalu.en-gb.html']],'Has a washing machine. The price comes from a 2024 copy of the page.']];
+const PM=(h,c)=>'https://www.momondo.com/hotels/'+c+'/'+h+'.ksp',HX=h=>HC+h+'.htm',BP='https://www.booking.com/hotel/pe/',PP='https://en.planetofhotels.com/peru/',AH='https://www.booking.com/aparthotels/city/pe/cusco.en-gb.html';
+const T1=TH+'g294314-d304538-Reviews-or10-Palacio_del_Inka_A_Luxury_Collection_Hotel_Cusco-Cusco_Cusco_Region.html',T2=TH+'g294314-d299420-Reviews-Novotel_Cusco-Cusco_Cusco_Region.html',T3='https://www.tripadvisor.co.uk/Hotel_Review-g294314-d4572707-Reviews-Tierra_Viva_Cusco_Centro-Cusco_Cusco_Region.html',T4=TH+'g294314-d455220-Reviews-or710-Casa_Andina_Standard_Cusco_Plaza-Cusco_Cusco_Region.html',T5='https://tripadvisor.ca/Hotel_Review-g294314-d3258704-Reviews-Kokopelli_Hostel_Cusco-Cusco_Cusco_Region.html',T6=TH+'g294316-d299825-Reviews-or2040-JW_Marriott_Hotel_Lima-Lima_Lima_Region.html',T7=TH+'g294316-d2148924-Reviews-Ibis_Lima_Larco_Miraflores-Lima_Lima_Region.html',T8=TH+'g294316-d4456875-Reviews-or20-Tierra_Viva_Miraflores_Larco_Hotel-Lima_Lima_Region.html',T9=TH+'g294316-d1653147-Reviews-Pariwana_Hostel_Lima-Lima_Lima_Region.html',MV='_Machu_Picchu_Sacred_Valley_Cusco_Region.html',T10=TH+'g304036-d456119-Reviews-or10-El_MaPi_by_Inkaterra-Aguas_Calientes'+MV,T11=TH+'g304036-d1148615-Reviews-or10-Tierra_Viva_Machu_Picchu-Aguas_Calientes'+MV,T12='https://www.tripadvisor.ca/Hotel_Review-g304036-d2275213-Reviews-SuperTramp_Eco_Hostel_Machupicchu-Aguas_Calientes_Machu_Picchu_Sacred_Valley_Cusco_Reg.html',T13=TH+'g294313-d952945-Reviews-Casa_Andina_Premium_Arequipa-Arequipa_Arequipa_Region.html',T14=TH+'g294313-d2348574-Reviews-or310-Tierra_Viva_Arequipa_Plaza_Hotel-Arequipa_Arequipa_Region.html',T15=TH+'g298442-d625816-Reviews-Casa_Andina_Premium_Puno-Puno_Puno_Region.html',T16=TH+'g294319-d309729-Reviews-or70-Pakaritampu_Hotel-Ollantaytambo_Sacred_Valley_Cusco_Region.html',T17='https://www.tripadvisor.co.za/Hotel_Review-g445063-d1413808-Reviews-DoubleTree_Resort_by_Hilton_Hotel_Paracas_Peru-Paracas_Ica_Region.html',T18=TH+'g304038-d2343381-Reviews-Bananas_Adventure_Hostel-Huacachina_Ica_Region.html',T19=TH+'g304038-d943041-Reviews-Hotel_El_Huacachinero-Huacachina_Ica_Region.html';
+const DORM='dorm',PERU={
+Cusco:[
+['Palacio del Inka','Hotel','Historic centre',[['Momondo',211,0,'USD',PM('Palacio-del-Inka-a-Luxury-Collection-Hotel.mhd155660','cuzco')],['HotelsCombined',239,427,'USD',HX('Palacio_del_Inka_A_Luxury_Collection_Hotel')],['Time Out',339,0,'USD','https://www.timeout.com/peru/hotels/palacio-del-inka'],['Tripadvisor',337,543,'USD',T1]],[['Tripadvisor',4.8,5,4926,T1]],''],
+['Novotel Cusco','Hotel','Historic centre',[['Booking.com',134,0,'USD',BP+'cusco-cusco.en-gb.html'],['Tripadvisor',117,255,'USD',T2],['Agoda',173,0,'USD','https://www.agoda.com/novotel-cusco/hotel/cusco-pe.html'],['Planet of Hotels',140,0,'USD',PP+'cusco/novotel-cusco','average']],[['Booking.com',8.8,10,1430,BP+'cusco-cusco.en-gb.html'],['Kayak',8.9,10,2505,'https://www.kayak.com.au/Cusco-Hotels-Novotel-Cusco.140550.ksp'],['Tripadvisor',4.4,5,2671,T2],['Agoda',9,10,186,'https://www.agoda.com/novotel-cusco/hotel/cusco-pe.html']],''],
+['Tierra Viva Cusco Centro','Hotel','Historic centre',[['Kayak',52,0,'GBP','https://www.kayak.co.uk/Cusco-Hotels-Tierra-Viva-Cusco-Centro.569182.ksp'],['Tripadvisor',56,107,'GBP',T3],['HotelsCombined',62,93,'USD',HX('Tierra_Viva_Cusco_Centro')],['Trip.com',114,0,'USD','https://us.trip.com/hotels/cusco-hotel-detail-3119970/tierra-viva-cusco-centro/','average']],[['Kayak',9,10,2237,'https://www.kayak.co.uk/Cusco-Hotels-Tierra-Viva-Cusco-Centro.569182.ksp'],['Tripadvisor',4.7,5,1434,T3],['Booking.com',9,10,616,BP+'tierra-viva-cusco-centro.html'],['Trip.com',9.5,10,54,'https://us.trip.com/hotels/cusco-hotel-detail-3119970/tierra-viva-cusco-centro/']],'Its sister hotel, Tierra Viva Cusco Plaza, is listed as permanently closed, so check you have the right one.'],
+['Casa Andina Standard Cusco Plaza','Hotel','Near Plaza de Armas',[['Booking.com',92,0,'USD',BP+'casa-andina-classic-cusco-plaza.en-gb.html'],['Momondo',93,360,'USD',PM('Casa-Andina-Standard-Cusco-Plaza.mhd45128','cuzco')],['HotelsCombined',82,150,'USD',HX('Casa_Andina_Standard_Cusco_Plaza')],['Tripadvisor',107,219,'USD',T4]],[['Tripadvisor',4.6,5,3109,T4],['Booking.com',8.5,10,508,BP+'casa-andina-classic-cusco-plaza.en-gb.html'],['Momondo',8.6,10,796,PM('Casa-Andina-Standard-Cusco-Plaza.mhd45128','cuzco')]],'Guests score its location 9.6.'],
+['Casona La Recoleta','Apartment','Near San Blas',[['Booking.com',51.2,0,'USD',AH]],[['Booking.com',9.4,10,455,AH]],''],
+['Cities of the World Apartments','Apartment','San Blas',[['Booking.com',22.31,0,'USD',AH]],[['Booking.com',8.4,10,216,AH]],''],
+['Viajero Kokopelli Cusco Hostel','Budget','Historic centre',[['Booking.com',14,0,'USD',BP+'hostel-kokopelli-cusco.en-gb.html'],['Hostelworld',44.07,0,'PEN','https://www.hostelworld.com/st/hostels/p/44193/kokopelli-hostel-cusco/'],['Tripadvisor',23,55,'CAD',T5]],[['Booking.com',8.9,10,1184,BP+'hostel-kokopelli-cusco.en-gb.html'],['Hostelworld',9.5,10,2480,'https://www.hostelworld.com/st/hostels/p/44193/kokopelli-hostel-cusco/'],['Tripadvisor',4.5,5,994,T5]],'Private rooms cost more, roughly US$47 to US$68. These prices come from pages dated 2022 to 2024.','',DORM]],
+Lima:[
+['JW Marriott Hotel Lima','Hotel','Miraflores',[['Momondo',247,0,'USD',PM('JW-Marriott-Hotel-Lima.mhd59385','lima')],['HotelsCombined',221,406,'USD',HX('JW_Marriott_Hotel_Lima')],['MakeMyTrip',263,0,'USD','https://www.makemytrip.global/hotels-international/en-us/peru/lima-hotels/jw_marriott_hotel_lima-details.html','before taxes'],['Tripadvisor',293,558,'USD',T6],['Skyscanner',398,0,'USD','https://www.skyscanner.com/hotels/peru/lima-hotels/jw-marriott-hotel-lima/ht-47023442']],[['Tripadvisor',4.7,5,4435,T6],['HotelsCombined',9.1,10,1294,HX('JW_Marriott_Hotel_Lima')],['MakeMyTrip',4.6,5,974,'https://www.makemytrip.global/hotels-international/en-us/peru/lima-hotels/jw_marriott_hotel_lima-details.html'],['Planet of Hotels',9.1,10,442,PP+'lima/jw-marriott-hotel-lima']],''],
+['ibis Lima Larco Miraflores','Hotel','Miraflores',[['Booking.com',69,0,'USD',BP+'ibis-larco-miraflores.en-gb.html'],['Tripadvisor',47,91,'USD',T7],['Hotels.com',94,0,'NZD','https://nz.hotels.com/ho377902/ibis-larco-miraflores-lima-peru']],[['Tripadvisor',4.2,5,3920,T7],['Booking.com',8.3,10,3268,BP+'ibis-larco-miraflores.en-gb.html'],['Wego',8.4,10,5025,'https://kw.wego.com/en/hotels/peru/lima/ibis-larco-miraflores-675533'],['Trip.com',9,10,160,'https://www.trip.com/hotels/miraflores-hotel-detail-3120350/ibis-larco-miraflores/']],'Guests score its location 9.5.'],
+['Tierra Viva Miraflores Larco','Hotel','Miraflores',[['Kayak',32,0,'GBP','https://www.kayak.co.uk/Lima-Hotels-Tierra-Viva-Miraflores-Larco.704433.ksp'],['Momondo',41,112,'USD',PM('Tierra-Viva-Miraflores-Larco.mhd704433','lima')],['MakeMyTrip',59,0,'USD','https://www.makemytrip.com/hotels-international/peru/lima-hotels/tierra_viva_miraflores_larco-details.html','breakfast, before taxes'],['Hotels.com',111,0,'CAD','https://ca.hotels.com/ho433319/tierra-viva-miraflores-larco-lima-peru']],[['Tripadvisor',4.6,5,1884,T8],['Kayak',9,10,2061,'https://www.kayak.co.uk/Lima-Hotels-Tierra-Viva-Miraflores-Larco.704433.ksp'],['Booking.com',9,10,676,'https://www.booking.com/reviews/pe/hotel/tierra-viva-miraflores-larco.it.html'],['MakeMyTrip',4.6,5,988,'https://www.makemytrip.com/hotels-international/peru/lima-hotels/tierra_viva_miraflores_larco-details.html']],''],
+['Pariwana Hostel Lima','Budget','Miraflores',[['Booking.com',12,0,'USD',BP+'pariwana-hostel-lima.en.html'],['Tripadvisor',41,90,'USD',T9,'private room']],[['Booking.com',8.7,10,1812,'https://www.booking.com/reviews/pe/hotel/pariwana-hostel-lima.html'],['Tripadvisor',4.4,5,981,T9]],'Adults only.','',DORM]],
+'Aguas Calientes (Machu Picchu)':[
+['El MaPi by Inkaterra','Hotel','Town centre',[['Booking.com',200,0,'USD',BP+'el-mapi-byinkaterra.en-gb.html'],['Tripadvisor',169,258,'USD',T10],['HotelsCombined',149,219,'USD',HX('El_MaPi_byInkaterra')]],[['Tripadvisor',4.2,5,3534,T10],['Booking.com',8.4,10,311,BP+'el-mapi-byinkaterra.en-gb.html'],['HotelsCombined',7.5,10,582,HX('El_MaPi_byInkaterra')]],''],
+['Tierra Viva Machu Picchu','Hotel','Near the station',[['Tripadvisor',117,304,'USD',T11],['Expedia',235,0,'USD',T11,'seen on Tripadvisor'],['Booking.com',261,0,'USD',T11,'seen on Tripadvisor']],[['Tripadvisor',4.6,5,2240,T11],['Trip.com',9.1,10,136,'https://us.trip.com/hotels/aguas-calientes-hotel-detail-3044144/tierra-viva-machu-picchu/review.html']],'Guests like the free station pickup and the early breakfast before Machu Picchu.'],
+['Supertramp Hostel Machupicchu','Budget','Town centre',[['Google Hotels',26,33,'USD','https://www.google.com/travel/hotels/Aguas%20Calientes/entity/CgsItffwmcrSy57dARAB'],['Tripadvisor',32,67,'USD',T12]],[['Google',4.5,5,1112,'https://www.google.com/travel/hotels/Aguas%20Calientes/entity/CgsItffwmcrSy57dARAB'],['Tripadvisor',4.4,5,881,T12]],'Staff and cleanliness are praised. Thin walls and lukewarm showers are the common complaints.','',DORM]],
+Ollantaytambo:[
+['Hotel Pakaritampu','Hotel','Near the station',[['Tripadvisor',89,165,'USD',T16],['Kayak',117,0,'GBP','https://www.kayak.co.uk/Ollantaytambo-Hotels-Hotel-Pakaritampu.2058990.ksp'],['Momondo',99,168,'USD',PM('Hotel-Pakaritampu.mhd2058990','ollantaytambo')]],[['Tripadvisor',4.5,5,872,T16],['Kayak',8.8,10,176,'https://www.kayak.co.uk/Ollantaytambo-Hotels-Hotel-Pakaritampu.2058990.ksp'],['Trivago',9.1,10,172,'https://www.trivago.sg/en-SG/oar/hotel-pakaritampu-ollantaytambo?search=100-1165399'],['Trip.com',9.3,10,87,'https://us.trip.com/hotels/ollantaytambo-hotel-detail-4378360/hotel-pakaritampu/']],'Guests love the gardens. Some found the breakfast limited for the price.']],
+Arequipa:[
+['Casa Andina Premium Arequipa','Hotel','Historic centre',[['Kayak',67,0,'GBP','https://www.kayak.co.uk/Arequipa-Hotels-Casa-Andina-Premium-Arequipa.319801.ksp'],['Tripadvisor',114,205,'USD',T13],['Momondo',91,168,'USD',PM('Casa-Andina-Premium-Arequipa.mhd319801','arequipa')],['Hotels.com',141,0,'USD','https://www.hotels.com/ho274465/casa-andina-premium-arequipa-arequipa-peru/'],['Planet of Hotels',164,0,'USD',PP+'arequipa/casa-andina-premium-arequipa','average']],[['Tripadvisor',4.6,5,2056,T13],['Kayak',8.9,10,562,'https://www.kayak.co.uk/Arequipa-Hotels-Casa-Andina-Premium-Arequipa.319801.ksp'],['Booking.com',9.1,10,225,PP+'arequipa/casa-andina-premium-arequipa']],''],
+['Tierra Viva Arequipa Plaza','Hotel','Historic centre',[['Booking.com',66,0,'USD',BP+'tierra-viva-arequipa-plaza.html'],['HotelsCombined',61,0,'USD',HX('Tierra_Viva_Arequipa_Plaza')],['Momondo',59,295,'USD',PM('Tierra-Viva-Arequipa-Plaza.mhd645991','arequipa')]],[['HotelsCombined',8.7,10,847,HX('Tierra_Viva_Arequipa_Plaza')],['Tripadvisor',4.7,5,962,T14],['Booking.com',9,10,220,BP+'tierra-viva-arequipa-plaza.html']],'']],
+Puno:[
+['Casa Andina Premium Puno','Hotel','Lake Titicaca shore',[['Momondo',74,256,'USD',PM('Casa-Andina-Premium-Puno.mhd188814','puno')],['Google Hotels',89,120,'USD','https://www.google.com.mt/travel/hotels/entity/ChgItta-wMvLr4ihARoLL2cvMXRkMDFrOXEQAQ'],['Tripadvisor',138,247,'USD',T15],['Trip.com',191,0,'USD','https://us.trip.com/hotels/puno-hotel-detail-6211981/casa-andina-premium-puno/','average']],[['Tripadvisor',4.2,5,2064,T15],['Google',4.4,5,714,'https://www.google.com.mt/travel/hotels/entity/ChgItta-wMvLr4ihARoLL2cvMXRkMDFrOXEQAQ'],['Kayak',9.1,10,431,'https://www.nz.kayak.com/Puno-Hotels-Casa-Andina-Premium-Puno.188814.ksp'],['Booking.com',8.3,10,111,'https://www.booking.com/reviews/pe/hotel/casa-andina-private-collection-puno.en-gb.html'],['Priceline',8.2,10,121,'https://www.priceline.com/hotel-deals/w51835204/PE/Puno/Puno/Casa-Andina-Premium-Puno/reviews.html']],'']],
+Paracas:[
+['DoubleTree Resort by Hilton Paracas','Resort','Paracas Bay',[['Kayak',211,0,'SGD','https://www.kayak.sg/Paracas-Hotels-DoubleTree-Resort-by-Hilton-Paracas---Peru.286887.ksp'],['Tripadvisor',177,340,'USD',T17],['MakeMyTrip',186,0,'USD','https://www.makemytrip.global/hotels-international/en-us/peru/pisco-hotels/doubletree_resort_by_hilton_hotel_paracas_peru-details.html','before taxes']],[['Kayak',8.6,10,1573,'https://www.kayak.sg/Paracas-Hotels-DoubleTree-Resort-by-Hilton-Paracas---Peru.286887.ksp'],['Tripadvisor',4.5,5,2458,T17],['Booking.com',8.6,10,1579,'https://www.booking.com/reviews/pe/hotel/doubletree-by-hilton-resort-peru-paracas.html'],['MakeMyTrip',4.4,5,572,'https://www.makemytrip.global/hotels-international/en-us/peru/pisco-hotels/doubletree_resort_by_hilton_hotel_paracas_peru-details.html']],'One Kayak page now calls it The Legend Paracas Resort, so it may have a new name.']],
+Huacachina:[
+["Banana's Adventure Hostel",'Budget','By the oasis',[['Tripadvisor',45,146,'USD',T18],['Expedia',79,0,'USD','https://www.expedia.com/es/Oasis-De-La-Huacachina-Hoteles.0-l6266783-0.Guia-Viajes-Filter-Hoteles']],[['Hostelworld',9.6,10,3530,'https://www.hostelworld.com/hostels/p/55615/banana-s-adventure/'],['Booking.com',9.1,10,1795,BP+'banana-s-adventure.html'],['Tripadvisor',4.2,5,652,T18]],'One guest called it expensive for a hostel.'],
+['Hotel El Huacachinero','Hotel','By the dunes',[['Tripadvisor',64,144,'USD',T19],['Huacachina.com',75,0,'USD','https://www.huacachina.com/travel-tips/best-oasis-view-hotels-in-huacachina-worth-the-extra-cost/']],[['Tripadvisor',3.8,5,704,T19]],'The garden and pool are praised. Rooms and breakfast are described as basic.']]};
 const idOf=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
-const seed={'Kota Kinabalu':{at:C,stays:RAW.map(([name,type,area,p,r,note,off])=>({id:idOf(name),name,type,area,note,off,prices:p.map(([site,lo,hi,c,url,what])=>({site,lo:gbp(lo,c),hi:hi?gbp(hi,c):null,url,what,at:C})),revs:r.map(([site,score,out,n,url])=>({site,score,out,n,url}))})),offers:[
+const mk=l=>l.map(([name,type,area,p,r,note,off,dorm])=>({id:idOf(name),name,type,area,note,off,dorm:!!dorm,prices:p.map(([site,lo,hi,c,url,what])=>({site,lo:gbp(lo,c),hi:hi?gbp(hi,c):null,url,what,at:C})),revs:r.map(([site,score,out,n,url])=>({site,score,out,n,url}))}));
+const seed={...Object.fromEntries(Object.entries(PERU).map(([c,l])=>[c+', Peru',{at:C,stays:mk(l),offers:[]}])),'Kota Kinabalu':{at:C,stays:mk(RAW),offers:[
  {stay:'kota-kinabalu-marriott-hotel',title:'Stay Longer and Save',from:'2026-12-23',to:'2027-03-31',say:'A lower rate on Deluxe Seaview rooms for longer stays. The hotel’s page was last read some months ago, so confirm the dates.',src:'Marriott',url:'https://www.marriott.com/en-us/hotels/bkikk-kota-kinabalu-marriott-hotel/overview/'},
  {stay:'hyatt-centric-kota-kinabalu',title:'Member rate',by:'2027-01-01',say:'A discount off the standard rate for World of Hyatt members who book on hyatt.com.',src:'Hyatt',url:'https://www.hyatt.com/hyatt-centric/en-US/bkict-hyatt-centric-kota-kinabalu/offers/8d44wvb5dnh6awhde9gq8t9dcxp6yrk1dgpq6ttdenr68rbmcm'}]}};
-const WIDE=[{title:'Agoda Christmas sale, extra 15% off',to:'2027-03-30',say:'Malaysia is on the list of countries. Check in on or before 30 March 2027.',src:'Agoda',url:'https://www.agoda.com/ChristmasSale?cid=1975663'},
+const WIDE={PE:[{who:'15 Casa Andina hotels in Peru',title:'Casa Andina, up to 35% off',by:'2026-12-31',say:'Advertised on the chain’s own site. The search did not show which stay dates it covers.',src:'Casa Andina',url:'https://www.casa-andina.com/en'}],MY:[{title:'Agoda Christmas sale, extra 15% off',to:'2027-03-30',say:'Malaysia is on the list of countries. Check in on or before 30 March 2027.',src:'Agoda',url:'https://www.agoda.com/ChristmasSale?cid=1975663'},
  {title:'Booking.com Late Escape, 15% off',by:'2027-01-15',say:'Listed by a voucher site. Not confirmed on Booking.com.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'},
- {title:'Agoda voucher, about 15% off Malaysia hotels',by:'2027-01-10',say:'Listed by a voucher site. Not confirmed on Agoda.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'}];
-const BUSY=[['2027-02-04','2027-02-14','Chinese New Year is on 6 February 2027'],['2027-03-06','2027-03-16','Hari Raya is around 10 March 2027'],['2027-03-26','2027-04-11','Easter school holidays fall in these dates'],['2027-05-29','2027-06-01','The Kaamatan harvest festival is on 30 and 31 May'],['2027-07-01','2027-08-31','July and August are peak season'],['2026-12-18','2027-01-04','Christmas and New Year fall in these dates'],['2027-12-18','2028-01-04','Christmas and New Year fall in these dates']];
+ {title:'Agoda voucher, about 15% off Malaysia hotels',by:'2027-01-10',say:'Listed by a voucher site. Not confirmed on Agoda.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'}]};
+const XMAS=[['2026-12-18','2027-01-04','Christmas and New Year fall in these dates, so book early.'],['2027-12-18','2028-01-04','Christmas and New Year fall in these dates, so book early.']];
+const BUSY={MY:[['2027-02-04','2027-02-14','Chinese New Year is on 6 February 2027, so book early.'],['2027-03-06','2027-03-16','Hari Raya is around 10 March 2027, so book early.'],['2027-03-26','2027-04-11','Easter school holidays fall in these dates, so book early.'],['2027-05-29','2027-06-01','The Kaamatan harvest festival is on 30 and 31 May.'],['2027-07-01','2027-08-31','July and August are peak season, so book early.']],PE:[['2027-02-01','2027-02-28','The Inca Trail closes for February, and it is the wet season in the Andes. Rooms are usually cheaper.'],['2027-03-21','2027-03-28','Holy Week ends on Easter Sunday, 28 March 2027. Cusco gets busy.'],['2027-06-18','2027-07-04','Inti Raymi is on 24 June, one of the busiest weeks of the year in Cusco.'],['2027-07-24','2027-07-31','Peru’s Independence holiday is on 28 and 29 July, so book early.'],['2027-06-01','2027-08-31','June to August is dry season and the busiest time, so book early.']]};
+const TAX={MY:()=>`Guests who are not Malaysian also pay a tourism tax of RM10 a room each night: RM${10*nights()*P.rm} for this stay.`,PE:()=>'Ask each hotel whether its price includes the IGV sales tax. Many take it off for foreign visitors who show a passport and are staying under 60 days.'};
 
 // ---- state
-const pr=store.get('prefs')||{};let city=pr.city||'Kota Kinabalu',sort=pr.sort||'value',cur=pr.cur||'GBP',on=new Set(),tab='compare',job=null,note='',ready='',sample=null,db=null,uid=null,pend='',open=new Set();
+const pr=store.get('prefs')||{};let cc=CT[pr.cc]?pr.cc:'MY',city=pr.city??'Kota Kinabalu',vw=null,extra=store.get('extra')||{},sort=pr.sort||'value',cur=pr.cur||'GBP',on=new Set(),tab='compare',job=null,note='',ready='',sample=null,db=null,uid=null,pend='',open=new Set();
 const first=()=>{const d=today()<'2027-02-20'?'2027-03-08':add(today(),60);return{in:d,out:add(d,14),ad:2,rm:1,eg:true}};
 let P={...first(),...(store.get('draft')||{})};if(P.in<today())P={...first(),ad:P.ad,rm:P.rm};
 let fav=store.get('fav')||{},chk=store.get('chk')||{},plans=store.get('plans')||[],gone=store.get('gone')||[];
-const data={},get=c=>data[c]??=store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]},now=()=>get(city),ckey=c=>'c-'+idOf(c);
+const data={},get=c=>data[c]??=store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]},ckey=c=>'c-'+idOf(c);
 const put=(id,v)=>db&&uid?db.doc('data/users/'+uid+'/'+id).set(JSON.parse(JSON.stringify(v))):Promise.reject();
-const prefs=()=>store.set('prefs',{city,sort,cur}),draft=()=>store.set('draft',P),nights=()=>gap(P.in,P.out);
-const favs=()=>fav[city]||[];
+const prefs=()=>store.set('prefs',{cc,city,sort,cur}),draft=()=>store.set('draft',P),nights=()=>gap(P.in,P.out);
+// a place is a town in a country; its saved data sits under one key ('' as the town means the whole country)
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),key=(t,k=cc)=>k==='MY'?t:t+', '+cname(k),towns=()=>[...new Set([...(CT[cc]||[]),...(extra[cc]||[])])];
+const where=()=>city||'All of '+cname(cc),here=()=>(city?city+', ':'')+cname(cc);
+const now=()=>vw??=(()=>{const o={at:null,stays:[],offers:[]};for(const t of city?[city]:towns()){const k=key(t),d=get(k);if(d.at>(o.at||''))o.at=d.at;for(const s of d.stays)o.stays.push({...s,_k:k,_c:t});for(const x of d.offers)o.offers.push({...x,_k:k,_c:t})}return o})();
+const isFav=s=>(fav[s._k]||[]).includes(s.id);
+const addTown=t=>{if(!towns().includes(t)){(extra[cc]??=[]).push(t);store.set('extra',extra);put('extra',{all:extra}).catch(()=>{})}};
+const setCur=c=>{const o=cur;cur=c;for(const i of['lo','hi']){const n=parseFloat($(i).value);if(n)$(i).value=Math.round(n/FX[o]*FX[cur])}};
+const setPlace=(k,t)=>{if(job)job.ctl.abort();cc=k;city=t;vw=null;note='';open.clear();$('other').hidden=true;if(!curs().includes(cur))setCur('GBP');prefs()};
+const curs=()=>[...new Set(['GBP','USD','EUR',LOC[cc]].filter(Boolean))];
 
 // ---- one price and one rating per place
 const FAM=['Kayak','Momondo','HotelsCombined'];
-const price=s=>{const l=s.prices.filter(p=>p.what!=='average'&&p.what!=='teaser'),v=(l.length?l:s.prices).map(p=>p.lo).sort((a,b)=>a-b),m=v.length>>1;return v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null};
+const price=s=>{const l=s.prices.filter(p=>p.what!=='average'&&p.what!=='teaser'&&p.what!=='private room'),v=(l.length?l:s.prices).map(p=>p.lo).sort((a,b)=>a-b),m=v.length>>1;return v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null};
 const counted=s=>{const f=s.revs.filter(r=>FAM.includes(r.site)).sort((a,b)=>b.n-a.n)[0];return s.revs.filter(r=>!FAM.includes(r.site)||r===f)};
+const cost=s=>price(s)*nights()*(s.dorm?P.ad:P.rm);
 const total=s=>counted(s).reduce((a,r)=>a+(r.n||0),0);
 const rate=s=>{let a=0,b=0;for(const r of counted(s)){const w=Math.log10((r.n||5)+1);a+=w*r.score/r.out*10;b+=w}return b?a/b:null};
 const worth=s=>price(s)==null||rate(s)==null?-99:rate(s)-price(s)/40-(total(s)<100?1:0);
@@ -147,57 +440,61 @@ const by={value:(a,b)=>worth(b)-worth(a),price:(a,b)=>(price(a)??1e9)-(price(b)?
 // ---- offers
 const state=o=>(o.by&&o.by<today())||(o.to&&o.to<today())?'ended':(o.bookFrom||'')>today()?'soon':'on';
 const fits=o=>(!o.to||P.in<=o.to)&&(!o.from||P.in>=o.from);
-const own=s=>now().offers.filter(o=>o.stay===s.id&&state(o)!=='ended');
-const CH={Hotel:['Hotels',s=>s.type==='Hotel'],Resort:['Resorts',s=>s.type==='Resort'],Apartment:['Apartments',s=>s.type==='Apartment'],Budget:['Budget',s=>s.type==='Budget'],off:['Has a discount',s=>own(s).length>0],many:['500+ reviews',s=>total(s)>=500],fav:['Shortlisted',s=>favs().includes(s.id)]},TY=['Hotel','Resort','Apartment','Budget'];
+const own=s=>now().offers.filter(o=>o.stay===s.id&&o._k===s._k&&state(o)!=='ended');
+const CH={Hotel:['Hotels',s=>s.type==='Hotel'],Resort:['Resorts',s=>s.type==='Resort'],Apartment:['Apartments',s=>s.type==='Apartment'],Budget:['Budget',s=>s.type==='Budget'],off:['Has a discount',s=>own(s).length>0],many:['500+ reviews',s=>total(s)>=500],fav:['Shortlisted',isFav]},TY=['Hotel','Resort','Apartment','Budget'];
 
 // ---- booking sites opened on the planned dates
 const e=encodeURIComponent;
-const sites=name=>{const w=e((name?name+', ':'')+city+', Malaysia');return[['Booking.com',`https://www.booking.com/searchresults.en-gb.html?ss=${w}&checkin=${P.in}&checkout=${P.out}&group_adults=${P.ad}&no_rooms=${P.rm}&group_children=0&selected_currency=${cur}${name?'':'&order=price'}`],['Agoda',`https://www.agoda.com/search?textToSearch=${w}&checkIn=${P.in}&checkOut=${P.out}&los=${nights()}&rooms=${P.rm}&adults=${P.ad}&children=0&currency=${cur}`],['Expedia',`https://www.expedia.co.uk/Hotel-Search?destination=${w}&startDate=${P.in}&endDate=${P.out}&adults=${P.ad}&rooms=${P.rm}`],name?['Google',`https://www.google.com/travel/search?q=${w}`]:['Airbnb',`https://www.airbnb.co.uk/s/${e(city+', Malaysia')}/homes?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}`]]};
-const siteRows=n=>sites(n).map(([s,u])=>link(u,`<b>${s}</b><span>${s==='Google'?'set your dates there':nice(P.in)+', '+plural(nights(),'night')}</span>`)).join('');
+const sites=(name,town=city)=>{const pl=(town?town.replace(/ *\(.*/,'')+', ':'')+cname(cc),w=e((name?name+', ':'')+pl);return[['Booking.com',`https://www.booking.com/searchresults.en-gb.html?ss=${w}&checkin=${P.in}&checkout=${P.out}&group_adults=${P.ad}&no_rooms=${P.rm}&group_children=0&selected_currency=${cur}${name?'':'&order=price'}`],['Agoda',`https://www.agoda.com/search?textToSearch=${w}&checkIn=${P.in}&checkOut=${P.out}&los=${nights()}&rooms=${P.rm}&adults=${P.ad}&children=0&currency=${cur}`],['Expedia',`https://www.expedia.co.uk/Hotel-Search?destination=${w}&startDate=${P.in}&endDate=${P.out}&adults=${P.ad}&rooms=${P.rm}`],name?['Google',`https://www.google.com/travel/search?q=${w}`]:['Airbnb',`https://www.airbnb.co.uk/s/${e(pl)}/homes?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}`]]};
+const siteRows=(n,t)=>sites(n,t).map(([s,u])=>link(u,`<b>${s}</b><span>${s==='Google'?'set your dates there':nice(P.in)+', '+plural(nights(),'night')}</span>`)).join('');
 
 // ---- drawing
 const range=()=>`${nice(P.in)} to ${nice(P.out)}`;
 const what=o=>[o.by&&'Book by '+nice(o.by),o.bookFrom&&o.bookFrom>today()&&'Opens '+nice(o.bookFrom),o.from&&o.to?`Stay ${nice(o.from)} to ${nice(o.to)}`:o.to&&'Stay by '+nice(o.to)].filter(Boolean).join('. ');
-const favBtn=s=>`<button data-fav="${esc(s.id)}" aria-pressed="${favs().includes(s.id)}">${favs().includes(s.id)?'Remove from shortlist':'Add to shortlist'}</button>`;
+const favBtn=s=>`<button data-fav="${esc(s.id)}" data-at="${esc(s._k)}" aria-pressed="${isFav(s)}">${isFav(s)?'Remove from shortlist':'Add to shortlist'}</button>`;
 function card(s,max){const p=price(s),r=rate(s),n=total(s),c=counted(s),o=own(s);
- return `<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft" style="margin-top:4px">${esc([s.type,s.area].filter(Boolean).join(', '))}</p></div><div class="fare">${p!=null?show(p):''}<small>${p!=null?'a night':'no price yet'}</small></div></div>
+ return `<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft" style="margin-top:4px">${esc([s.type,s.area,!city&&s._c].filter(Boolean).join(', '))}</p></div><div class="fare">${p!=null?show(p):''}<small>${p!=null?(s.dorm?'a night,<br>dorm bed':'a night'):'no price yet'}</small></div></div>
 ${p!=null?`<div class="track"><i style="width:${p/max*100}%"></i></div>`:''}
 <p>${r!=null?`<span class="score">${r.toFixed(1)}</span>${n?n.toLocaleString('en-GB')+' reviews on '+plural(c.length,'site'):plural(c.length,'site')}${n&&n<100?'. Too few to rely on':''}`:'No reviews found yet'}</p>
-${p!=null?`<p>About <b>${show(p*nights()*P.rm)}</b> for ${plural(nights(),'night')}${P.rm>1?', '+P.rm+' rooms':''}</p>`:''}
+${p!=null?`<p>About <b>${show(cost(s))}</b> for ${plural(nights(),'night')}${s.dorm?', '+plural(P.ad,'bed'):P.rm>1?', '+P.rm+' rooms':''}</p>`:''}
 ${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${o.map(x=>`<p><span class="tag ${fits(x)?'on':''}">${esc(x.title)}</span> <span class="soft">${esc(what(x))}</span></p>`).join('')}
-<details data-k="${esc(s.id)}" ${open.has(s.id)?'open':''}><summary>Prices, reviews and availability</summary>
-<h4>Check your dates</h4>${siteRows(s.name)}
+<details data-k="${esc(s._k+s.id)}" ${open.has(s._k+s.id)?'open':''}><summary>Prices, reviews and availability</summary>
+<h4>Check your dates</h4>${siteRows(s.name,s._c)}
 <h4>Prices seen, a night</h4>${s.prices.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${show(x.lo)}${x.hi?' to '+show(x.hi):''}${x.what?', '+esc(x.what==='teaser'?'cheapest rate listed':x.what):''}<br>${esc(nice(x.at||C))}</span>`)).join('')||'<p class="soft">None yet.</p>'}
-<h4>Reviews</h4>${s.revs.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${x.score} out of ${x.out}${x.n?', '+x.n.toLocaleString('en-GB')+' reviews':''}${c.includes(x)?'':'<br>not counted twice'}</span>`)).join('')}${link('https://www.google.com/search?q='+e(s.name+' '+city+' reviews'),'<b>More reviews</b><span>search Google</span>')}
+<h4>Reviews</h4>${s.revs.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${x.score} out of ${x.out}${x.n?', '+x.n.toLocaleString('en-GB')+' reviews':''}${c.includes(x)?'':'<br>not counted twice'}</span>`)).join('')}${link('https://www.google.com/search?q='+e(s.name+' '+s._c+' reviews'),'<b>More reviews</b><span>search Google</span>')}
 ${s.off?`<h4>Offers page</h4>${link(s.off,'<b>The hotel’s own promotions</b><span>open</span>')}`:''}</details>
 <div class="btns" style="grid-template-columns:1fr">${favBtn(s)}</div></article>`}
 const val=i=>{const n=parseFloat($(i).value.replace(/[^\d.]/g,''));return Number.isFinite(n)?n/FX[cur]:null};
 function drawCompare(){const a=now().stays,q=$('q').value.trim().toLowerCase(),lo=val('lo'),hi=val('hi'),mr=+$('mr').value,ty=[...on].filter(k=>TY.includes(k)),ot=[...on].filter(k=>!TY.includes(k));
- const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=a.filter(s=>q.split(/\s+/).every(w=>flat(s.name+' '+s.area).includes(flat(w)))&&(lo==null||(price(s)??-1)>=lo)&&(hi==null||(price(s)??1e9)<=hi)&&(!mr||(rate(s)??0)>=mr)&&(!ty.length||ty.some(k=>CH[k][1](s)))&&ot.every(k=>CH[k][1](s))).sort(by[sort]);
- const best=a.filter(s=>price(s)!=null&&rate(s)>=8.5&&total(s)>=100).sort(by.price)[0],top=a.filter(s=>price(s)!=null&&total(s)>=100).sort(by.rate)[0],max=Math.max(1,...a.map(s=>price(s)||0));
- $('pick').innerHTML=best?`<div class="pick"><p>Cheapest stay rated 8.5 or better in ${esc(city)}</p><b>${show(price(best))} a night</b><p>${esc(best.name)}, about ${show(price(best)*nights()*P.rm)} for ${plural(nights(),'night')}.${top&&top!==best?` The highest rated is ${esc(top.name)} at ${show(price(top))}.`:''}</p></div>`:`<div class="pick"><h2>${esc(city)}</h2><p>${a.length?'Nothing here is rated 8.5 or better yet.':'No places saved here yet. Tap Refresh to search the web, or open your dates on a booking site below.'}</p></div>`;
+ const l=a.filter(s=>q.split(/\s+/).every(w=>flat(s.name+' '+(s.area||'')+' '+s._c).includes(flat(w)))&&(lo==null||(price(s)??-1)>=lo)&&(hi==null||(price(s)??1e9)<=hi)&&(!mr||(rate(s)??0)>=mr)&&(!ty.length||ty.some(k=>CH[k][1](s)))&&ot.every(k=>CH[k][1](s))).sort(by[sort]);
+ const best=a.filter(s=>price(s)!=null&&rate(s)>=8.5&&total(s)>=100&&!s.dorm).sort(by.price)[0],top=a.filter(s=>price(s)!=null&&total(s)>=100).sort(by.rate)[0],max=Math.max(1,...a.map(s=>price(s)||0));
+ $('pick').innerHTML=best?`<div class="pick"><p>Cheapest stay rated 8.5 or better in ${esc(city||cname(cc))}</p><b>${show(price(best))} a night</b><p>${esc(best.name)}${city?'':' in '+esc(best._c)}, about ${show(cost(best))} for ${plural(nights(),'night')}.${top&&top!==best?` The highest rated is ${esc(top.name)} at ${show(price(top))}.`:''}</p></div>`:`<div class="pick"><h2>${esc(where())}</h2><p>${a.length?'Nothing here is rated 8.5 or better yet.':'No places saved here yet. Tap Refresh to search the web, or open your dates on a booking site below.'}</p></div>`;
+ const tn=towns().map(t=>[t,get(key(t)).stays.length]).filter(x=>x[1]),all=tn.reduce((n,x)=>n+x[1],0);$('towns').hidden=tn.length<2;$('towns').innerHTML=tn.length<2?'':[['',all],...tn].map(([t,n],i)=>`<button id="t-${i}" data-town="${esc(t)}" aria-pressed="${t===city}">${esc(t||'All cities')} ${n}</button>`).join('');
  $('chips').innerHTML=Object.entries(CH).map(([k,v])=>`<button id="c-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${v[0]}</button>`).join('');
  $('count').textContent=a.length?`${l.length} of ${a.length} places. Last checked ${nice(now().at||C)}.${P.eg?' Totals use example dates until you pick yours.':''}`:'';
  $('list').innerHTML=a.length?l.map(s=>card(s,max)).join('')||`<div style="padding:20px 0"><p>Nothing here matches.</p>${q?`<button class="go" data-find style="margin-top:12px" ${job||ready!=='yes'?'disabled':''}>Search the web for “${esc($('q').value.trim())}”</button>`:'<button data-clear style="margin-top:12px">Clear filters</button>'}</div>`:`<div>${siteRows('')}</div>`;
  btn()}
 function btn(){document.querySelectorAll('[data-go],[data-off],[data-find]').forEach(b=>b.disabled=!!job||ready!=='yes');prog()}
-function drawOffers(){const ord={on:0,soon:1,ended:2},l=[...now().offers.map(o=>({...o,who:now().stays.find(s=>s.id===o.stay)?.name||o.name||city})),...WIDE.map(o=>({...o,who:'Any place on that site'}))].sort((a,b)=>ord[state(a)]-ord[state(b)]);
- $('ohead').textContent=`${city}, checked against ${range()}. Prices elsewhere in the app do not include these.`;
+function drawOffers(){const ord={on:0,soon:1,ended:2},l=[...now().offers.map(o=>({...o,who:now().stays.find(s=>s.id===o.stay)?.name||o.name||o._c})),...(WIDE[cc]||[]).map(o=>({who:'Any place on that site',...o}))].sort((a,b)=>ord[state(a)]-ord[state(b)]);
+ $('ohead').textContent=l.length?`${where()}, checked against ${range()}. Prices elsewhere in the app do not include these.`:`No discounts saved for ${where()} yet.`;
  $('offs').innerHTML=l.map(o=>{const s=state(o);return`<article><h3>${esc(o.title)}</h3><p>${esc(o.who)}</p><p><span class="tag ${s!=='ended'&&fits(o)?'on':''}">${s==='ended'?'Ended':!fits(o)?'Not for your dates':s==='soon'?'Coming up':o.to?'Fits your dates':'On now'}</span></p><p>${esc(what(o)||'No end date given.')}</p>${o.say?`<p class="soft">${esc(o.say)}</p>`:''}<p>${link(o.url,'Open at '+esc(o.src||'the source'),'')}</p></article>`}).join('')}
-const ck=id=>[city,id,P.in,P.out,P.ad,P.rm].join('|');
-function drawSum(){const f=now().stays.filter(s=>favs().includes(s.id)),yes=f.filter(s=>chk[ck(s.id)]?.st==='yes'&&chk[ck(s.id)].cost).sort((a,b)=>chk[ck(a.id)].cost-chk[ck(b.id)].cost)[0],b=BUSY.find(x=>P.in<=x[1]&&P.out>=x[0]);
- $('sum').innerHTML=`<b>${esc(city)}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes.id)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}, so book early.</p>`:''}<p>Guests who are not Malaysian also pay a tourism tax of RM10 a room each night: RM${10*nights()*P.rm} for this stay.</p>`}
+const ck=s=>[s._k,s.id,P.in,P.out,P.ad,P.rm].join('|');
+function drawSum(){const f=now().stays.filter(isFav),yes=f.filter(s=>chk[ck(s)]?.st==='yes'&&chk[ck(s)].cost).sort((a,b)=>chk[ck(a)].cost-chk[ck(b)].cost)[0],b=[...(BUSY[cc]||[]),...XMAS].find(x=>P.in<=x[1]&&P.out>=x[0]);
+ $('sum').innerHTML=`<b>${esc(where())}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}</p>`:''}<p>${TAX[cc]?TAX[cc]():'Some places add a city or tourist tax at check-in, so look for it in the total.'}</p>`}
 function drawPlan(){
  $('ad').value=P.ad;$('rm').value=P.rm;$('lens').innerHTML=[3,7,14,21,28].map(n=>`<button type="button" id="len-${n}" data-len="${n}" aria-pressed="${nights()===n}">${n<7?n+' nights':plural(n/7,'week')}</button>`).join('');
  $('cityLinks').innerHTML='<h3>Everything free on your dates</h3>'+siteRows('');drawSum();
- const f=now().stays.filter(s=>favs().includes(s.id)).sort(by[sort]);
- $('short').innerHTML=f.map(s=>{const c=chk[ck(s.id)]||{},p=price(s);return`<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${rate(s)!=null?'Rated '+rate(s).toFixed(1)+'. ':''}${esc(s.area||'')}</p></div><div class="fare">${c.cost?show(c.cost):p!=null?show(p*nights()*P.rm):''}<small>${c.cost?'total you found':p!=null?'rough total':'no price yet'}</small></div></div>${siteRows(s.name)}
-<div class="btns yn"><button data-st="yes" data-id="${esc(s.id)}" aria-pressed="${c.st==='yes'}">Available</button><button data-st="no" data-id="${esc(s.id)}" aria-pressed="${c.st==='no'}">Full</button></div>
-<label for="k-${esc(s.id)}" style="margin-top:12px">Total price it showed (${cur==='GBP'?'£':'RM'})<input id="k-${esc(s.id)}" data-cost="${esc(s.id)}" inputmode="decimal" placeholder="Not checked" value="${c.cost?Math.round(c.cost*FX[cur]):''}"></label><button data-fav="${esc(s.id)}" style="margin-top:8px">Remove from shortlist</button></article>`}).join('')||'<div style="padding:16px 0"><p>Nothing shortlisted yet.</p><button data-tab="compare" style="margin-top:10px">Compare places</button></div>';
- $('plans').innerHTML=plans.length?'<h2>Saved plans</h2><div class="list">'+plans.map(p=>`<article><h3>${esc(p.city)}</h3><p>${nice(p.in)} to ${nice(p.out)}</p><p class="soft">${plural(p.ad,'adult')}, ${plural(p.fav?.length||0,'place')} shortlisted</p><div class="btns"><button data-load="${esc(p.id)}">Open</button><button data-rm="${esc(p.id)}">${pend===p.id?'Tap again to delete':'Delete'}</button></div></article>`).join('')+'</div>':''}
+ const f=now().stays.filter(isFav).sort(by[sort]);
+ $('short').innerHTML=f.map(s=>{const c=chk[ck(s)]||{},p=price(s);return`<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${rate(s)!=null?'Rated '+rate(s).toFixed(1)+'. ':''}${esc([s.area,!city&&s._c].filter(Boolean).join(', '))}</p></div><div class="fare">${c.cost?show(c.cost):p!=null?show(cost(s)):''}<small>${c.cost?'total you found':p!=null?'rough total':'no price yet'}</small></div></div>${siteRows(s.name,s._c)}
+<div class="btns yn"><button data-st="yes" data-id="${esc(s.id)}" data-at="${esc(s._k)}" aria-pressed="${c.st==='yes'}">Available</button><button data-st="no" data-id="${esc(s.id)}" data-at="${esc(s._k)}" aria-pressed="${c.st==='no'}">Full</button></div>
+<label for="k-${esc(idOf(s._k)+s.id)}" style="margin-top:12px">Total price it showed (${sym(cur)})<input id="k-${esc(idOf(s._k)+s.id)}" data-cost="${esc(s.id)}" data-at="${esc(s._k)}" inputmode="decimal" placeholder="Not checked" value="${c.cost?Math.round(c.cost*FX[cur]):''}"></label><button data-fav="${esc(s.id)}" data-at="${esc(s._k)}" style="margin-top:8px">Remove from shortlist</button></article>`}).join('')||'<div style="padding:16px 0"><p>Nothing shortlisted yet.</p><button data-tab="compare" style="margin-top:10px">Compare places</button></div>';
+ $('plans').innerHTML=plans.length?'<h2>Saved plans</h2><div class="list">'+plans.map(p=>`<article><h3>${esc((p.city||'All cities')+', '+cname(p.cc||'MY'))}</h3><p>${nice(p.in)} to ${nice(p.out)}</p><p class="soft">${plural(p.ad,'adult')}, ${plural(p.favs?Object.values(p.favs).flat().length:p.fav?.length||0,'place')} shortlisted</p><div class="btns"><button data-load="${esc(p.id)}">Open</button><button data-rm="${esc(p.id)}">${pend===p.id?'Tap again to delete':'Delete'}</button></div></article>`).join('')+'</div>':''}
 function prog(){const p=$('prog');p.hidden=!job&&!note;p.innerHTML=job?job.lanes.map(l=>`<p><b>${esc(l.name)}:</b> ${esc(l.msg)}</p>`).join('')+'<button data-stop>Stop</button>':note?`<p>${esc(note)}</p><button data-ok>Dismiss</button>`:''}
-function heads(){$('city').innerHTML=[...new Set([...CITIES,city])].map(c=>`<option ${c===city?'selected':''}>${esc(c)}</option>`).join('');$('din').value=P.in;$('dout').value=P.out;$('din').min=today();$('dout').min=add(P.in,1);$('sort').value=sort;$('cur').value=cur}
-function draw(){for(const t of['compare','offers','plan'])$('v-'+t).hidden=t!==tab;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));heads();drawCompare();drawOffers();drawPlan()}
+function heads(){const op=k=>`<option value="${k}" ${k===cc?'selected':''}>${esc(cname(k))}</option>`,n=t=>get(key(t)).stays.length;$('cc').innerHTML=`<optgroup label="With places saved">${op('MY')+op('PE')}</optgroup><optgroup label="Every country">${Object.keys(CT).filter(k=>k!=='MY'&&k!=='PE').map(op).join('')}</optgroup>`;
+ $('city').innerHTML=`<option value="">All cities</option>`+towns().map(t=>`<option value="${esc(t)}" ${t===city?'selected':''}>${esc(t)}${n(t)?' ('+n(t)+')':''}</option>`).join('')+'<option value="+">Another place…</option>';
+ for(const k of['MY','PE','any'])$('sc-'+k).toggleAttribute('hidden',k!==(k==='any'?(['MY','PE'].includes(cc)?'':'any'):cc));
+ $('cur').innerHTML=curs().map(c=>`<option value="${c}">${esc(new Intl.DisplayNames(['en-GB'],{type:'currency'}).of(c))}</option>`).join('');$('fxn').textContent='Converted at £1 = '+curs().slice(1).map(c=>(c==='USD'?'US':'')+sym(c)+FX[c].toLocaleString('en-GB',{maximumFractionDigits:2})).join(' = ')+' on 28 December 2026.';$('din').value=P.in;$('dout').value=P.out;$('din').min=today();$('dout').min=add(P.in,1);$('sort').value=sort;$('cur').value=cur}
+function draw(){vw=null;for(const t of['compare','offers','plan'])$('v-'+t).hidden=t!==tab;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));heads();drawCompare();drawOffers();drawPlan()}
 const go=t=>{tab=['offers','plan'].includes(t)?t:'compare';draw()},nav=t=>{if(location.hash!=='#'+t)location.hash=t;go(t);scrollTo(0,document.querySelector('main').offsetTop-8)};
 const typing=()=>document.activeElement?.matches('main input,main select,header input');
 
@@ -205,53 +502,59 @@ const typing=()=>document.activeElement?.matches('main input,main select,header 
 const str=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null,num=(v,a,b)=>v!=null&&v!==''&&Number.isFinite(+v)&&+v>=a&&+v<=b?+v:null,url=v=>typeof v==='string'&&/^https:\/\/[^\s"<>]+$/.test(v)?v.slice(0,600):null,day=v=>typeof v==='string'&&/^20\d\d-[01]\d-[0-3]\d$/.test(v)?v:null;
 const core=n=>idOf(n).replace(/\b(hotel|the|kota-kinabalu|resort|and|spa|by|city-centre)\b/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
 const match=(c,n)=>c.stays.find(s=>s.id===idOf(n))||c.stays.find(s=>core(s.name)&&core(s.name)===core(n));
-function merge(c,o){const nm=str(o.name,90);
+// in the all-cities view each result names its own town
+function dest(o){if(city)return city;const t=str(o.city,50);if(!t)return null;const f=flat(t),l=towns(),h=l.find(x=>flat(x)===f)||l.find(x=>flat(x).replace(/ *\(.*/,'')===f||flat(x).includes('('+f+')'))||(f.length>3&&l.find(x=>f.startsWith(flat(x)+' ')||f.startsWith(flat(x)+',')));if(h)return h;if(!/^[\p{L} '’.-]+$/u.test(t))return null;addTown(t);return t}
+function merge(o,hit){const tn=dest(o);if(!tn)return false;const k=key(tn),c=get(k);if(!mergeInto(c,o))return false;hit.add(k);vw=null;return true}
+function mergeInto(c,o){const nm=str(o.name,90);
  if(o.offer){const t=str(o.offer,120),u=url(o.url);if(!t||!u)return false;const s=nm&&match(c,nm),x={stay:s?.id||null,name:nm,title:t,by:day(o.bookBy),bookFrom:day(o.bookFrom),from:day(o.stayFrom),to:day(o.stayTo),say:str(o.terms,240),src:str(o.src,50),url:u};if(state(x)==='ended')return false;const i=c.offers.findIndex(y=>y.title===t&&(y.stay===x.stay));i<0?c.offers.push(x):c.offers[i]=x;return true}
  if(!nm)return false;let s=match(c,nm),fresh=!s;s||={id:idOf(nm),name:nm,type:TY.includes(o.type)?o.type:'Hotel',area:str(o.area,60),prices:[],revs:[]};if(!s.id)return false;let got=false;
  for(const p of Array.isArray(o.prices)?o.prices.slice(0,8):[]){const lo=num(p?.low,3,5000),u=url(p?.url),site=str(p?.site,40);if(lo==null||!u||!site)continue;const x={site,lo,hi:num(p.high,lo,20000),url:u,what:str(p.what,40),at:today()},i=s.prices.findIndex(y=>y.site===site);i<0?s.prices.push(x):s.prices[i]=x;got=true}
  for(const r of Array.isArray(o.reviews)?o.reviews.slice(0,8):[]){const out=+r?.out===5?5:10,sc=num(r?.score,0,out),u=url(r?.url),site=str(r?.site,40);if(sc==null||!u||!site)continue;const x={site,score:sc,out,n:num(r.n,1,1e7),url:u},i=s.revs.findIndex(y=>y.site===site);i<0?s.revs.push(x):s.revs[i]=x;got=true}
  if(got){const sy=str(o.summary,240);if(sy)s.note=sy;if(fresh)c.stays.push(s)}return got}
 const SHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary. One line per place:
-{"name":"exact name of the property","type":"Hotel" or "Resort" or "Apartment" or "Budget","area":"part of town","prices":[{"site":"Booking.com","low":lowest nightly room rate in GBP as a number,"high":highest or null,"what":"average" if it is an average, else null,"url":"https://..."}],"reviews":[{"site":"Tripadvisor","score":4.5,"out":5 or 10,"n":number of reviews,"url":"https://..."}],"summary":"one plain sentence in your own words on what recent guests say, or null"}
+{"name":"exact name of the property",${city?'':'"city":"town or city it is in",'}"type":"Hotel" or "Resort" or "Apartment" or "Budget","area":"part of town","prices":[{"site":"Booking.com","low":lowest nightly room rate in GBP as a number,"high":highest or null,"what":"average" if it is an average, else null,"url":"https://..."}],"reviews":[{"site":"Tripadvisor","score":4.5,"out":5 or 10,"n":number of reviews,"url":"https://..."}],"summary":"one plain sentence in your own words on what recent guests say, or null"}
 Give figures from as many different travel sites as you can find for each place. Convert other currencies to GBP. Never guess a price, score or count: leave the entry out. Use only URLs from your search results.`;
 const OSHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary:
-{"name":"exact property name, or the booking site if it covers every property","offer":"short name of the discount and its size","bookFrom":"YYYY-MM-DD or null","bookBy":"YYYY-MM-DD or null","stayFrom":"YYYY-MM-DD or null","stayTo":"YYYY-MM-DD or null","terms":"minimum nights and other conditions in one sentence","src":"site name","url":"https://..."}
+{${city?'':'"city":"town or city it is in",'}"name":"exact property name, or the booking site if it covers every property","offer":"short name of the discount and its size","bookFrom":"YYYY-MM-DD or null","bookBy":"YYYY-MM-DD or null","stayFrom":"YYYY-MM-DD or null","stayTo":"YYYY-MM-DD or null","terms":"minimum nights and other conditions in one sentence","src":"site name","url":"https://..."}
 Today is ${today()}. Leave out anything that has ended. Never guess a date or size: use null. Use only URLs from your search results.`;
 const ERR={not_granted:'Claude was not allowed to search. Reload the page to be asked again.',rate_limited:'Your Claude limit was reached. Try again later.',session_expired:'Please sign in to Claude again.',cancelled:'Stopped.'};
-async function search(lanes){if(job||!sample)return;const where=city,c=get(where),ctl=new AbortController(),j=job={ctl,lanes:lanes.map(l=>({...l,msg:'searching the web…',got:0}))};note='';draw();let bad='',t=0;
+async function search(lanes){if(job||!sample)return;const hit=new Set(),ctl=new AbortController(),j=job={ctl,lanes:lanes.map(l=>({...l,msg:'searching the web…',got:0}))};note='';draw();let bad='',t=0;
  const later=()=>{t||=setTimeout(()=>{t=0;typing()?prog():draw()},700)};
- await Promise.all(j.lanes.map(async l=>{let done=0;const eat=(text,end)=>{const ls=text.slice(done).split('\n'),last=end?'':ls.pop();done=text.length-last.length;for(const x of ls){const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)continue;try{if(merge(c,JSON.parse(x.slice(a,b+1)))){l.got++;l.msg=l.got+' found so far…'}}catch{}}later()};
+ await Promise.all(j.lanes.map(async l=>{let done=0;const eat=(text,end)=>{const ls=text.slice(done).split('\n'),last=end?'':ls.pop();done=text.length-last.length;for(const x of ls){const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)continue;try{if(!ctl.signal.aborted&&merge(JSON.parse(x.slice(a,b+1)),hit)){l.got++;l.msg=l.got+' found so far…'}}catch{}}later()};
   try{const r=await sample(l.ask+'\n\n'+l.shape,{webSearch:true,cache:false,signal:ctl.signal,onText:({text})=>eat(text)});eat(r.text,true);l.msg=l.got+' found'}catch(x){if(x?.text)eat(x.text,true);bad=x?.code||'x';l.msg=ERR[bad]||'the search failed'}}));
- clearTimeout(t);const got=j.lanes.reduce((a,l)=>a+l.got,0);if(got){c.at=today();c.city=where;store.set('c-'+where,c);put(ckey(where),c).catch(()=>{})}
+ clearTimeout(t);const got=j.lanes.reduce((a,l)=>a+l.got,0);for(const k of hit){const c=get(k);c.at=today();c.city=k;store.set('c-'+k,c);put(ckey(k),c).catch(()=>{})}
  job=null;note=bad?(ERR[bad]||'Part of the search failed.')+(got?' What was found has been kept.':''):got?`Done. ${plural(got,'result')} checked.`:'The search found nothing new.';typing()?btn():draw()}
-const offLane=()=>({name:'Discounts',shape:OSHAPE(),ask:`Search the web for current and upcoming discounts on hotels, resorts and apartments in ${city}, Malaysia, for stays around ${P.in} to ${P.out}. Check the hotels' own offer pages, long-stay deals, and Booking.com, Agoda, Expedia and Trip.com sales. List up to 10.`});
+const offLane=()=>({name:'Discounts',shape:OSHAPE(),ask:`Search the web for current and upcoming discounts on hotels, resorts and apartments in ${here()}, for stays around ${P.in} to ${P.out}. Check the hotels' own offer pages, long-stay deals, and Booking.com, Agoda, Expedia and Trip.com sales. List up to 10.`});
 const up=()=>scrollTo({top:document.querySelector('main').offsetTop-8});
 const refresh=()=>{const known=now().stays.slice().sort(by[sort]).slice(0,8).map(s=>s.name).join(', ');up();search([
- {name:'Prices',shape:SHAPE(),ask:`Search the web for places to stay in ${city}, Malaysia, with nightly prices for dates near ${P.in} to ${P.out}, from Booking.com, Agoda, Trip.com, Kayak, Momondo, Hotels.com and similar. List up to 12 places across budget, mid-range, apartments and resorts.${known?' Include up-to-date prices for: '+known+'.':''}`},
- {name:'Reviews',shape:SHAPE(),ask:`Search the web for guest review scores and review counts from Tripadvisor, Booking.com, Agoda, Trip.com and Google for places to stay in ${city}, Malaysia${known?': '+known:', the most reviewed first'}. Prices can be an empty list. List up to 10 places.`},offLane()])};
-const find=()=>{const n=$('q').value.trim().slice(0,80);up();search([{name:'Finding “'+n+'”',shape:SHAPE(),ask:`Search the web for places to stay in ${city}, Malaysia, whose name matches "${n}". Give nightly prices and review scores from several travel sites. List up to 4 matching places.`}])};
+ {name:'Prices',shape:SHAPE(),ask:`Search the web for places to stay in ${here()}, with nightly prices for dates near ${P.in} to ${P.out}, from Booking.com, Agoda, Trip.com, Kayak, Momondo, Hotels.com and similar. List up to 12 places across budget, mid-range, apartments and resorts${city?'':', spread over the towns visitors go to most'}.${known?' Include up-to-date prices for: '+known+'.':''}`},
+ {name:'Reviews',shape:SHAPE(),ask:`Search the web for guest review scores and review counts from Tripadvisor, Booking.com, Agoda, Trip.com and Google for places to stay in ${here()}${known?': '+known:', the most reviewed first'}. Prices can be an empty list. List up to 10 places.`},offLane()])};
+const find=()=>{const n=$('q').value.trim().slice(0,80);up();search([{name:'Finding “'+n+'”',shape:SHAPE(),ask:`Search the web for places to stay in ${here()}, whose name matches "${n}". Give nightly prices and review scores from several travel sites. List up to 4 matching places.`}])};
 
 // ---- events
-$('city').onchange=x=>{city=x.target.value;note='';open.clear();prefs();draw()};
+$('cc').onchange=x=>{setPlace(x.target.value,'');draw()};
+$('city').onchange=x=>{const v=x.target.value;if(v==='+'){heads();$('other').hidden=false;return $('oc').focus()}setPlace(cc,v);draw()};
+$('other').onsubmit=x=>{x.preventDefault();const v=$('oc').value.trim().replace(/[<>|]/g,'').slice(0,50);if(!v)return;const t=towns().find(y=>flat(y)===flat(v))||v;addTown(t);$('oc').value='';setPlace(cc,t);draw()};
 $('din').onchange=x=>{const v=x.target.value;if(!v||v<today())return heads();const g=Math.max(1,nights());P.in=v;P.out=add(v,g);P.eg=false;draft();draw()};
 $('dout').onchange=x=>{const v=x.target.value;if(!v||v<=P.in)return heads();P.out=v;P.eg=false;draft();draw()};
 for(const i of['q','lo','hi'])$(i).oninput=drawCompare;$('mr').onchange=drawCompare;
-$('sort').onchange=x=>{sort=x.target.value;prefs();draw()};$('cur').onchange=x=>{const o=cur;cur=x.target.value;for(const i of['lo','hi']){const n=parseFloat($(i).value);if(n)$(i).value=Math.round(n/FX[o]*FX[cur])}prefs();draw()};
+$('sort').onchange=x=>{sort=x.target.value;prefs();draw()};$('cur').onchange=x=>{setCur(x.target.value);prefs();draw()};
 $('ad').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('');$('rm').innerHTML=[1,2,3,4].map(n=>`<option>${n}</option>`).join('');
 $('pf').onsubmit=x=>x.preventDefault();$('pf').onchange=x=>{P[x.target.id]=+x.target.value;draft();draw()};
-const setChk=(id,v)=>{const k=ck(id);chk[k]={...chk[k],...v};store.set('chk',chk);put('chk',{all:chk}).catch(()=>{})};
-$('short').onchange=x=>{const id=x.target.dataset.cost;if(!id)return;const n=parseFloat(x.target.value.replace(/[^\d.]/g,''));setChk(id,n>0?{cost:n/FX[cur],st:'yes'}:{cost:null});setTimeout(drawPlan,150)};
-const text=()=>[`Stay in ${city}`,`${nice(P.in,1)} to ${nice(P.out,1)} (${plural(nights(),'night')}), ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}${P.eg?' - example dates, tell me yours':''}`,...now().stays.filter(s=>favs().includes(s.id)).flatMap(s=>{const c=chk[ck(s.id)]||{},p=price(s);return['',`${s.name}${rate(s)!=null?', rated '+rate(s).toFixed(1):''}`,c.st==='no'?'Full on these dates':c.cost?`Available, ${show(c.cost)} in total`:(p!=null?`Roughly ${show(p*nights()*P.rm)} in total`:'No price yet')+(c.st==='yes'?', available':', availability not checked'),sites(s.name)[0][1]]})].join('\n');
+const find1=d=>now().stays.find(s=>s._k===d.at&&s.id===(d.id||d.cost)),setChk=(d,v)=>{const s=find1(d);if(!s)return;const k=ck(s);chk[k]={...chk[k],...v};store.set('chk',chk);put('chk',{all:chk}).catch(()=>{})};
+$('short').onchange=x=>{const id=x.target.dataset;if(!id.cost)return;const n=parseFloat(x.target.value.replace(/[^\d.]/g,''));setChk(id,n>0?{cost:n/FX[cur],st:'yes'}:{cost:null});setTimeout(drawPlan,150)};
+const text=()=>[`Stay in ${here()}`,`${nice(P.in,1)} to ${nice(P.out,1)} (${plural(nights(),'night')}), ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}${P.eg?' - example dates, tell me yours':''}`,...now().stays.filter(isFav).flatMap(s=>{const c=chk[ck(s)]||{},p=price(s);return['',`${s.name}${city?'':', '+s._c}${rate(s)!=null?', rated '+rate(s).toFixed(1):''}`,c.st==='no'?'Full on these dates':c.cost?`Available, ${show(c.cost)} in total`:(p!=null?`Roughly ${show(cost(s))} in total`:'No price yet')+(c.st==='yes'?', available':', availability not checked'),sites(s.name,s._c)[0][1]]})].join('\n');
 document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)nav(d.tab);if('go' in d)refresh();if('off' in d){up();search([offLane()])}if('find' in d)find();if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}
  if('clear' in d){on.clear();for(const i of['q','lo','hi'])$(i).value='';$('mr').value='0';drawCompare()}
  if(d.chip){on.has(d.chip)?on.delete(d.chip):on.add(d.chip);const l=$('chips').scrollLeft;drawCompare();$('chips').scrollLeft=l;$('c-'+d.chip).focus({preventScroll:true})}
- if(d.fav){const f=favs();fav[city]=f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav];store.set('fav',fav);put('fav',{all:fav}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)}
- if(d.st){const c=chk[ck(d.id)];setChk(d.id,{st:c?.st===d.st?null:d.st,...(d.st==='no'&&{cost:null})});drawPlan()}
+ if('town' in d){setPlace(cc,d.town);draw()}
+ if(d.fav){const f=fav[d.at]||[];fav[d.at]=f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav];store.set('fav',fav);put('fav',{all:fav}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)}
+ if(d.st){const c=chk[ck(find1(d))];setChk(d,{st:c?.st===d.st?null:d.st,...(d.st==='no'&&{cost:null})});drawPlan()}
  if(d.len){P.out=add(P.in,+d.len);draft();draw();$('len-'+d.len).focus({preventScroll:true})}
- if(b.id==='save'){const p={...P,city,fav:favs(),id:'p-'+Date.now().toString(36)};plans.unshift(p);store.set('plans',plans);drawPlan();b.textContent='Saved';setTimeout(()=>b.textContent='Save plan',1500);push(p)}
+ if(b.id==='save'){const p={...P,cc,city,favs:Object.fromEntries((city?[city]:towns()).map(t=>[key(t),fav[key(t)]||[]]).filter(x=>x[1].length)),id:'p-'+Date.now().toString(36)};plans.unshift(p);store.set('plans',plans);drawPlan();b.textContent='Saved';setTimeout(()=>b.textContent='Save plan',1500);push(p)}
  if(b.id==='copy'){try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy to share',1800)}
- if(d.load){const p=plans.find(p=>p.id===d.load);if(p){city=p.city;P={in:p.in,out:p.out,ad:p.ad,rm:p.rm,eg:p.eg};note='';if(P.in<today()){P={...first(),ad:p.ad,rm:p.rm};note='That plan’s dates have passed. Pick new ones.'}fav[city]=[...new Set([...favs(),...(p.fav||[])])];store.set('fav',fav);prefs();draft();nav('plan')}}
+ if(d.load){const p=plans.find(p=>p.id===d.load);if(p){setPlace(p.cc||'MY',p.city);if(city)addTown(city);P={in:p.in,out:p.out,ad:p.ad,rm:p.rm,eg:p.eg};if(P.in<today()){P={...first(),ad:p.ad,rm:p.rm};note='That plan’s dates have passed. Pick new ones.'}for(const[k,l]of Object.entries(p.favs||{[p.city]:p.fav||[]}))fav[k]=[...new Set([...(fav[k]||[]),...l])];store.set('fav',fav);prefs();draft();nav('plan')}}
  if(d.rm){if(pend!==d.rm){pend=d.rm;drawPlan()}else{plans=plans.filter(p=>p.id!==d.rm);pend='';store.set('plans',plans);gone.push(d.rm);store.set('gone',gone);drawPlan();drop(d.rm)}}
 });
 document.addEventListener('toggle',x=>{const k=x.target.dataset?.k;if(k)x.target.open?open.add(k):open.delete(k)},true);
@@ -262,11 +565,11 @@ const push=p=>put(p.id,{...p,synced:true}).then(()=>{p.synced=true;store.set('pl
 const drop=id=>db&&uid&&db.doc('data/users/'+uid+'/'+id).delete().then(()=>{gone=gone.filter(g=>g!==id);store.set('gone',gone)}).catch(()=>{});
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const me=await u.id().catch(()=>null);if(!me)return;
  try{const s=await d.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;db=d;uid=me;const seen={};
-  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=v;store.set('c-'+v.city,v)}}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
+  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=v;store.set('c-'+v.city,v)}}else if(x.id==='extra'){for(const k in v.all)extra[k]=[...new Set([...(extra[k]||[]),...v.all[k]])];store.set('extra',extra)}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
   plans=plans.filter(p=>!p.synced||seen[p.id]);for(const k in seen)if(!gone.includes(k)&&!plans.some(p=>p.id===k))plans.push({...seen[k],id:k});plans.sort((a,b)=>a.id<b.id?1:-1);store.set('plans',plans);
   for(const p of plans)if(!p.synced)await push(p);for(const g of[...gone])await drop(g);if(!typing())draw()}catch{}})();
 (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';if(ready==='no')note='Refreshing needs Claude with web search. Saved prices and booking links still work.';typing()?btn():draw()})();
-const FI=['q','lo','hi','mr'],boot=h=>{if(h?.on)on=new Set(h.on);if(h?.tab)tab=h.tab;if(h?.f)FI.forEach((i,n)=>$(i).value=h.f[n]);go(location.hash.slice(1)||tab)};
+const FI=['q','lo','hi','mr'],boot=h=>{if(h?.on)on=new Set(h.on);if(h?.tab)tab=h.tab;if(h?.f)FI.forEach((i,n)=>$(i).value=h.f[n]);const lk=Object.keys(CT).find(k=>'#'+idOf(cname(k))===location.hash);if(lk&&lk!==cc)setPlace(lk,'');go(location.hash.slice(1)||tab)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({on:[...on],tab,f:FI.map(i=>$(i).value)}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
