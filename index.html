@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Stay finder</title>
+<meta name="claude:search" content="A phone-sized app for comparing places to stay in Malaysia. Search by name, filter by nightly price, rating and type, see prices and review scores from several travel sites side by side, and browse current and upcoming discounts. Pick dates, shortlist places, open each booking site on those dates and record what is available. Sunset header with stilt houses over the sea. Also: hotel comparison, accommodation finder, trip planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10262a);--ink:light-dark(#12292d,#f3f7f5);--soft:light-dark(#50666a,#a9bfc0);--line:light-dark(#d5e0df,#2b474b);--sea:#0a6670;--act:light-dark(#0a6670,#6fd6d9);--sun:#ffd166;--panel:light-dark(#e4f2f0,#19383d);--bar:light-dark(#f0713a,#ff935f);--bad:light-dark(#b3261e,#ff9f94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h1{font-weight:900;font-size:clamp(36px,9vw,52px)}h2{font-weight:900;font-size:26px}h3{font-size:20px;font-weight:700}
+p{margin:0}a{color:var(--act)}
+button,select,input{font:inherit;color:inherit;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;width:100%}
+input[type=date]{appearance:none;-webkit-appearance:none;display:block;text-align:left}
+button,select,summary{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}[hidden]{display:none!important}
+label{display:block;font-size:14px;font-weight:600}label>select,label>input{margin-top:4px;font-size:16px;font-weight:400}
+.in{max-width:1120px;margin:auto;padding-inline:16px}
+header{position:relative;color:#3a1408;background:#ffb066;padding:20px 0 118px;overflow:hidden}
+header>svg{position:absolute;inset:0;width:100%;height:100%}header .in{position:relative}
+.top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:12px;max-width:640px}
+.top2 input,.top2 select{background:#fff;color:#12292d;border:0;font-weight:600;color-scheme:light}.wide{grid-column:1/-1}
+main{padding-top:20px}
+.pick{background:var(--sun);color:#3a1408;border-radius:14px;padding:16px 18px}.pick b{display:block;font-size:38px;line-height:1.08;font-weight:900}.pick p+p{margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.go{background:var(--sea);color:#fff;border:0;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:9px -3px;scrollbar-width:none}
+.chips button{width:auto;flex:none;border-radius:24px;font-size:15px}.chips [aria-pressed=true],.yn [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#prog{background:var(--panel);border-radius:12px;padding:12px 16px;margin-bottom:14px}#prog button{width:auto;margin-top:8px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:36px;align-items:start}
+article{padding:20px 0;border-bottom:1px solid var(--line)}article p{margin-top:6px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.fare{flex:none;text-align:right;font-weight:900;font-size:30px;line-height:1}.fare small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:5px;line-height:1.25}
+.track{height:8px;border-radius:4px;background:var(--panel);margin:12px 0}.track i{display:block;height:100%;border-radius:4px;background:var(--bar)}
+.soft{color:var(--soft);font-size:15px}.alert{font-weight:600}
+.score{display:inline-block;background:var(--sea);color:#fff;font-weight:900;border-radius:8px;padding:1px 9px;margin-right:6px}
+.btns{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+summary{min-height:46px;display:flex;align-items:center;font-weight:600;color:var(--act);list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:22px}details[open]>summary:after{content:"−"}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row span{color:var(--soft);font-size:14px;text-align:right}
+details h4{margin:16px 0 0;font-size:16px}
+form.plan{display:grid;gap:14px;margin-top:16px}
+.cols{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.sum{background:var(--sun);color:#3a1408;border-radius:14px;padding:16px 18px}.sum b{font-size:22px;line-height:1.2;display:block}
+.sum p{margin-top:6px}
+.tag{font-size:14px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--panel)}.tag.on{background:var(--sun);color:#3a1408}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:auto}
+nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none}nav a[aria-current]{color:var(--act)}
+.foot{font-size:14px;color:var(--soft);padding-block:24px;display:grid;gap:8px;max-width:70ch}
+</style></head><body>
+<header><svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a5c"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3a86f"/><stop offset="1" stop-color="#0f7480"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h800v420H0z"/><circle cx="330" cy="334" r="40" fill="#fff3cf"/>
+<path fill="#e98e5e" d="M0 344q80-22 170-12 90-20 200 4 120-18 220 0 110-18 210-4v24H0z"/>
+<path fill="url(#w)" d="M0 350h800v70H0z"/><path fill="#fff3cf" d="M300 356h62v3h-62zM312 366h40v3h-40zM288 377h78v2h-78z"/>
+<g id="hut"><path fill="#4a1d12" d="M424 372h4v34h-4zM448 372h4v34h-4zM474 372h4v34h-4zM500 372h4v34h-4z"/><path fill="#7b3420" d="M426 338h76v32h-76z"/><path fill="#5d2616" d="M476 338h26v32h-26z"/><path fill="#3a1408" d="M414 340l22-26h56l22 26z"/><path fill="#c65a2e" d="M414 340l22-26h30l-10 26z"/><path fill="#ffd166" d="M436 347h13v13h-13zM455 347h13v13h-13zM483 347h12v13h-12z"/><path fill="#4a1d12" d="M416 368h96v5h-96z"/></g>
+<use href="#hut" x="112" y="6"/><use href="#hut" transform="translate(362 116) scale(.7)"/>
+<path fill="#4a1d12" d="M504 372h40v4h-40zM506 376h3v28h-3zM534 376h3v28h-3z"/>
+<path d="M210 398q8-26 2-62" stroke="#3a1408" stroke-width="6" fill="none"/><path fill="#1c5a46" d="M212 336q-30-18-46 8 24-10 46-8zM212 336q-14-30-42-22 28 4 42 22zM212 336q8-30 38-24-28 4-38 24zM212 336q32-14 46 12-22-14-46-12zM212 336q6 16-6 34-6-20 6-34z"/><path fill="#0a5059" d="M150 420q20-28 62-28t66 28z"/></svg>
+<div class="in"><h1>Stay finder</h1><div class="top2">
+<label for="city" class="wide">Where in Malaysia<select id="city"></select></label>
+<label for="din">Check in<input type="date" id="din"></label><label for="dout">Check out<input type="date" id="dout"></label></div></div></header>
+<main class="in"><div id="prog" role="status" hidden></div>
+<section id="v-compare"><div id="pick"></div>
+<label for="q" style="margin-top:16px">Search by name<input id="q" type="search" autocomplete="off" placeholder="Hilton, Jesselton, Sutera"></label>
+<div class="three" style="margin-top:12px"><label for="lo">Min a night<input id="lo" inputmode="numeric" placeholder="Any"></label><label for="hi">Max a night<input id="hi" inputmode="numeric" placeholder="Any"></label><label for="mr">Rating<select id="mr"><option value="0">Any</option><option value="7">7 up</option><option value="8">8 up</option><option value="8.5">8.5 up</option><option value="9">9 up</option></select></label></div>
+<div class="chips" id="chips"></div>
+<div class="two"><label for="sort">Sort by<select id="sort"><option value="value">Best value</option><option value="price">Cheapest</option><option value="rate">Highest rated</option></select></label><label for="cur">Show prices in<select id="cur"><option value="GBP">Pounds (£)</option><option value="MYR">Ringgit (RM)</option></select></label></div>
+<button class="go" data-go style="margin-top:12px">Refresh prices, reviews and offers</button>
+<p class="soft" id="count" style="margin-top:12px"></p><div class="list" id="list"></div>
+<div class="foot"><p>The nightly figure is the middle of the lowest rates each site advertises, so one teaser price can’t skew it. It is a guide, not a quote for your dates. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p>Converted at £1 = RM5.32 = US$1.28 on 28 December 2026. Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
+<section id="v-offers" hidden><h2>Discounts</h2><p class="soft" id="ohead" style="margin:6px 0 4px"></p><div class="list" id="offs"></div><button class="go" data-off style="margin-top:20px">Search for new discounts</button></section>
+<section id="v-plan" hidden><h2>Plan your stay</h2><div class="cols"><form class="plan" id="pf">
+<div class="chips" id="lens" style="margin:0 -3px"></div>
+<div class="two"><label for="ad">Adults<select id="ad"></select></label><label for="rm">Rooms<select id="rm"></select></label></div>
+<div id="cityLinks"></div></form><div style="padding-top:16px"><div class="sum" id="sum"></div><div class="btns"><button id="save" class="go">Save plan</button><button id="copy">Copy to share</button></div></div></div>
+<h2 style="margin-top:34px">Your shortlist</h2><p class="soft" style="margin-top:6px">Open a site to see if your dates are free, then record what it says here.</p><div class="list" id="short"></div><div id="plans" style="margin-top:32px"></div></section></main>
+<nav aria-label="Views"><div><a href="#compare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/></svg>Compare</a><a href="#offers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.500" cy="16.500" r="2.5"/></svg>Discounts</a><a href="#plan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>Plan</a></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date());
+const D=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},gap=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const nice=(s,w)=>D(s).toLocaleDateString('en-GB',{...(w&&{weekday:'short'}),day:'numeric',month:'short',year:'numeric'});
+const store={get(k){try{return JSON.parse(localStorage.getItem('sf-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('sf-'+k,JSON.stringify(v))}catch{}}};
+const link=(u,h,c='row')=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${h}</a>`;
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+
+// ---- money: everything is stored in pounds
+const FX={GBP:1,USD:1.2777,MYR:5.3236},gbp=(n,c)=>n/FX[c];
+const show=n=>cur==='MYR'?'RM'+Math.round(n*FX.MYR).toLocaleString('en-GB'):'£'+Math.round(n).toLocaleString('en-GB');
+
+// ---- starting data, read from search results on the date in C
+const C='2026-12-28',CITIES=['Kota Kinabalu','Kundasang and Kinabalu Park','Sandakan','Semporna','Kuala Lumpur','Penang','Langkawi','Kuching','Melaka','Johor Bahru','Ipoh','Cameron Highlands','Desaru','Tioman Island'];
+const TA='https://www.tripadvisor.com/Hotel_Review-g298307-',KY='https://www.kayak.com.my/Kota-Kinabalu-Hotels-',MO='https://www.momondo.com/hotels/kota-kinabalu/',BK='https://www.booking.com/hotel/my/',HC='https://www.hotelscombined.com/Hotel/',PH='https://en.planetofhotels.com/malaysia/kota-kinabalu/',TE='-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Sabah.html';
+const hilTA=TA+'d10260537-Reviews-Hilton_Kota_Kinabalu'+TE;
+// name, type, area, prices [site, low, high, currency, url, what], reviews [site, score, out of, count, url], note, offers page
+const RAW=[
+['Hilton Kota Kinabalu','Hotel','City centre',[['Momondo',94,0,'USD',MO+'Hilton-Kota-Kinabalu.mhd879541.ksp','average'],['HotelsCombined',72,107,'USD',HC+'Hilton_Kota_Kinabalu.htm'],['Klook',93.57,0,'USD','https://www.klook.com/en-US/hotels/detail/286016-hilton-kota-kinabalu/'],['Tripadvisor',83,126,'USD',hilTA],['Kayak',120,0,'MYR',KY+'Hilton-Kota-Kinabalu.879541.ksp','teaser']],[['Momondo',9.1,10,4122,MO+'Hilton-Kota-Kinabalu.mhd879541.ksp'],['Tripadvisor',4.6,5,1360,hilTA],['Klook',5,5,1000,'https://www.klook.com/en-US/hotels/detail/286016-hilton-kota-kinabalu/'],['Planet of Hotels',8.9,10,1076,PH+'hilton-kota-kinabalu']],'Kayak finds Tuesday and Wednesday nights cheapest here.'],
+['Hyatt Centric Kota Kinabalu','Hotel','City centre',[['Booking.com',108,0,'USD',BK+'hyatt-centric-kota-kinabalu.en-gb.html'],['Google Hotels',104,155,'USD','https://www.google.com/travel/hotels/entity/CgoIjMHeh4_3qMtbEAE'],['Tripadvisor',108,196,'USD',TA+'d24138747-Reviews-Hyatt_Centric_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_.html'],['Tripbase',146,0,'USD','https://www.tripbase.com/destinations/kinabalu-sabah-malaysia/hotels/hyatt-centric-kota-kinabalu/']],[['Booking.com',9.1,10,859,BK+'hyatt-centric-kota-kinabalu.en-gb.html'],['Trip.com',9.3,10,1968,'https://us.trip.com/hotels/kota-kinabalu-hotel-detail-97899535/hyatt-centric-kota-kinabalu/'],['Tripadvisor',4.7,5,537,TA+'d24138747-Reviews-Hyatt_Centric_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_.html']],''],
+['Le Méridien Kota Kinabalu','Hotel','Waterfront',[['Momondo',68,0,'USD',MO+'Le-Meridien-Kota-Kinabalu.mhd149915.ksp'],['Tripadvisor',408,706,'MYR',TA+'d582314-Reviews-Le_Meridien_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Saba.html']],[['Booking.com',8.8,10,1488,MO+'Le-Meridien-Kota-Kinabalu.mhd149915.ksp'],['Agoda',9.4,10,985,MO+'Le-Meridien-Kota-Kinabalu.mhd149915.ksp'],['Tripadvisor',4.4,5,3122,TA+'d582314-Reviews-Le_Meridien_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Saba.html']],''],
+['Kota Kinabalu Marriott Hotel','Hotel','Waterfront',[['Google Hotels',84,129,'USD','https://www.google.com/travel/hotels/entity/ChoI1te2oLPlt8mCARoNL2cvMTFmNWhscm42ZhAB'],['Momondo',106,0,'USD',MO+'Kota-Kinabalu-Marriott-Hotel.mhd3972395.ksp']],[['Google',4.4,5,2075,'https://www.google.com/travel/hotels/entity/ChoI1te2oLPlt8mCARoNL2cvMTFmNWhscm42ZhAB'],['Tripadvisor',4.3,5,410,'https://www.tripadvisor.com.au/Hotel_Review-g298307-d14016456-Reviews-Kota_Kinabalu_Marriott_Hotel-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division.html'],['Momondo',8.8,10,2455,MO+'Kota-Kinabalu-Marriott-Hotel.mhd3972395.ksp']],''],
+['Hyatt Regency Kinabalu','Hotel','Waterfront',[['Kayak',295,0,'MYR',KY+'Hyatt-Regency-Kinabalu.131261.ksp'],['Hotels.com',76,0,'USD','https://www.hotels.com/ho106073/hyatt-regency-kinabalu-kota-kinabalu-malaysia/'],['HotelsCombined',69,92,'USD',HC+'Hyatt_Regency_Kinabalu.htm'],['Tripadvisor',93,244,'USD',TA+'d305925-Reviews-or10-Hyatt_Regency_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Sa.html']],[['HotelsCombined',8.8,10,2868,HC+'Hyatt_Regency_Kinabalu.htm'],['Tripadvisor',4.2,5,2884,TA+'d305925-Reviews-or10-Hyatt_Regency_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_Sa.html'],['Planet of Hotels',8.3,10,1342,PH+'hyatt-regency-kinabalu']],''],
+['Shangri-La Tanjung Aru','Resort','Tanjung Aru beach',[['Hotels.com',159,0,'USD','https://www.hotels.com/ho206134/shangri-la-tanjung-aru-kota-kinabalu-rumah-pangsa-lppb-malaysia/'],['Klook',186.47,0,'USD','https://www.klook.com/en-MY/hotels/detail/259473-shangri-la-tanjung-aru-kota-kinabalu/'],['Skyscanner',257,0,'USD','https://www.skyscanner.com/hotels/malaysia/kota-kinabalu-hotels/shangri-la-tanjung-aru,-kota-kinabalu/ht-46957757'],['Planet of Hotels',241,0,'USD',PH+'shangri-las-tanjung-aru-resort-spa','average']],[['Tripadvisor',4.3,5,4702,'https://www.tripadvisor.com.au/Hotel_Review-g298307-d302155-Reviews-Shangri_La_Tanjung_Aru_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Di.html'],['Trip.com',8.8,10,2912,'https://us.trip.com/hotels/kota-kinabalu-hotel-detail-706177/shangri-la-s-tanjung-aru-resort-and-spa-kota-kinabalu/'],['Klook',4.8,5,1032,'https://www.klook.com/en-MY/hotels/detail/259473-shangri-la-tanjung-aru-kota-kinabalu/'],['Planet of Hotels',8.5,10,1938,PH+'shangri-las-tanjung-aru-resort-spa']],'Guests praise the staff, pools and children’s facilities. Some find it dated, and one mentioned renovation work, so ask before booking.'],
+['The Pacific Sutera Hotel','Resort','Sutera Harbour',[['Kayak',78,0,'USD','https://www.kayak.com/Kota-Kinabalu-Hotels-The-Pacific-Sutera-Hotel.59004.ksp'],['Tripadvisor',363,795,'MYR','https://www.tripadvisor.com.my/Hotel_Review-g298307-d307999-Reviews-The_Pacific_Sutera_Hotel'+TE],['Trip.com',195,0,'USD','https://us.trip.com/hotels/kota-kinabalu-hotel-detail-706239/the-pacific-sutera/','average']],[['Agoda',8.6,10,18724,'https://www.agoda.com/the-pacific-sutera-hotel_11/hotel/kota-kinabalu-my.html'],['Kayak',8.6,10,3920,'https://www.kayak.com/Kota-Kinabalu-Hotels-The-Pacific-Sutera-Hotel.59004.ksp'],['Tripadvisor',4.2,5,4759,'https://www.tripadvisor.com.my/Hotel_Review-g298307-d307999-Reviews-The_Pacific_Sutera_Hotel'+TE]],''],
+['The Magellan Sutera Resort','Resort','Sutera Harbour',[['MalaysiaLux',170,220,'USD','https://malaysialux.com/hotel/the-magellan-sutera/','with breakfast']],[['MalaysiaLux',8.4,10,822,'https://malaysialux.com/hotel/the-magellan-sutera/']],'Pools rather than a beach. Rates rise to about US$220 in July.'],
+['Grandis Hotel','Hotel','Suria Sabah mall',[['Momondo',63,0,'USD',MO+'Grandis-Hotels-and-Resorts.mhd733291.ksp'],['Klook',364.17,0,'MYR','https://www.klook.com/en-MY/hotels/detail/275913-grandis-hotel/'],['Tripadvisor',76,137,'USD',TA+'d5588480-Reviews-or10-Hotel_Grandis'+TE],['Trip.com',185,0,'USD','https://www.trip.com/hotels/kota-kinabalu-hotel-detail-993329/grandis-hotels-and-resorts-kota-kinabalu/','average']],[['Agoda',9,10,1385,KY+'Grandis-Hotel.733291.ksp'],['Booking.com',8.5,10,243,KY+'Grandis-Hotel.733291.ksp'],['Tripadvisor',4.2,5,840,TA+'d5588480-Reviews-or10-Hotel_Grandis'+TE],['Klook',4.4,5,917,'https://www.klook.com/en-MY/hotels/detail/275913-grandis-hotel/'],['Trip.com',8.6,10,606,'https://www.trip.com/hotels/kota-kinabalu-hotel-detail-993329/grandis-hotels-and-resorts-kota-kinabalu/']],''],
+['Mercure Kota Kinabalu City Centre','Hotel','City centre',[['Google Hotels',30,46,'USD','https://www.google.com.sg/travel/hotels/entity/ChoIwv-L3oLTo_3TARoNL2cvMTFid2t5bm5xaBAB'],['Momondo',64,0,'USD',MO+'Mercure-Kota-Kinabalu-City-Centre.mhd869948.ksp','average'],['Tripadvisor',63,104,'USD',TA+'d12947554-Reviews-or30-Mercure_Kota_Kinabalu_City_Centre-Kota_Kinabalu_Kota_Kinabalu_District_West_Coas.html']],[['HotelsCombined',8.1,10,4628,HC+'Mercure_Kota_Kinabalu_City_Centre.htm'],['Google',4,5,2334,'https://www.google.com.sg/travel/hotels/entity/ChoIwv-L3oLTo_3TARoNL2cvMTFid2t5bm5xaBAB'],['Tripadvisor',3.6,5,380,TA+'d12947554-Reviews-or30-Mercure_Kota_Kinabalu_City_Centre-Kota_Kinabalu_Kota_Kinabalu_District_West_Coas.html']],''],
+['Ming Garden Hotel & Residences','Hotel','South of the centre',[['Booking.com',44,0,'USD',BK+'ming-garden.en-gb.html'],['Kayak',204,213,'MYR',KY+'Ming-Garden-Hotel-And-Residences.634030.ksp','booked recently'],['Tripadvisor',117,197,'MYR',TA+'d2258956-Reviews-or20-Ming_Garden_Hotel_Residences-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Divi.html'],['Trip.com',88,0,'USD','https://us.trip.com/hotels/kota-kinabalu-hotel-detail-706279/ming-garden-hotel-and-residences/','average']],[['Agoda',8.2,10,26207,'https://www.agoda.com/ming-garden-hotel-residences/hotel/kota-kinabalu-my.html'],['Booking.com',7.7,10,175,BK+'ming-garden.en-gb.html'],['Trip.com',8.3,10,1236,'https://us.trip.com/hotels/kota-kinabalu-hotel-detail-706279/ming-garden-hotel-and-residences/'],['Tripadvisor',3.5,5,537,TA+'d2258956-Reviews-or20-Ming_Garden_Hotel_Residences-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Divi.html']],'Reviews are split: one guest said it is rated four stars but runs like two.','http://www.minggardenhotel.com/Promotion/'],
+['Hotel Sixty3','Hotel','Gaya Street',[['Kayak',23,0,'GBP','https://www.kayak.co.uk/Kota-Kinabalu-Hotels-Hotel-Sixty3.655378.ksp'],['Momondo',43,77,'USD',MO+'Hotel-Sixty3.mhd655378.ksp'],['Tripadvisor',49,79,'USD',TA+'d2399490-Reviews-or350-Hotel_Sixty3'+TE],['Planet of Hotels',66,0,'USD',PH+'hotel-sixty3','average']],[['Kayak',8.9,10,1984,'https://www.kayak.co.uk/Kota-Kinabalu-Hotels-Hotel-Sixty3.655378.ksp'],['Tripadvisor',4.4,5,958,TA+'d2399490-Reviews-or350-Hotel_Sixty3'+TE],['Booking.com',8.3,10,390,PH+'hotel-sixty3']],''],
+['Hotel Capital','Budget','City centre',[['Kayak',104,0,'MYR',KY+'Hotel-Capital.384406.ksp'],['Klook',124.54,0,'MYR','https://www.klook.com/en-MY/hotels/detail/302393-hotel-capital/'],['Tripadvisor',28,50,'USD',TA+'d982465-Reviews-or20-Hotel_Capital'+TE],['Momondo',26,0,'GBP','https://www.momondo.co.uk/hotels/kota-kinabalu/Hotel-Capital-Kota-Kinabalu.mhd384406.ksp','average']],[['Momondo',8.7,10,1884,'https://www.momondo.co.uk/hotels/kota-kinabalu/Hotel-Capital-Kota-Kinabalu.mhd384406.ksp'],['Klook',4.8,5,331,'https://www.klook.com/en-MY/hotels/detail/302393-hotel-capital/'],['Tripadvisor',4.1,5,118,TA+'d982465-Reviews-or20-Hotel_Capital'+TE]],''],
+['Dreamtel Kota Kinabalu','Budget','City centre',[['HotelsCombined',23,0,'USD',HC+'Dreamtel_Kota_Kinabalu.htm'],['MakeMyTrip',28,0,'USD','https://www.makemytrip.global/hotels-international/en-us/malaysia/kota_kinabalu-hotels/dreamtel_kota_kinabalu-details.html','before taxes'],['Tripadvisor',23,47,'USD',TA+'d5511172-Reviews-or20-Dreamtel_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_S.html']],[['Agoda',8.4,10,9005,'https://www.agoda.com/en-ca/hotel-dreamtel-kota-kinabalu/hotel/kota-kinabalu-my.html'],['Kayak',8.3,10,3371,'https://www.kayak.co.in/Kota-Kinabalu-Hotels-Dreamtel-Kota-Kinabalu.725203.ksp'],['Tripadvisor',3.9,5,588,TA+'d5511172-Reviews-or20-Dreamtel_Kota_Kinabalu-Kota_Kinabalu_Kota_Kinabalu_District_West_Coast_Division_S.html']],''],
+['Promenade Service Apartment','Apartment','City centre',[['Kayak',77,83,'MYR',KY+'Promenade-Service-Apartments.688012.ksp','booked recently'],['Momondo',16,47,'USD',MO+'Promenade-Service-Apartments.mhd688012.ksp']],[['Booking.com',8.1,10,2250,BK+'promenade-service-apartment.html'],['Kayak',8.4,10,2732,KY+'Promenade-Service-Apartments.688012.ksp'],['Trip.com',8.5,10,756,'https://www.trip.com/hotels/kota-kinabalu-hotel-detail-706289/promenade-service-apartment/']],'Not the same place as Promenade Hotel Apartments, which scores much lower on Tripadvisor.'],
+['Jesselton Quay Premier Suites','Apartment','Jesselton Quay',[['Booking.com',56,0,'USD',BK+'jesselton-quay-premier-suites-kota-kinabalu.html']],[['Booking.com',8.2,10,171,BK+'jesselton-quay-premier-suites-kota-kinabalu.html']],'The price comes from a 2025 copy of the page.'],
+['Jesselton Quay with City View','Apartment','Jesselton Quay',[['Booking.com',38,0,'USD',BK+'jesselton-quay-kota-kinabalu1.html']],[['Booking.com',8.6,10,85,BK+'jesselton-quay-kota-kinabalu1.html']],'Location scores 9.2. The price comes from a 2025 copy of the page.'],
+['Jesselton Quay Suites','Apartment','Jesselton Quay',[['Booking.com',38,0,'USD',BK+'jesselton-quay-suites.html']],[['Booking.com',7.6,10,50,BK+'jesselton-quay-suites.html']],'Another copy of the page showed 8.4 from 41 reviews. The price comes from a 2025 copy.'],
+['Jesselton Quay Seaview Suites','Apartment','Jesselton Quay',[['Booking.com',60,0,'USD',BK+'jesselton-quay-citypads-seaview-suites-with-washing-machine-kota-kinabalu.en-gb.html']],[['Booking.com',9.6,10,27,BK+'jesselton-quay-citypads-seaview-suites-with-washing-machine-kota-kinabalu.en-gb.html']],'Has a washing machine. The price comes from a 2024 copy of the page.']];
+const idOf=n=>n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const seed={'Kota Kinabalu':{at:C,stays:RAW.map(([name,type,area,p,r,note,off])=>({id:idOf(name),name,type,area,note,off,prices:p.map(([site,lo,hi,c,url,what])=>({site,lo:gbp(lo,c),hi:hi?gbp(hi,c):null,url,what,at:C})),revs:r.map(([site,score,out,n,url])=>({site,score,out,n,url}))})),offers:[
+ {stay:'kota-kinabalu-marriott-hotel',title:'Stay Longer and Save',from:'2026-12-23',to:'2027-03-31',say:'A lower rate on Deluxe Seaview rooms for longer stays. The hotel’s page was last read some months ago, so confirm the dates.',src:'Marriott',url:'https://www.marriott.com/en-us/hotels/bkikk-kota-kinabalu-marriott-hotel/overview/'},
+ {stay:'hyatt-centric-kota-kinabalu',title:'Member rate',by:'2027-01-01',say:'A discount off the standard rate for World of Hyatt members who book on hyatt.com.',src:'Hyatt',url:'https://www.hyatt.com/hyatt-centric/en-US/bkict-hyatt-centric-kota-kinabalu/offers/8d44wvb5dnh6awhde9gq8t9dcxp6yrk1dgpq6ttdenr68rbmcm'}]}};
+const WIDE=[{title:'Agoda Christmas sale, extra 15% off',to:'2027-03-30',say:'Malaysia is on the list of countries. Check in on or before 30 March 2027.',src:'Agoda',url:'https://www.agoda.com/ChristmasSale?cid=1975663'},
+ {title:'Booking.com Late Escape, 15% off',by:'2027-01-15',say:'Listed by a voucher site. Not confirmed on Booking.com.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'},
+ {title:'Agoda voucher, about 15% off Malaysia hotels',by:'2027-01-10',say:'Listed by a voucher site. Not confirmed on Agoda.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'}];
+const BUSY=[['2027-02-04','2027-02-14','Chinese New Year is on 6 February 2027'],['2027-03-06','2027-03-16','Hari Raya is around 10 March 2027'],['2027-03-26','2027-04-11','Easter school holidays fall in these dates'],['2027-05-29','2027-06-01','The Kaamatan harvest festival is on 30 and 31 May'],['2027-07-01','2027-08-31','July and August are peak season'],['2026-12-18','2027-01-04','Christmas and New Year fall in these dates'],['2027-12-18','2028-01-04','Christmas and New Year fall in these dates']];
+
+// ---- state
+const pr=store.get('prefs')||{};let city=pr.city||'Kota Kinabalu',sort=pr.sort||'value',cur=pr.cur||'GBP',on=new Set(),tab='compare',job=null,note='',ready='',sample=null,db=null,uid=null,pend='',open=new Set();
+const first=()=>{const d=today()<'2027-02-20'?'2027-03-08':add(today(),60);return{in:d,out:add(d,14),ad:2,rm:1,eg:true}};
+let P={...first(),...(store.get('draft')||{})};if(P.in<today())P={...first(),ad:P.ad,rm:P.rm};
+let fav=store.get('fav')||{},chk=store.get('chk')||{},plans=store.get('plans')||[],gone=store.get('gone')||[];
+const data={},get=c=>data[c]??=store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]},now=()=>get(city),ckey=c=>'c-'+idOf(c);
+const put=(id,v)=>db&&uid?db.doc('data/users/'+uid+'/'+id).set(JSON.parse(JSON.stringify(v))):Promise.reject();
+const prefs=()=>store.set('prefs',{city,sort,cur}),draft=()=>store.set('draft',P),nights=()=>gap(P.in,P.out);
+const favs=()=>fav[city]||[];
+
+// ---- one price and one rating per place
+const FAM=['Kayak','Momondo','HotelsCombined'];
+const price=s=>{const l=s.prices.filter(p=>p.what!=='average'&&p.what!=='teaser'),v=(l.length?l:s.prices).map(p=>p.lo).sort((a,b)=>a-b),m=v.length>>1;return v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null};
+const counted=s=>{const f=s.revs.filter(r=>FAM.includes(r.site)).sort((a,b)=>b.n-a.n)[0];return s.revs.filter(r=>!FAM.includes(r.site)||r===f)};
+const total=s=>counted(s).reduce((a,r)=>a+(r.n||0),0);
+const rate=s=>{let a=0,b=0;for(const r of counted(s)){const w=Math.log10((r.n||5)+1);a+=w*r.score/r.out*10;b+=w}return b?a/b:null};
+const worth=s=>price(s)==null||rate(s)==null?-99:rate(s)-price(s)/40-(total(s)<100?1:0);
+const by={value:(a,b)=>worth(b)-worth(a),price:(a,b)=>(price(a)??1e9)-(price(b)??1e9),rate:(a,b)=>(rate(b)??0)-(rate(a)??0)};
+// ---- offers
+const state=o=>(o.by&&o.by<today())||(o.to&&o.to<today())?'ended':(o.bookFrom||'')>today()?'soon':'on';
+const fits=o=>(!o.to||P.in<=o.to)&&(!o.from||P.in>=o.from);
+const own=s=>now().offers.filter(o=>o.stay===s.id&&state(o)!=='ended');
+const CH={Hotel:['Hotels',s=>s.type==='Hotel'],Resort:['Resorts',s=>s.type==='Resort'],Apartment:['Apartments',s=>s.type==='Apartment'],Budget:['Budget',s=>s.type==='Budget'],off:['Has a discount',s=>own(s).length>0],many:['500+ reviews',s=>total(s)>=500],fav:['Shortlisted',s=>favs().includes(s.id)]},TY=['Hotel','Resort','Apartment','Budget'];
+
+// ---- booking sites opened on the planned dates
+const e=encodeURIComponent;
+const sites=name=>{const w=e((name?name+', ':'')+city+', Malaysia');return[['Booking.com',`https://www.booking.com/searchresults.en-gb.html?ss=${w}&checkin=${P.in}&checkout=${P.out}&group_adults=${P.ad}&no_rooms=${P.rm}&group_children=0&selected_currency=${cur}${name?'':'&order=price'}`],['Agoda',`https://www.agoda.com/search?textToSearch=${w}&checkIn=${P.in}&checkOut=${P.out}&los=${nights()}&rooms=${P.rm}&adults=${P.ad}&children=0&currency=${cur}`],['Expedia',`https://www.expedia.co.uk/Hotel-Search?destination=${w}&startDate=${P.in}&endDate=${P.out}&adults=${P.ad}&rooms=${P.rm}`],name?['Google',`https://www.google.com/travel/search?q=${w}`]:['Airbnb',`https://www.airbnb.co.uk/s/${e(city+', Malaysia')}/homes?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}`]]};
+const siteRows=n=>sites(n).map(([s,u])=>link(u,`<b>${s}</b><span>${s==='Google'?'set your dates there':nice(P.in)+', '+plural(nights(),'night')}</span>`)).join('');
+
+// ---- drawing
+const range=()=>`${nice(P.in)} to ${nice(P.out)}`;
+const what=o=>[o.by&&'Book by '+nice(o.by),o.bookFrom&&o.bookFrom>today()&&'Opens '+nice(o.bookFrom),o.from&&o.to?`Stay ${nice(o.from)} to ${nice(o.to)}`:o.to&&'Stay by '+nice(o.to)].filter(Boolean).join('. ');
+const favBtn=s=>`<button data-fav="${esc(s.id)}" aria-pressed="${favs().includes(s.id)}">${favs().includes(s.id)?'Remove from shortlist':'Add to shortlist'}</button>`;
+function card(s,max){const p=price(s),r=rate(s),n=total(s),c=counted(s),o=own(s);
+ return `<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft" style="margin-top:4px">${esc([s.type,s.area].filter(Boolean).join(', '))}</p></div><div class="fare">${p!=null?show(p):''}<small>${p!=null?'a night':'no price yet'}</small></div></div>
+${p!=null?`<div class="track"><i style="width:${p/max*100}%"></i></div>`:''}
+<p>${r!=null?`<span class="score">${r.toFixed(1)}</span>${n?n.toLocaleString('en-GB')+' reviews on '+plural(c.length,'site'):plural(c.length,'site')}${n&&n<100?'. Too few to rely on':''}`:'No reviews found yet'}</p>
+${p!=null?`<p>About <b>${show(p*nights()*P.rm)}</b> for ${plural(nights(),'night')}${P.rm>1?', '+P.rm+' rooms':''}</p>`:''}
+${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${o.map(x=>`<p><span class="tag ${fits(x)?'on':''}">${esc(x.title)}</span> <span class="soft">${esc(what(x))}</span></p>`).join('')}
+<details data-k="${esc(s.id)}" ${open.has(s.id)?'open':''}><summary>Prices, reviews and availability</summary>
+<h4>Check your dates</h4>${siteRows(s.name)}
+<h4>Prices seen, a night</h4>${s.prices.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${show(x.lo)}${x.hi?' to '+show(x.hi):''}${x.what?', '+esc(x.what==='teaser'?'cheapest rate listed':x.what):''}<br>${esc(nice(x.at||C))}</span>`)).join('')||'<p class="soft">None yet.</p>'}
+<h4>Reviews</h4>${s.revs.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${x.score} out of ${x.out}${x.n?', '+x.n.toLocaleString('en-GB')+' reviews':''}${c.includes(x)?'':'<br>not counted twice'}</span>`)).join('')}${link('https://www.google.com/search?q='+e(s.name+' '+city+' reviews'),'<b>More reviews</b><span>search Google</span>')}
+${s.off?`<h4>Offers page</h4>${link(s.off,'<b>The hotel’s own promotions</b><span>open</span>')}`:''}</details>
+<div class="btns" style="grid-template-columns:1fr">${favBtn(s)}</div></article>`}
+const val=i=>{const n=parseFloat($(i).value.replace(/[^\d.]/g,''));return Number.isFinite(n)?n/FX[cur]:null};
+function drawCompare(){const a=now().stays,q=$('q').value.trim().toLowerCase(),lo=val('lo'),hi=val('hi'),mr=+$('mr').value,ty=[...on].filter(k=>TY.includes(k)),ot=[...on].filter(k=>!TY.includes(k));
+ const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),l=a.filter(s=>q.split(/\s+/).every(w=>flat(s.name+' '+s.area).includes(flat(w)))&&(lo==null||(price(s)??-1)>=lo)&&(hi==null||(price(s)??1e9)<=hi)&&(!mr||(rate(s)??0)>=mr)&&(!ty.length||ty.some(k=>CH[k][1](s)))&&ot.every(k=>CH[k][1](s))).sort(by[sort]);
+ const best=a.filter(s=>price(s)!=null&&rate(s)>=8.5&&total(s)>=100).sort(by.price)[0],top=a.filter(s=>price(s)!=null&&total(s)>=100).sort(by.rate)[0],max=Math.max(1,...a.map(s=>price(s)||0));
+ $('pick').innerHTML=best?`<div class="pick"><p>Cheapest stay rated 8.5 or better in ${esc(city)}</p><b>${show(price(best))} a night</b><p>${esc(best.name)}, about ${show(price(best)*nights()*P.rm)} for ${plural(nights(),'night')}.${top&&top!==best?` The highest rated is ${esc(top.name)} at ${show(price(top))}.`:''}</p></div>`:`<div class="pick"><h2>${esc(city)}</h2><p>${a.length?'Nothing here is rated 8.5 or better yet.':'No places saved here yet. Tap Refresh to search the web, or open your dates on a booking site below.'}</p></div>`;
+ $('chips').innerHTML=Object.entries(CH).map(([k,v])=>`<button id="c-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${v[0]}</button>`).join('');
+ $('count').textContent=a.length?`${l.length} of ${a.length} places. Last checked ${nice(now().at||C)}.${P.eg?' Totals use example dates until you pick yours.':''}`:'';
+ $('list').innerHTML=a.length?l.map(s=>card(s,max)).join('')||`<div style="padding:20px 0"><p>Nothing here matches.</p>${q?`<button class="go" data-find style="margin-top:12px" ${job||ready!=='yes'?'disabled':''}>Search the web for “${esc($('q').value.trim())}”</button>`:'<button data-clear style="margin-top:12px">Clear filters</button>'}</div>`:`<div>${siteRows('')}</div>`;
+ btn()}
+function btn(){document.querySelectorAll('[data-go],[data-off],[data-find]').forEach(b=>b.disabled=!!job||ready!=='yes');prog()}
+function drawOffers(){const ord={on:0,soon:1,ended:2},l=[...now().offers.map(o=>({...o,who:now().stays.find(s=>s.id===o.stay)?.name||o.name||city})),...WIDE.map(o=>({...o,who:'Any place on that site'}))].sort((a,b)=>ord[state(a)]-ord[state(b)]);
+ $('ohead').textContent=`${city}, checked against ${range()}. Prices elsewhere in the app do not include these.`;
+ $('offs').innerHTML=l.map(o=>{const s=state(o);return`<article><h3>${esc(o.title)}</h3><p>${esc(o.who)}</p><p><span class="tag ${s!=='ended'&&fits(o)?'on':''}">${s==='ended'?'Ended':!fits(o)?'Not for your dates':s==='soon'?'Coming up':o.to?'Fits your dates':'On now'}</span></p><p>${esc(what(o)||'No end date given.')}</p>${o.say?`<p class="soft">${esc(o.say)}</p>`:''}<p>${link(o.url,'Open at '+esc(o.src||'the source'),'')}</p></article>`}).join('')}
+const ck=id=>[city,id,P.in,P.out,P.ad,P.rm].join('|');
+function drawSum(){const f=now().stays.filter(s=>favs().includes(s.id)),yes=f.filter(s=>chk[ck(s.id)]?.st==='yes'&&chk[ck(s.id)].cost).sort((a,b)=>chk[ck(a.id)].cost-chk[ck(b.id)].cost)[0],b=BUSY.find(x=>P.in<=x[1]&&P.out>=x[0]);
+ $('sum').innerHTML=`<b>${esc(city)}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes.id)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}, so book early.</p>`:''}<p>Guests who are not Malaysian also pay a tourism tax of RM10 a room each night: RM${10*nights()*P.rm} for this stay.</p>`}
+function drawPlan(){
+ $('ad').value=P.ad;$('rm').value=P.rm;$('lens').innerHTML=[3,7,14,21,28].map(n=>`<button type="button" id="len-${n}" data-len="${n}" aria-pressed="${nights()===n}">${n<7?n+' nights':plural(n/7,'week')}</button>`).join('');
+ $('cityLinks').innerHTML='<h3>Everything free on your dates</h3>'+siteRows('');drawSum();
+ const f=now().stays.filter(s=>favs().includes(s.id)).sort(by[sort]);
+ $('short').innerHTML=f.map(s=>{const c=chk[ck(s.id)]||{},p=price(s);return`<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${rate(s)!=null?'Rated '+rate(s).toFixed(1)+'. ':''}${esc(s.area||'')}</p></div><div class="fare">${c.cost?show(c.cost):p!=null?show(p*nights()*P.rm):''}<small>${c.cost?'total you found':p!=null?'rough total':'no price yet'}</small></div></div>${siteRows(s.name)}
+<div class="btns yn"><button data-st="yes" data-id="${esc(s.id)}" aria-pressed="${c.st==='yes'}">Available</button><button data-st="no" data-id="${esc(s.id)}" aria-pressed="${c.st==='no'}">Full</button></div>
+<label for="k-${esc(s.id)}" style="margin-top:12px">Total price it showed (${cur==='GBP'?'£':'RM'})<input id="k-${esc(s.id)}" data-cost="${esc(s.id)}" inputmode="decimal" placeholder="Not checked" value="${c.cost?Math.round(c.cost*FX[cur]):''}"></label><button data-fav="${esc(s.id)}" style="margin-top:8px">Remove from shortlist</button></article>`}).join('')||'<div style="padding:16px 0"><p>Nothing shortlisted yet.</p><button data-tab="compare" style="margin-top:10px">Compare places</button></div>';
+ $('plans').innerHTML=plans.length?'<h2>Saved plans</h2><div class="list">'+plans.map(p=>`<article><h3>${esc(p.city)}</h3><p>${nice(p.in)} to ${nice(p.out)}</p><p class="soft">${plural(p.ad,'adult')}, ${plural(p.fav?.length||0,'place')} shortlisted</p><div class="btns"><button data-load="${esc(p.id)}">Open</button><button data-rm="${esc(p.id)}">${pend===p.id?'Tap again to delete':'Delete'}</button></div></article>`).join('')+'</div>':''}
+function prog(){const p=$('prog');p.hidden=!job&&!note;p.innerHTML=job?job.lanes.map(l=>`<p><b>${esc(l.name)}:</b> ${esc(l.msg)}</p>`).join('')+'<button data-stop>Stop</button>':note?`<p>${esc(note)}</p><button data-ok>Dismiss</button>`:''}
+function heads(){$('city').innerHTML=[...new Set([...CITIES,city])].map(c=>`<option ${c===city?'selected':''}>${esc(c)}</option>`).join('');$('din').value=P.in;$('dout').value=P.out;$('din').min=today();$('dout').min=add(P.in,1);$('sort').value=sort;$('cur').value=cur}
+function draw(){for(const t of['compare','offers','plan'])$('v-'+t).hidden=t!==tab;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));heads();drawCompare();drawOffers();drawPlan()}
+const go=t=>{tab=['offers','plan'].includes(t)?t:'compare';draw()},nav=t=>{if(location.hash!=='#'+t)location.hash=t;go(t);scrollTo(0,document.querySelector('main').offsetTop-8)};
+const typing=()=>document.activeElement?.matches('main input,main select,header input');
+
+// ---- live search
+const str=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null,num=(v,a,b)=>v!=null&&v!==''&&Number.isFinite(+v)&&+v>=a&&+v<=b?+v:null,url=v=>typeof v==='string'&&/^https:\/\/[^\s"<>]+$/.test(v)?v.slice(0,600):null,day=v=>typeof v==='string'&&/^20\d\d-[01]\d-[0-3]\d$/.test(v)?v:null;
+const core=n=>idOf(n).replace(/\b(hotel|the|kota-kinabalu|resort|and|spa|by|city-centre)\b/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
+const match=(c,n)=>c.stays.find(s=>s.id===idOf(n))||c.stays.find(s=>core(s.name)&&core(s.name)===core(n));
+function merge(c,o){const nm=str(o.name,90);
+ if(o.offer){const t=str(o.offer,120),u=url(o.url);if(!t||!u)return false;const s=nm&&match(c,nm),x={stay:s?.id||null,name:nm,title:t,by:day(o.bookBy),bookFrom:day(o.bookFrom),from:day(o.stayFrom),to:day(o.stayTo),say:str(o.terms,240),src:str(o.src,50),url:u};if(state(x)==='ended')return false;const i=c.offers.findIndex(y=>y.title===t&&(y.stay===x.stay));i<0?c.offers.push(x):c.offers[i]=x;return true}
+ if(!nm)return false;let s=match(c,nm),fresh=!s;s||={id:idOf(nm),name:nm,type:TY.includes(o.type)?o.type:'Hotel',area:str(o.area,60),prices:[],revs:[]};if(!s.id)return false;let got=false;
+ for(const p of Array.isArray(o.prices)?o.prices.slice(0,8):[]){const lo=num(p?.low,3,5000),u=url(p?.url),site=str(p?.site,40);if(lo==null||!u||!site)continue;const x={site,lo,hi:num(p.high,lo,20000),url:u,what:str(p.what,40),at:today()},i=s.prices.findIndex(y=>y.site===site);i<0?s.prices.push(x):s.prices[i]=x;got=true}
+ for(const r of Array.isArray(o.reviews)?o.reviews.slice(0,8):[]){const out=+r?.out===5?5:10,sc=num(r?.score,0,out),u=url(r?.url),site=str(r?.site,40);if(sc==null||!u||!site)continue;const x={site,score:sc,out,n:num(r.n,1,1e7),url:u},i=s.revs.findIndex(y=>y.site===site);i<0?s.revs.push(x):s.revs[i]=x;got=true}
+ if(got){const sy=str(o.summary,240);if(sy)s.note=sy;if(fresh)c.stays.push(s)}return got}
+const SHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary. One line per place:
+{"name":"exact name of the property","type":"Hotel" or "Resort" or "Apartment" or "Budget","area":"part of town","prices":[{"site":"Booking.com","low":lowest nightly room rate in GBP as a number,"high":highest or null,"what":"average" if it is an average, else null,"url":"https://..."}],"reviews":[{"site":"Tripadvisor","score":4.5,"out":5 or 10,"n":number of reviews,"url":"https://..."}],"summary":"one plain sentence in your own words on what recent guests say, or null"}
+Give figures from as many different travel sites as you can find for each place. Convert other currencies to GBP. Never guess a price, score or count: leave the entry out. Use only URLs from your search results.`;
+const OSHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary:
+{"name":"exact property name, or the booking site if it covers every property","offer":"short name of the discount and its size","bookFrom":"YYYY-MM-DD or null","bookBy":"YYYY-MM-DD or null","stayFrom":"YYYY-MM-DD or null","stayTo":"YYYY-MM-DD or null","terms":"minimum nights and other conditions in one sentence","src":"site name","url":"https://..."}
+Today is ${today()}. Leave out anything that has ended. Never guess a date or size: use null. Use only URLs from your search results.`;
+const ERR={not_granted:'Claude was not allowed to search. Reload the page to be asked again.',rate_limited:'Your Claude limit was reached. Try again later.',session_expired:'Please sign in to Claude again.',cancelled:'Stopped.'};
+async function search(lanes){if(job||!sample)return;const where=city,c=get(where),ctl=new AbortController(),j=job={ctl,lanes:lanes.map(l=>({...l,msg:'searching the web…',got:0}))};note='';draw();let bad='',t=0;
+ const later=()=>{t||=setTimeout(()=>{t=0;typing()?prog():draw()},700)};
+ await Promise.all(j.lanes.map(async l=>{let done=0;const eat=(text,end)=>{const ls=text.slice(done).split('\n'),last=end?'':ls.pop();done=text.length-last.length;for(const x of ls){const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)continue;try{if(merge(c,JSON.parse(x.slice(a,b+1)))){l.got++;l.msg=l.got+' found so far…'}}catch{}}later()};
+  try{const r=await sample(l.ask+'\n\n'+l.shape,{webSearch:true,cache:false,signal:ctl.signal,onText:({text})=>eat(text)});eat(r.text,true);l.msg=l.got+' found'}catch(x){if(x?.text)eat(x.text,true);bad=x?.code||'x';l.msg=ERR[bad]||'the search failed'}}));
+ clearTimeout(t);const got=j.lanes.reduce((a,l)=>a+l.got,0);if(got){c.at=today();c.city=where;store.set('c-'+where,c);put(ckey(where),c).catch(()=>{})}
+ job=null;note=bad?(ERR[bad]||'Part of the search failed.')+(got?' What was found has been kept.':''):got?`Done. ${plural(got,'result')} checked.`:'The search found nothing new.';typing()?btn():draw()}
+const offLane=()=>({name:'Discounts',shape:OSHAPE(),ask:`Search the web for current and upcoming discounts on hotels, resorts and apartments in ${city}, Malaysia, for stays around ${P.in} to ${P.out}. Check the hotels' own offer pages, long-stay deals, and Booking.com, Agoda, Expedia and Trip.com sales. List up to 10.`});
+const up=()=>scrollTo({top:document.querySelector('main').offsetTop-8});
+const refresh=()=>{const known=now().stays.slice().sort(by[sort]).slice(0,8).map(s=>s.name).join(', ');up();search([
+ {name:'Prices',shape:SHAPE(),ask:`Search the web for places to stay in ${city}, Malaysia, with nightly prices for dates near ${P.in} to ${P.out}, from Booking.com, Agoda, Trip.com, Kayak, Momondo, Hotels.com and similar. List up to 12 places across budget, mid-range, apartments and resorts.${known?' Include up-to-date prices for: '+known+'.':''}`},
+ {name:'Reviews',shape:SHAPE(),ask:`Search the web for guest review scores and review counts from Tripadvisor, Booking.com, Agoda, Trip.com and Google for places to stay in ${city}, Malaysia${known?': '+known:', the most reviewed first'}. Prices can be an empty list. List up to 10 places.`},offLane()])};
+const find=()=>{const n=$('q').value.trim().slice(0,80);up();search([{name:'Finding “'+n+'”',shape:SHAPE(),ask:`Search the web for places to stay in ${city}, Malaysia, whose name matches "${n}". Give nightly prices and review scores from several travel sites. List up to 4 matching places.`}])};
+
+// ---- events
+$('city').onchange=x=>{city=x.target.value;note='';open.clear();prefs();draw()};
+$('din').onchange=x=>{const v=x.target.value;if(!v||v<today())return heads();const g=Math.max(1,nights());P.in=v;P.out=add(v,g);P.eg=false;draft();draw()};
+$('dout').onchange=x=>{const v=x.target.value;if(!v||v<=P.in)return heads();P.out=v;P.eg=false;draft();draw()};
+for(const i of['q','lo','hi'])$(i).oninput=drawCompare;$('mr').onchange=drawCompare;
+$('sort').onchange=x=>{sort=x.target.value;prefs();draw()};$('cur').onchange=x=>{const o=cur;cur=x.target.value;for(const i of['lo','hi']){const n=parseFloat($(i).value);if(n)$(i).value=Math.round(n/FX[o]*FX[cur])}prefs();draw()};
+$('ad').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('');$('rm').innerHTML=[1,2,3,4].map(n=>`<option>${n}</option>`).join('');
+$('pf').onsubmit=x=>x.preventDefault();$('pf').onchange=x=>{P[x.target.id]=+x.target.value;draft();draw()};
+const setChk=(id,v)=>{const k=ck(id);chk[k]={...chk[k],...v};store.set('chk',chk);put('chk',{all:chk}).catch(()=>{})};
+$('short').onchange=x=>{const id=x.target.dataset.cost;if(!id)return;const n=parseFloat(x.target.value.replace(/[^\d.]/g,''));setChk(id,n>0?{cost:n/FX[cur],st:'yes'}:{cost:null});setTimeout(drawPlan,150)};
+const text=()=>[`Stay in ${city}`,`${nice(P.in,1)} to ${nice(P.out,1)} (${plural(nights(),'night')}), ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}${P.eg?' - example dates, tell me yours':''}`,...now().stays.filter(s=>favs().includes(s.id)).flatMap(s=>{const c=chk[ck(s.id)]||{},p=price(s);return['',`${s.name}${rate(s)!=null?', rated '+rate(s).toFixed(1):''}`,c.st==='no'?'Full on these dates':c.cost?`Available, ${show(c.cost)} in total`:(p!=null?`Roughly ${show(p*nights()*P.rm)} in total`:'No price yet')+(c.st==='yes'?', available':', availability not checked'),sites(s.name)[0][1]]})].join('\n');
+document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab)nav(d.tab);if('go' in d)refresh();if('off' in d){up();search([offLane()])}if('find' in d)find();if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}
+ if('clear' in d){on.clear();for(const i of['q','lo','hi'])$(i).value='';$('mr').value='0';drawCompare()}
+ if(d.chip){on.has(d.chip)?on.delete(d.chip):on.add(d.chip);const l=$('chips').scrollLeft;drawCompare();$('chips').scrollLeft=l;$('c-'+d.chip).focus({preventScroll:true})}
+ if(d.fav){const f=favs();fav[city]=f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav];store.set('fav',fav);put('fav',{all:fav}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)}
+ if(d.st){const c=chk[ck(d.id)];setChk(d.id,{st:c?.st===d.st?null:d.st,...(d.st==='no'&&{cost:null})});drawPlan()}
+ if(d.len){P.out=add(P.in,+d.len);draft();draw();$('len-'+d.len).focus({preventScroll:true})}
+ if(b.id==='save'){const p={...P,city,fav:favs(),id:'p-'+Date.now().toString(36)};plans.unshift(p);store.set('plans',plans);drawPlan();b.textContent='Saved';setTimeout(()=>b.textContent='Save plan',1500);push(p)}
+ if(b.id==='copy'){try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy to share',1800)}
+ if(d.load){const p=plans.find(p=>p.id===d.load);if(p){city=p.city;P={in:p.in,out:p.out,ad:p.ad,rm:p.rm,eg:p.eg};note='';if(P.in<today()){P={...first(),ad:p.ad,rm:p.rm};note='That plan’s dates have passed. Pick new ones.'}fav[city]=[...new Set([...favs(),...(p.fav||[])])];store.set('fav',fav);prefs();draft();nav('plan')}}
+ if(d.rm){if(pend!==d.rm){pend=d.rm;drawPlan()}else{plans=plans.filter(p=>p.id!==d.rm);pend='';store.set('plans',plans);gone.push(d.rm);store.set('gone',gone);drawPlan();drop(d.rm)}}
+});
+document.addEventListener('toggle',x=>{const k=x.target.dataset?.k;if(k)x.target.open?open.add(k):open.delete(k)},true);
+addEventListener('hashchange',()=>{go(location.hash.slice(1));scrollTo(0,0)});
+
+// ---- private copies that follow the person between devices
+const push=p=>put(p.id,{...p,synced:true}).then(()=>{p.synced=true;store.set('plans',plans)}).catch(()=>{});
+const drop=id=>db&&uid&&db.doc('data/users/'+uid+'/'+id).delete().then(()=>{gone=gone.filter(g=>g!==id);store.set('gone',gone)}).catch(()=>{});
+(async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const me=await u.id().catch(()=>null);if(!me)return;
+ try{const s=await d.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;db=d;uid=me;const seen={};
+  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=v;store.set('c-'+v.city,v)}}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
+  plans=plans.filter(p=>!p.synced||seen[p.id]);for(const k in seen)if(!gone.includes(k)&&!plans.some(p=>p.id===k))plans.push({...seen[k],id:k});plans.sort((a,b)=>a.id<b.id?1:-1);store.set('plans',plans);
+  for(const p of plans)if(!p.synced)await push(p);for(const g of[...gone])await drop(g);if(!typing())draw()}catch{}})();
+(async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';if(ready==='no')note='Refreshing needs Claude with web search. Saved prices and booking links still work.';typing()?btn():draw()})();
+const FI=['q','lo','hi','mr'],boot=h=>{if(h?.on)on=new Set(h.on);if(h?.tab)tab=h.tab;if(h?.f)FI.forEach((i,n)=>$(i).value=h.f[n]);go(location.hash.slice(1)||tab)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({on:[...on],tab,f:FI.map(i=>$(i).value)}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
