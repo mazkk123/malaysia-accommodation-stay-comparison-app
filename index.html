@@ -48,6 +48,9 @@ form.plan{display:grid;gap:14px;margin-top:16px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:auto}
 nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none}nav a[aria-current]{color:var(--act)}
+#map{display:block;width:100%;border-radius:12px;background:var(--panel);margin-top:10px;touch-action:manipulation;cursor:crosshair}#map text{font:600 11px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.stop{padding:14px 0;border-bottom:1px solid var(--line)}.stop.open{background:var(--panel);border:0;border-radius:12px;padding:16px;margin:10px 0}.stop p{margin-top:4px}.stop summary{min-height:40px}
+.why{font-weight:700;color:var(--act)}
 .foot{font-size:14px;color:var(--soft);padding-block:24px;display:grid;gap:8px;max-width:70ch}
 </style></head><body>
 <header><svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -66,18 +69,22 @@ nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:14p
 <label for="din">Check in<input type="date" id="din"></label><label for="dout">Check out<input type="date" id="dout"></label></div></div></header>
 <main class="in"><div id="prog" role="status" hidden></div>
 <section id="v-compare"><div class="chips" id="towns" style="margin:0 -3px 12px"></div><div id="pick"></div>
+<div id="near" style="margin-top:16px" hidden><div class="two"><label for="pin">Pin an area<select id="pin"></select></label><label for="far">Distance from it<select id="far"><option value="">Any</option><option value="w10">10 min walk</option><option value="w20">20 min walk</option><option value="w30">30 min walk</option><option value="d10">10 min drive</option><option value="d20">20 min drive</option><option value="d30">30 min drive</option></select></label></div>
+<form id="pinf" hidden style="margin-top:8px"><div style="display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px"><input id="pinq" autocomplete="off" placeholder="Address, sight or map coordinates" aria-label="Place to pin"><button class="go">Pin</button></div></form><p class="soft" id="pinm" role="status" style="margin-top:6px" hidden></p>
+<svg id="map" viewBox="0 0 360 220" role="img"></svg><p class="soft" id="mapn" style="margin-top:6px"></p></div>
 <label for="q" style="margin-top:16px">Search by name<input id="q" type="search" autocomplete="off" placeholder="Hotel, area or town"></label>
 <div class="three" style="margin-top:12px"><label for="lo">Min a night<input id="lo" inputmode="numeric" placeholder="Any"></label><label for="hi">Max a night<input id="hi" inputmode="numeric" placeholder="Any"></label><label for="mr">Rating<select id="mr"><option value="0">Any</option><option value="7">7 up</option><option value="8">8 up</option><option value="8.5">8.5 up</option><option value="9">9 up</option></select></label></div>
 <div class="chips" id="chips"></div>
-<div class="two"><label for="sort">Sort by<select id="sort"><option value="value">Best value</option><option value="price">Cheapest</option><option value="rate">Highest rated</option></select></label><label for="cur">Show prices in<select id="cur"></select></label></div>
+<div class="two"><label for="sort">Sort by<select id="sort"><option value="value">Best value</option><option value="price">Cheapest</option><option value="rate">Highest rated</option><option value="near">Nearest to your pin</option></select></label><label for="cur">Show prices in<select id="cur"></select></label></div>
 <button class="go" data-go style="margin-top:12px">Refresh prices, reviews and offers</button>
 <p class="soft" id="count" style="margin-top:12px"></p><div class="list" id="list"></div>
-<div class="foot"><p>The nightly figure is the middle of the lowest rates each site advertises, so one teaser price can’t skew it. It is a guide, not a quote for your dates. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p><span id="fxn"></span> Town lists use GeoNames data (CC BY 4.0). Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
+<div class="foot"><p>The nightly figure is the middle of the lowest rates each site advertises, so one teaser price can’t skew it. It is a guide, not a quote for your dates. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p>Walking and driving times are estimates from the straight-line distance, not live routes. Traffic, hills and altitude add to them, so open the directions link for the real route.</p><p><span id="fxn"></span> Town lists use GeoNames data (CC BY 4.0). Map positions and coastline © OpenStreetMap contributors. Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
 <section id="v-offers" hidden><h2>Discounts</h2><p class="soft" id="ohead" style="margin:6px 0 4px"></p><div class="list" id="offs"></div><button class="go" data-off style="margin-top:20px">Search for new discounts</button></section>
-<section id="v-plan" hidden><h2>Plan your stay</h2><div class="cols"><form class="plan" id="pf">
+<section id="v-plan" hidden><div id="trip"></div><h2>Plan your stay</h2><div class="cols"><form class="plan" id="pf">
 <div class="chips" id="lens" style="margin:0 -3px"></div>
 <div class="two"><label for="ad">Adults<select id="ad"></select></label><label for="rm">Rooms<select id="rm"></select></label></div>
-<div id="cityLinks"></div></form><div style="padding-top:16px"><div class="sum" id="sum"></div><div class="btns"><button id="save" class="go">Save plan</button><button id="copy">Copy to share</button></div></div></div>
+<div id="cityLinks"></div></form><div style="padding-top:16px"><div class="sum" id="sum"></div><div class="btns"><button id="save" class="go">Save plan</button><button id="copy">Copy to share</button></div><button id="addstop" style="margin-top:8px">Add these dates to your trip</button></div></div>
+<div id="rec" style="margin-top:34px"></div>
 <h2 style="margin-top:34px">Your shortlist</h2><p class="soft" style="margin-top:6px">Open a site to see if your dates are free, then record what it says here.</p><div class="list" id="short"></div><div id="plans" style="margin-top:32px"></div></section></main>
 <nav aria-label="Views"><div><a href="#compare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/></svg>Compare</a><a href="#offers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.500" cy="16.500" r="2.5"/></svg>Discounts</a><a href="#plan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>Plan</a></div></nav>
 <script>
@@ -368,6 +375,7 @@ const RAW=[
 ['Jesselton Quay Seaview Suites','Apartment','Jesselton Quay',[['Booking.com',60,0,'USD',BK+'jesselton-quay-citypads-seaview-suites-with-washing-machine-kota-kinabalu.en-gb.html']],[['Booking.com',9.6,10,27,BK+'jesselton-quay-citypads-seaview-suites-with-washing-machine-kota-kinabalu.en-gb.html']],'Has a washing machine. The price comes from a 2024 copy of the page.']];
 const PM=(h,c)=>'https://www.momondo.com/hotels/'+c+'/'+h+'.ksp',HX=h=>HC+h+'.htm',BP='https://www.booking.com/hotel/pe/',PP='https://en.planetofhotels.com/peru/',AH='https://www.booking.com/aparthotels/city/pe/cusco.en-gb.html';
 const T1=TH+'g294314-d304538-Reviews-or10-Palacio_del_Inka_A_Luxury_Collection_Hotel_Cusco-Cusco_Cusco_Region.html',T2=TH+'g294314-d299420-Reviews-Novotel_Cusco-Cusco_Cusco_Region.html',T3='https://www.tripadvisor.co.uk/Hotel_Review-g294314-d4572707-Reviews-Tierra_Viva_Cusco_Centro-Cusco_Cusco_Region.html',T4=TH+'g294314-d455220-Reviews-or710-Casa_Andina_Standard_Cusco_Plaza-Cusco_Cusco_Region.html',T5='https://tripadvisor.ca/Hotel_Review-g294314-d3258704-Reviews-Kokopelli_Hostel_Cusco-Cusco_Cusco_Region.html',T6=TH+'g294316-d299825-Reviews-or2040-JW_Marriott_Hotel_Lima-Lima_Lima_Region.html',T7=TH+'g294316-d2148924-Reviews-Ibis_Lima_Larco_Miraflores-Lima_Lima_Region.html',T8=TH+'g294316-d4456875-Reviews-or20-Tierra_Viva_Miraflores_Larco_Hotel-Lima_Lima_Region.html',T9=TH+'g294316-d1653147-Reviews-Pariwana_Hostel_Lima-Lima_Lima_Region.html',MV='_Machu_Picchu_Sacred_Valley_Cusco_Region.html',T10=TH+'g304036-d456119-Reviews-or10-El_MaPi_by_Inkaterra-Aguas_Calientes'+MV,T11=TH+'g304036-d1148615-Reviews-or10-Tierra_Viva_Machu_Picchu-Aguas_Calientes'+MV,T12='https://www.tripadvisor.ca/Hotel_Review-g304036-d2275213-Reviews-SuperTramp_Eco_Hostel_Machupicchu-Aguas_Calientes_Machu_Picchu_Sacred_Valley_Cusco_Reg.html',T13=TH+'g294313-d952945-Reviews-Casa_Andina_Premium_Arequipa-Arequipa_Arequipa_Region.html',T14=TH+'g294313-d2348574-Reviews-or310-Tierra_Viva_Arequipa_Plaza_Hotel-Arequipa_Arequipa_Region.html',T15=TH+'g298442-d625816-Reviews-Casa_Andina_Premium_Puno-Puno_Puno_Region.html',T16=TH+'g294319-d309729-Reviews-or70-Pakaritampu_Hotel-Ollantaytambo_Sacred_Valley_Cusco_Region.html',T17='https://www.tripadvisor.co.za/Hotel_Review-g445063-d1413808-Reviews-DoubleTree_Resort_by_Hilton_Hotel_Paracas_Peru-Paracas_Ica_Region.html',T18=TH+'g304038-d2343381-Reviews-Bananas_Adventure_Hostel-Huacachina_Ica_Region.html',T19=TH+'g304038-d943041-Reviews-Hotel_El_Huacachinero-Huacachina_Ica_Region.html';
+const TG=TH+'g294316-d546112-Reviews-Girasoles_Hotel-Lima_Lima_Region.html',TC=TH+'g294316-d611902-Reviews-Casa_Andina_Standard_Miraflores_Centro-Lima_Lima_Region.html',TW=TH+'g294316-d32988684-Reviews-Wyndham_Grand_Costa_Del_Sol_Lima_Airport-Lima_Lima_Region.html';
 const DORM='dorm',PERU={
 Cusco:[
 ['Palacio del Inka','Hotel','Historic centre',[['Momondo',211,0,'USD',PM('Palacio-del-Inka-a-Luxury-Collection-Hotel.mhd155660','cuzco')],['HotelsCombined',239,427,'USD',HX('Palacio_del_Inka_A_Luxury_Collection_Hotel')],['Time Out',339,0,'USD','https://www.timeout.com/peru/hotels/palacio-del-inka'],['Tripadvisor',337,543,'USD',T1]],[['Tripadvisor',4.8,5,4926,T1]],''],
@@ -381,6 +389,13 @@ Lima:[
 ['JW Marriott Hotel Lima','Hotel','Miraflores',[['Momondo',247,0,'USD',PM('JW-Marriott-Hotel-Lima.mhd59385','lima')],['HotelsCombined',221,406,'USD',HX('JW_Marriott_Hotel_Lima')],['MakeMyTrip',263,0,'USD','https://www.makemytrip.global/hotels-international/en-us/peru/lima-hotels/jw_marriott_hotel_lima-details.html','before taxes'],['Tripadvisor',293,558,'USD',T6],['Skyscanner',398,0,'USD','https://www.skyscanner.com/hotels/peru/lima-hotels/jw-marriott-hotel-lima/ht-47023442']],[['Tripadvisor',4.7,5,4435,T6],['HotelsCombined',9.1,10,1294,HX('JW_Marriott_Hotel_Lima')],['MakeMyTrip',4.6,5,974,'https://www.makemytrip.global/hotels-international/en-us/peru/lima-hotels/jw_marriott_hotel_lima-details.html'],['Planet of Hotels',9.1,10,442,PP+'lima/jw-marriott-hotel-lima']],''],
 ['ibis Lima Larco Miraflores','Hotel','Miraflores',[['Booking.com',69,0,'USD',BP+'ibis-larco-miraflores.en-gb.html'],['Tripadvisor',47,91,'USD',T7],['Hotels.com',94,0,'NZD','https://nz.hotels.com/ho377902/ibis-larco-miraflores-lima-peru']],[['Tripadvisor',4.2,5,3920,T7],['Booking.com',8.3,10,3268,BP+'ibis-larco-miraflores.en-gb.html'],['Wego',8.4,10,5025,'https://kw.wego.com/en/hotels/peru/lima/ibis-larco-miraflores-675533'],['Trip.com',9,10,160,'https://www.trip.com/hotels/miraflores-hotel-detail-3120350/ibis-larco-miraflores/']],'Guests score its location 9.5.'],
 ['Tierra Viva Miraflores Larco','Hotel','Miraflores',[['Kayak',32,0,'GBP','https://www.kayak.co.uk/Lima-Hotels-Tierra-Viva-Miraflores-Larco.704433.ksp'],['Momondo',41,112,'USD',PM('Tierra-Viva-Miraflores-Larco.mhd704433','lima')],['MakeMyTrip',59,0,'USD','https://www.makemytrip.com/hotels-international/peru/lima-hotels/tierra_viva_miraflores_larco-details.html','breakfast, before taxes'],['Hotels.com',111,0,'CAD','https://ca.hotels.com/ho433319/tierra-viva-miraflores-larco-lima-peru']],[['Tripadvisor',4.6,5,1884,T8],['Kayak',9,10,2061,'https://www.kayak.co.uk/Lima-Hotels-Tierra-Viva-Miraflores-Larco.704433.ksp'],['Booking.com',9,10,676,'https://www.booking.com/reviews/pe/hotel/tierra-viva-miraflores-larco.it.html'],['MakeMyTrip',4.6,5,988,'https://www.makemytrip.com/hotels-international/peru/lima-hotels/tierra_viva_miraflores_larco-details.html']],''],
+['Girasoles Hotel','Hotel','Miraflores',[['Booking.com',60,0,'USD',BP+'girasoles.en-gb.html'],['Skyscanner',66,0,'USD','https://www.skyscanner.com/hotels/peru/lima-hotels/girasoles-hotel/ht-71815118'],['Tripadvisor',75,115,'USD',TG],['Kayak',91,0,'USD','https://www.kayak.com/Lima-Hotels-Girasoles-Hotel.345815.ksp']],[['Booking.com',8.9,10,803,BP+'girasoles.en-gb.html'],['Kayak',9,10,1251,'https://www.kayak.com/Lima-Hotels-Girasoles-Hotel.345815.ksp'],['Tripadvisor',4.4,5,1069,TG],['Trip.com',9,10,100,'https://ae.trip.com/hotels/lima-hotel-detail-8991672/girasoles-hotel/']],''],
+['Hotel Antigua Miraflores','Hotel','Miraflores',[['Kayak',64,0,'GBP','https://www.kayak.co.uk/Lima-Hotels-Antigua-Miraflores-Hotel.45829.ksp'],['Booking.com',86,0,'USD',BP+'antigua-miraflores.en-gb.html'],['Momondo',86,224,'USD',PM('Hotel-Antigua-Miraflores.mhd45829','lima')],['Agoda',104,0,'USD','https://www.agoda.com/hotel-antigua-miraflores/hotel/lima-pe.html','average']],[['Booking.com',9.2,10,936,BP+'antigua-miraflores.en-gb.html'],['Kayak',9.3,10,1857,'https://www.kayak.co.uk/Lima-Hotels-Antigua-Miraflores-Hotel.45829.ksp'],['Tripadvisor',4.3,5,1464,TH+'g294316-d307632-Reviews-Antigua_Miraflores_Hotel-Lima_Lima_Region.html']],''],
+['Centro by Casa Andina Miraflores','Hotel','Miraflores',[['Momondo',32,106,'USD',PM('Casa-Andina-Standard-Miraflores-Centro.mhd157916','lima')],['Tripadvisor',56,89,'USD',TC],['TripExpert',59,0,'USD','https://www.tripexpert.com/lima/hotels/casa-andina-standard-miraflores-centro-vs-la-posada-del-parque']],[['Tripadvisor',4.5,5,1273,TC],['Kayak',8.8,10,851,'https://www.kayak.com/Lima-Hotels-Casa-Andina-Standard-Miraflores-Centro.157916.ksp']],'Some sites still use its old name, Casa Andina Standard Miraflores Centro.'],
+['Estelar Apartamentos Bellavista','Apartment','Miraflores',[['Kayak',65,0,'USD','https://www.kayak.com/Lima-Hotels-Estelar-Apartamentos-Bellavista.331317.ksp'],['Expedia',78,0,'EUR','https://www.expedia.ie/Lima-Hotels-Estelar-Apartamentos-Bellavista.h1776652.Hotel-Information'],['Booking.com',77.81,85.35,'USD','https://www.booking.com/aparthotels/city/pe/miraflores-departamento-de-lima.html']],[['Kayak',9.1,10,1066,'https://www.kayak.com/Lima-Hotels-Estelar-Apartamentos-Bellavista.331317.ksp'],['Booking.com',9.1,10,927,'https://www.booking.com/aparthotels/city/pe/miraflores-departamento-de-lima.html']],'Kayak lists a room with two queen beds here, so ask whether four can share.'],
+['José Antonio Lima','Hotel','Miraflores',[['Travelocity',79,0,'USD','https://www.travelocity.com/Lima-Hotels-Jose-Antonio-Lima.h20055992.Hotel-Reviews','with taxes'],['Kayak',95,0,'CAD','https://www.ca.kayak.com/Lima-Hotels-Jose-Antonio-Lima.119137.ksp']],[['Travelocity',8.8,10,114,'https://www.travelocity.com/Lima-Hotels-Jose-Antonio-Lima.h20055992.Hotel-Reviews']],'Breakfast is included.'],
+['Barranco Boutique Hotel by 3B','Hotel','Barranco',[['Kayak',86,0,'SGD','https://www.kayak.sg/Lima-Hotels_Barranco.N219115.2270.hotel.ksp'],['Travel Breakdown',70,120,'USD','https://travelbreakdown.com/where-to-stay-barranco-lima/'],['HotelsCombined',58,0,'USD',HX('3b_Barrancos_Chic_And_Basic_BB'),'average']],[['Kayak',9.3,10,964,'https://www.kayak.sg/Lima-Hotels_Barranco.N219115.2270.hotel.ksp'],['ZenHotels',9.6,10,1001,'https://www.zenhotels.com/hotel/en-th/peru/lima/mid7385281/3bs_barranco_chic__basic_hotel/']],'Close to Barranco’s galleries, bars and restaurants.'],
+['Wyndham Grand Costa del Sol Lima Airport','Hotel','By the airport',[['Tripadvisor',188,298,'USD',TW]],[['Tripadvisor',4.9,5,933,TW],['Booking.com',9.1,10,246,BP+'wyndham-grand-costa-del-sol-lima-airport.html']],'Next to the airport. Handy for a very early flight, but far from the sights.'],
 ['Pariwana Hostel Lima','Budget','Miraflores',[['Booking.com',12,0,'USD',BP+'pariwana-hostel-lima.en.html'],['Tripadvisor',41,90,'USD',T9,'private room']],[['Booking.com',8.7,10,1812,'https://www.booking.com/reviews/pe/hotel/pariwana-hostel-lima.html'],['Tripadvisor',4.4,5,981,T9]],'Adults only.','',DORM]],
 'Aguas Calientes (Machu Picchu)':[
 ['El MaPi by Inkaterra','Hotel','Town centre',[['Booking.com',200,0,'USD',BP+'el-mapi-byinkaterra.en-gb.html'],['Tripadvisor',169,258,'USD',T10],['HotelsCombined',149,219,'USD',HX('El_MaPi_byInkaterra')]],[['Tripadvisor',4.2,5,3534,T10],['Booking.com',8.4,10,311,BP+'el-mapi-byinkaterra.en-gb.html'],['HotelsCombined',7.5,10,582,HX('El_MaPi_byInkaterra')]],''],
@@ -403,6 +418,65 @@ const mk=l=>l.map(([name,type,area,p,r,note,off,dorm])=>({id:idOf(name),name,typ
 const seed={...Object.fromEntries(Object.entries(PERU).map(([c,l])=>[c+', Peru',{at:C,stays:mk(l),offers:[]}])),'Kota Kinabalu':{at:C,stays:mk(RAW),offers:[
  {stay:'kota-kinabalu-marriott-hotel',title:'Stay Longer and Save',from:'2026-12-23',to:'2027-03-31',say:'A lower rate on Deluxe Seaview rooms for longer stays. The hotel’s page was last read some months ago, so confirm the dates.',src:'Marriott',url:'https://www.marriott.com/en-us/hotels/bkikk-kota-kinabalu-marriott-hotel/overview/'},
  {stay:'hyatt-centric-kota-kinabalu',title:'Member rate',by:'2027-01-01',say:'A discount off the standard rate for World of Hyatt members who book on hyatt.com.',src:'Hyatt',url:'https://www.hyatt.com/hyatt-centric/en-US/bkict-hyatt-centric-kota-kinabalu/offers/8d44wvb5dnh6awhde9gq8t9dcxp6yrk1dgpq6ttdenr68rbmcm'}]}};
+// ---- where things are: name|lat|lng, with ~ when only the street or area is known (OpenStreetMap)
+const GEO=Object.fromEntries(`Girasoles Hotel|-12.12189|-77.02312
+Hotel Antigua Miraflores|-12.12165|-77.03529
+Centro by Casa Andina Miraflores|-12.11766|-77.02839
+Estelar Apartamentos Bellavista|-12.12102|-77.03216
+José Antonio Lima|-12.12659|-77.03103
+Barranco Boutique Hotel by 3B|-12.14130|-77.02389|~
+Wyndham Grand Costa del Sol Lima Airport|-12.03132|-77.11539
+JW Marriott Hotel Lima|-12.13146|-77.02963
+ibis Lima Larco Miraflores|-12.12898|-77.02992
+Tierra Viva Miraflores Larco|-12.12577|-77.02835
+Pariwana Hostel Lima|-12.11971|-77.02885
+Palacio del Inka|-13.51956|-71.97501
+Novotel Cusco|-13.51742|-71.97573
+Tierra Viva Cusco Centro|-13.52066|-71.98069
+Casa Andina Standard Cusco Plaza|-13.51768|-71.97939
+Casona La Recoleta|-13.51711|-71.97399
+Cities of the World Apartments|-13.51517|-71.97422|~
+Viajero Kokopelli Cusco Hostel|-13.51972|-71.97867
+Inkarri Cusco|-13.51806|-71.97320
+El MaPi by Inkaterra|-13.15446|-72.52483
+Tierra Viva Machu Picchu|-13.15441|-72.52686
+Supertramp Hostel Machupicchu|-13.15359|-72.52316
+Inti Punku Machu Picchu|-13.15565|-72.52388
+Hotel Pakaritampu|-13.26250|-72.26850|~
+Samanapaq|-13.25909|-72.26145
+Casa Andina Premium Arequipa|-16.39556|-71.53800
+Tierra Viva Arequipa Plaza|-16.39765|-71.53455
+Casa Andina Premium Puno|-15.82388|-69.99719
+Hacienda Plaza de Armas|-15.84060|-70.02840|~
+DoubleTree Resort by Hilton Paracas|-13.85686|-76.25218
+Banana's Adventure Hostel|-14.08690|-75.76340|~
+Hotel El Huacachinero|-14.08658|-75.76353
+Hilton Kota Kinabalu|5.97481|116.07383
+Hyatt Regency Kinabalu|5.98509|116.07521
+Le Méridien Kota Kinabalu|5.98007|116.07173
+Kota Kinabalu Marriott Hotel|5.97617|116.06833
+The Pacific Sutera Hotel|5.96564|116.05667
+The Magellan Sutera Resort|5.96986|116.05731
+Grandis Hotel|5.98826|116.07769
+Mercure Kota Kinabalu City Centre|5.98845|116.07948
+Ming Garden Hotel & Residences|5.96993|116.06925
+Hotel Sixty3|5.98549|116.07781
+Dreamtel Kota Kinabalu|5.98032|116.07655
+Promenade Service Apartment|5.97516|116.06884|~
+Jesselton Quay Premier Suites|5.99187|116.08034|~
+Jesselton Quay with City View|5.99187|116.08034|~
+Jesselton Quay Suites|5.99187|116.08034|~
+Jesselton Quay Seaview Suites|5.99187|116.08034|~`.split('\n').map(l=>{const[n,a,b,x]=l.split('|');return[idOf(n),{la:+a,lo:+b,ap:!!x}]}));
+const SPOTS={'Lima, Peru':[['Parque Kennedy (central Miraflores)',-12.12178,-77.03042],['Larcomar clifftop mall',-12.13221,-77.03023],['Huaca Pucllana ruins',-12.11023,-77.03212],['Bridge of Sighs (Barranco)',-12.14916,-77.02259],['Plaza Mayor (historic centre)',-12.04593,-77.03057],['Museo Larco',-12.07278,-77.0709],['Lima airport',-12.0316,-77.1165,'air']],
+'Cusco, Peru':[['Plaza de Armas',-13.51676,-71.97878],['Plaza San Blas',-13.51517,-71.97422],['Qorikancha temple',-13.52026,-71.97514],['Wanchaq station (Puno train)',-13.52502,-71.97138],['Cusco airport',-13.53625,-71.93818,'air']],
+'Aguas Calientes (Machu Picchu), Peru':[['Plaza Manco Capac',-13.15432,-72.52568],['Machu Picchu train station',-13.15585,-72.52397]],
+'Ollantaytambo, Peru':[['Plaza de Armas',-13.25867,-72.26364],['Inca fortress',-13.25584,-72.26632],['Train station',-13.26329,-72.26928]],
+'Arequipa, Peru':[['Plaza de Armas',-16.39883,-71.53697],['Santa Catalina monastery',-16.39519,-71.53656]],
+'Puno, Peru':[['Plaza de Armas',-15.8409,-70.02896],['Train station',-15.83604,-70.02644]],
+'Paracas, Peru':[['El Chaco waterfront',-13.83559,-76.24836]],'Huacachina, Peru':[['The lagoon',-14.0879,-75.76396]],
+'Kota Kinabalu':[['Suria Sabah mall',5.98749,116.07714],['Imago mall',5.97091,116.06642],['Jesselton Point ferries',5.98995,116.07916],['Tanjung Aru beach',5.93565,116.0467],['Kota Kinabalu airport',5.93361,116.04979,'air']]};
+const COAST={'Lima, Peru':[-77.056,-12.1113,-77.0511,-12.1151,-77.0504,-12.1164,-77.0465,-12.1192,-77.0455,-12.1216,-77.0388,-12.1262,-77.0355,-12.1304,-77.031,-12.134,-77.0284,-12.1391,-77.0261,-12.1446,-77.0251,-12.1476,-77.0247,-12.151,-77.0256,-12.1541,-77.0264,-12.1573,-77.03,-12.2,-77.3,-12.2,-77.3,-12.09,-77.08,-12.09]};
+const HIGH={'Cusco, Peru':'Cusco is hilly and about 3,400 m up, so allow longer on foot.','Puno, Peru':'Puno is about 3,800 m up, so take walks slowly.'};
 const WIDE={PE:[{who:'15 Casa Andina hotels in Peru',title:'Casa Andina, up to 35% off',by:'2026-12-31',say:'Advertised on the chain’s own site. The search did not show which stay dates it covers.',src:'Casa Andina',url:'https://www.casa-andina.com/en'}],MY:[{title:'Agoda Christmas sale, extra 15% off',to:'2027-03-30',say:'Malaysia is on the list of countries. Check in on or before 30 March 2027.',src:'Agoda',url:'https://www.agoda.com/ChristmasSale?cid=1975663'},
  {title:'Booking.com Late Escape, 15% off',by:'2027-01-15',say:'Listed by a voucher site. Not confirmed on Booking.com.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'},
  {title:'Agoda voucher, about 15% off Malaysia hotels',by:'2027-01-10',say:'Listed by a voucher site. Not confirmed on Agoda.',src:'Snatch Savings',url:'https://www.snatchsavings.com/my/11-11-sale'}]};
@@ -415,7 +489,11 @@ const pr=store.get('prefs')||{};let cc=CT[pr.cc]?pr.cc:'MY',city=pr.city??'Kota 
 const first=()=>{const d=today()<'2027-02-20'?'2027-03-08':add(today(),60);return{in:d,out:add(d,14),ad:2,rm:1,eg:true}};
 let P={...first(),...(store.get('draft')||{})};if(P.in<today())P={...first(),ad:P.ad,rm:P.rm};
 let fav=store.get('fav')||{},chk=store.get('chk')||{},plans=store.get('plans')||[],gone=store.get('gone')||[];
-const data={},get=c=>data[c]??=store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]},ckey=c=>'c-'+idOf(c);
+let pins=store.get('pins')||{},trip=store.get('trip')||{at:0,stops:[]},shared=null,dot='',pinSay='';
+// saved copies pick up places added to the app since, and one spelling per site
+const SN=Object.fromEntries(['HotelsCombined','Booking.com','Tripadvisor','Trip.com','Agoda','Kayak','Momondo','Expedia','Hotels.com'].map(n=>[n.toLowerCase(),n])),uniq=l=>[...new Map(l.map(x=>{const n=SN[x.site.toLowerCase()]||x.site;return[n,{...x,site:n}]})).values()];
+const fill=(c,v)=>{for(const x of v.stays){x.prices=uniq(x.prices||[]);x.revs=uniq(x.revs||[])}for(const x of seed[c]?.stays||[])if(!v.stays.some(y=>y.id===x.id))v.stays.push(structuredClone(x));return v};
+const data={},get=c=>data[c]??=fill(c,store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]}),ckey=c=>'c-'+idOf(c);
 const put=(id,v)=>db&&uid?db.doc('data/users/'+uid+'/'+id).set(JSON.parse(JSON.stringify(v))):Promise.reject();
 const prefs=()=>store.set('prefs',{cc,city,sort,cur}),draft=()=>store.set('draft',P),nights=()=>gap(P.in,P.out);
 // a place is a town in a country; its saved data sits under one key ('' as the town means the whole country)
@@ -425,7 +503,7 @@ const now=()=>vw??=(()=>{const o={at:null,stays:[],offers:[]};for(const t of cit
 const isFav=s=>(fav[s._k]||[]).includes(s.id);
 const addTown=t=>{if(!towns().includes(t)){(extra[cc]??=[]).push(t);store.set('extra',extra);put('extra',{all:extra}).catch(()=>{})}};
 const setCur=c=>{const o=cur;cur=c;for(const i of['lo','hi']){const n=parseFloat($(i).value);if(n)$(i).value=Math.round(n/FX[o]*FX[cur])}};
-const setPlace=(k,t)=>{if(job)job.ctl.abort();cc=k;city=t;vw=null;note='';open.clear();$('other').hidden=true;if(!curs().includes(cur))setCur('GBP');prefs()};
+const setPlace=(k,t)=>{if(job)job.ctl.abort();dot='';pinSay='';cc=k;city=t;vw=null;note='';open.clear();$('other').hidden=true;if(!curs().includes(cur))setCur('GBP');prefs()};
 const curs=()=>[...new Set(['GBP','USD','EUR',LOC[cc]].filter(Boolean))];
 
 // ---- one price and one rating per place
@@ -436,7 +514,16 @@ const cost=s=>price(s)*nights()*(s.dorm?P.ad:P.rm);
 const total=s=>counted(s).reduce((a,r)=>a+(r.n||0),0);
 const rate=s=>{let a=0,b=0;for(const r of counted(s)){const w=Math.log10((r.n||5)+1);a+=w*r.score/r.out*10;b+=w}return b?a/b:null};
 const worth=s=>price(s)==null||rate(s)==null?-99:rate(s)-price(s)/40-(total(s)<100?1:0);
-const by={value:(a,b)=>worth(b)-worth(a),price:(a,b)=>(price(a)??1e9)-(price(b)??1e9),rate:(a,b)=>(rate(b)??0)-(rate(a)??0)};
+// ---- distance: straight line, stretched to allow for streets, at a typical pace
+const locOf=x=>GEO[x.id]||(x.la!=null?{la:x.la,lo:x.lo,ap:true}:null),spots=k=>(SPOTS[k]||[]).map(([n,la,lo,air])=>({n,la,lo,air})),pinOf=k=>pins[k]||spots(k)[0]||null,short=n=>n.replace(/ *\(.*/,'');
+const crow=(a,b)=>{const q=Math.PI/180,x=(b.lo-a.lo)*q*Math.cos((a.la+b.la)/2*q),y=(b.la-a.la)*q;return Math.hypot(x,y)*6371};
+const trek=(a,b)=>{const c=crow(a,b),rd=c*1.35;return{km:rd,w:Math.max(1,Math.round(rd/4.5*60)),d:Math.max(2,Math.round(rd/(c>5?25:18)*60+2))}};
+const mins=n=>n<90?n+' min':Math.floor(n/60)+' h '+pad(n%60),sayT=t=>t.w<=5?mins(t.w)+' walk':t.w<=60?`${mins(t.w)} walk or ${mins(t.d)} drive`:mins(t.d)+' drive';
+const away=s=>{const l=locOf(s),p=pinOf(s._k);return l&&p?trek(l,p):null};
+const nearLine=s=>{const t=away(s);return t?`<p>About <b>${sayT(t)}</b> to ${esc(short(pinOf(s._k).n))}${locOf(s).ap?' <span class="soft">(from its street or area)</span>':''}</p>`:''};
+const dirs=(from,to,w)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${to.la},${to.lo}&travelmode=${w?'walking':'driving'}`;
+const around=(s,k,town)=>{const l=locOf(s);if(!l)return'<p class="soft">Its position is not known yet. A refresh may find it.</p>';const a=spots(k);if(pins[k]&&!a.some(x=>x.n===pins[k].n))a.unshift(pins[k]);return a.map(x=>{const t=trek(l,x);return link(dirs(s.name+', '+short(town),x,t.w<=30),`<b>${esc(x.n)}</b><span>${sayT(t)}<br>${t.km<1?Math.round(t.km*20)*50+' m':t.km.toFixed(1)+' km'}</span>`)}).join('')+(HIGH[k]?`<p class="soft" style="margin-top:8px">${HIGH[k]}</p>`:'')};
+const by={near:(a,b)=>(away(a)?.km??1e9)-(away(b)?.km??1e9),value:(a,b)=>worth(b)-worth(a),price:(a,b)=>(price(a)??1e9)-(price(b)??1e9),rate:(a,b)=>(rate(b)??0)-(rate(a)??0)};
 // ---- offers
 const state=o=>(o.by&&o.by<today())||(o.to&&o.to<today())?'ended':(o.bookFrom||'')>today()?'soon':'on';
 const fits=o=>(!o.to||P.in<=o.to)&&(!o.from||P.in>=o.from);
@@ -457,16 +544,19 @@ function card(s,max){const p=price(s),r=rate(s),n=total(s),c=counted(s),o=own(s)
 ${p!=null?`<div class="track"><i style="width:${p/max*100}%"></i></div>`:''}
 <p>${r!=null?`<span class="score">${r.toFixed(1)}</span>${n?n.toLocaleString('en-GB')+' reviews on '+plural(c.length,'site'):plural(c.length,'site')}${n&&n<100?'. Too few to rely on':''}`:'No reviews found yet'}</p>
 ${p!=null?`<p>About <b>${show(cost(s))}</b> for ${plural(nights(),'night')}${s.dorm?', '+plural(P.ad,'bed'):P.rm>1?', '+P.rm+' rooms':''}</p>`:''}
-${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${o.map(x=>`<p><span class="tag ${fits(x)?'on':''}">${esc(x.title)}</span> <span class="soft">${esc(what(x))}</span></p>`).join('')}
+${nearLine(s)}${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${o.map(x=>`<p><span class="tag ${fits(x)?'on':''}">${esc(x.title)}</span> <span class="soft">${esc(what(x))}</span></p>`).join('')}
 <details data-k="${esc(s._k+s.id)}" ${open.has(s._k+s.id)?'open':''}><summary>Prices, reviews and availability</summary>
 <h4>Check your dates</h4>${siteRows(s.name,s._c)}
+<h4>Getting around</h4>${around(s,s._k,s._c)}
 <h4>Prices seen, a night</h4>${s.prices.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${show(x.lo)}${x.hi?' to '+show(x.hi):''}${x.what?', '+esc(x.what==='teaser'?'cheapest rate listed':x.what):''}<br>${esc(nice(x.at||C))}</span>`)).join('')||'<p class="soft">None yet.</p>'}
 <h4>Reviews</h4>${s.revs.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${x.score} out of ${x.out}${x.n?', '+x.n.toLocaleString('en-GB')+' reviews':''}${c.includes(x)?'':'<br>not counted twice'}</span>`)).join('')}${link('https://www.google.com/search?q='+e(s.name+' '+s._c+' reviews'),'<b>More reviews</b><span>search Google</span>')}
 ${s.off?`<h4>Offers page</h4>${link(s.off,'<b>The hotel’s own promotions</b><span>open</span>')}`:''}</details>
 <div class="btns" style="grid-template-columns:1fr">${favBtn(s)}</div></article>`}
 const val=i=>{const n=parseFloat($(i).value.replace(/[^\d.]/g,''));return Number.isFinite(n)?n/FX[cur]:null};
-function drawCompare(){const a=now().stays,q=$('q').value.trim().toLowerCase(),lo=val('lo'),hi=val('hi'),mr=+$('mr').value,ty=[...on].filter(k=>TY.includes(k)),ot=[...on].filter(k=>!TY.includes(k));
- const l=a.filter(s=>q.split(/\s+/).every(w=>flat(s.name+' '+(s.area||'')+' '+s._c).includes(flat(w)))&&(lo==null||(price(s)??-1)>=lo)&&(hi==null||(price(s)??1e9)<=hi)&&(!mr||(rate(s)??0)>=mr)&&(!ty.length||ty.some(k=>CH[k][1](s)))&&ot.every(k=>CH[k][1](s))).sort(by[sort]);
+const farOf=()=>city&&pinOf(key(city))?$('far').value:'';
+function filt(a){const q=$('q').value.trim().toLowerCase(),fr=farOf(),lo=val('lo'),hi=val('hi'),mr=+$('mr').value,ty=[...on].filter(k=>TY.includes(k)),ot=[...on].filter(k=>!TY.includes(k));
+ return a.filter(s=>q.split(/\s+/).every(w=>flat(s.name+' '+(s.area||'')+' '+s._c).includes(flat(w)))&&(lo==null||(price(s)??-1)>=lo)&&(hi==null||(price(s)??1e9)<=hi)&&(!mr||(rate(s)??0)>=mr)&&(!ty.length||ty.some(k=>CH[k][1](s)))&&ot.every(k=>CH[k][1](s))&&(!fr||(away(s)?.[fr[0]]??1e9)<=+fr.slice(1)))}
+function drawCompare(){const a=now().stays,q=$('q').value.trim(),l=filt(a).sort(by[sort]);drawMap(l);
  const best=a.filter(s=>price(s)!=null&&rate(s)>=8.5&&total(s)>=100&&!s.dorm).sort(by.price)[0],top=a.filter(s=>price(s)!=null&&total(s)>=100).sort(by.rate)[0],max=Math.max(1,...a.map(s=>price(s)||0));
  $('pick').innerHTML=best?`<div class="pick"><p>Cheapest stay rated 8.5 or better in ${esc(city||cname(cc))}</p><b>${show(price(best))} a night</b><p>${esc(best.name)}${city?'':' in '+esc(best._c)}, about ${show(cost(best))} for ${plural(nights(),'night')}.${top&&top!==best?` The highest rated is ${esc(top.name)} at ${show(price(top))}.`:''}</p></div>`:`<div class="pick"><h2>${esc(where())}</h2><p>${a.length?'Nothing here is rated 8.5 or better yet.':'No places saved here yet. Tap Refresh to search the web, or open your dates on a booking site below.'}</p></div>`;
  const tn=towns().map(t=>[t,get(key(t)).stays.length]).filter(x=>x[1]),all=tn.reduce((n,x)=>n+x[1],0);$('towns').hidden=tn.length<2;$('towns').innerHTML=tn.length<2?'':[['',all],...tn].map(([t,n],i)=>`<button id="t-${i}" data-town="${esc(t)}" aria-pressed="${t===city}">${esc(t||'All cities')} ${n}</button>`).join('');
@@ -474,14 +564,51 @@ function drawCompare(){const a=now().stays,q=$('q').value.trim().toLowerCase(),l
  $('count').textContent=a.length?`${l.length} of ${a.length} places. Last checked ${nice(now().at||C)}.${P.eg?' Totals use example dates until you pick yours.':''}`:'';
  $('list').innerHTML=a.length?l.map(s=>card(s,max)).join('')||`<div style="padding:20px 0"><p>Nothing here matches.</p>${q?`<button class="go" data-find style="margin-top:12px" ${job||ready!=='yes'?'disabled':''}>Search the web for “${esc($('q').value.trim())}”</button>`:'<button data-clear style="margin-top:12px">Clear filters</button>'}</div>`:`<div>${siteRows('')}</div>`;
  btn()}
+// ---- the map: tap a dot for its name, tap anywhere else to move the pin
+let V=null;
+function drawMap(l){const k=city&&key(city),p=k&&pinOf(k),a=k?now().stays.filter(locOf):[],ok=!!k;$('near').hidden=!ok;if(!ok)return;
+ const sp=spots(k),own=pins[k]&&!sp.some(x=>x.n===pins[k].n)?pins[k]:null;$('pin').innerHTML=(p?'':'<option value="">Choose a place…</option>')+(own?`<option value="own" selected>${esc(own.n)}</option>`:'')+sp.map((x,i)=>`<option value="${i}" ${p&&!own&&p.n===x.n?'selected':''}>${esc(x.n)}</option>`).join('')+'<option value="+">Another place…</option>';
+ $('far').disabled=!p;$('pinm').hidden=!pinSay;$('pinm').textContent=pinSay;const m=$('map');m.toggleAttribute('hidden',!p||a.length<2);$('mapn').hidden=!p||a.length<2;if(!p||a.length<2)return;
+ const c=sp[0]||p,pts=[...a.map(locOf),...sp.filter(x=>!x.air)].filter(x=>crow(x,c)<6).concat(p),cl=Math.cos(p.la*Math.PI/180),xs=pts.map(x=>x.lo*cl),ys=pts.map(x=>-x.la),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),z=Math.min(290/Math.max(x1-x0,.004),160/Math.max(y1-y0,.004)),ox=180-(x0+x1)/2*z,oy=112-(y0+y1)/2*z;V={z,ox,oy,cl};
+ const X=q=>q.lo*cl*z+ox,Y=q=>-q.la*z+oy,f=n=>n.toFixed(1),kx=z/111.2,fr=farOf(),rad=fr?(fr[0]==='w'?+fr.slice(1)/60*4.5/1.35:(+fr.slice(1)-2)/60*18/1.35)*kx:0,ids=new Set(l.map(s=>s.id)),box=[],put=(x,y,t,w=t.length*6.1)=>{const lx=x+w+10>356?x-w-8:x+8;if(lx<2||y<12||y>214||box.some(b=>Math.abs(b[1]-y)<13&&lx<b[0]+b[2]+4&&b[0]<lx+w+4))return'';box.push([lx,y,w]);return`<text x="${f(lx)}" y="${f(y+4)}">${esc(t)}</text>`};
+ let co='';if(COAST[k]){const n=COAST[k];co='<path fill="#7cc4cf" opacity=".45" d="M'+Array.from({length:n.length/2},(_,i)=>f(X({lo:n[2*i]}))+' '+f(Y({la:n[2*i+1]}))).join('L')+'Z"/>'}
+ const km=[.2,.5,1,2,5,10].filter(n=>n*kx<110).pop()||.2,mark=put(X(p),Y(p)-14,short(p.n)),vis=x=>X(x)>4&&X(x)<356&&Y(x)>4&&Y(x)<216;
+ m.setAttribute('aria-label',`Map of ${city} with ${a.length} places to stay. Your pin is at ${p.n}.`);
+ m.innerHTML=co+(rad?`<circle cx="${f(X(p))}" cy="${f(Y(p))}" r="${f(rad)}" fill="#ffd166" opacity=".35"/>`:'')+sp.filter(x=>x.n!==p.n&&vis(x)).map(x=>`<path fill="var(--soft)" d="M${f(X(x)-3.500)} ${f(Y(x)-3.500)}h7v7h-7z"/>`+put(X(x),Y(x),short(x.n))).join('')
+ +a.map(s=>({s,q:locOf(s)})).filter(o=>vis(o.q)).sort((u,v)=>ids.has(u.s.id)-ids.has(v.s.id)).map(({s,q})=>`<g data-dot="${esc(s.id)}" style="cursor:pointer" opacity="${ids.has(s.id)?1:.3}"><circle cx="${f(X(q))}" cy="${f(Y(q))}" r="10" fill="transparent"/><circle cx="${f(X(q))}" cy="${f(Y(q))}" r="${dot===s.id?7:5}" fill="var(--bar)" stroke="var(--bg)" stroke-width="1.5"/></g>`).join('')
+ +`<g transform="translate(${f(X(p))} ${f(Y(p))})" pointer-events="none"><path fill="#0a6670" stroke="#fff" stroke-width="1.5" d="M0 0C-3-7-9-10-9-17a9 9 0 0 1 18 0C9-10 3-7 0 0z"/><circle cy="-17" r="3" fill="#fff"/></g>${mark}<path d="M12 208h${f(km*kx)}" stroke="var(--ink)" stroke-width="2"/><text x="12" y="203">${km<1?km*1000+' m':km+' km'}</text>`;
+ const s=a.find(x=>x.id===dot),un=now().stays.length-a.length;$('mapn').textContent=s?`${s.name}: ${price(s)!=null?show(price(s))+' a night, ':''}${sayT(away(s))} to ${short(p.n)}.`:'Tap the map to move your pin, or tap a dot to see which place it is.'+(un?` ${plural(un,'place')} without a known position ${un===1?'is':'are'} not shown.`:'')}
+const setPin=(k,v)=>{if(v)pins[k]=v;else delete pins[k];pinSay='';store.set('pins',pins);put('pins',{all:pins}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)};
+async function lookUp(v){const k=key(city),m=v.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||v.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/),fine=(la,lo)=>num(la,-90,90)!=null&&num(lo,-180,180)!=null,say=t=>{pinSay=t;$('pinm').hidden=false;$('pinm').textContent=t};
+ if(m&&fine(m[1],m[2]))return setPin(k,{n:'Your pin',la:+m[1],lo:+m[2]});say('Looking it up…');let o=null;const q=v+', '+short(city)+', '+cname(cc);
+ try{if(!window.claude){const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q))).json();if(j[0])o={la:+j[0].lat,lo:+j[0].lon}}
+ else if(sample){const t=(await sample(`Search the web for the map coordinates of "${q}". Output ONLY one JSON object: {"lat":number,"lng":number}. Use null for both if your search results do not show them. Never guess.`,{webSearch:true,cache:false})).text,j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));o={la:j.lat,lo:j.lng}}}catch{}
+ const c=spots(k)[0];if(key(city)!==k)return;if(!o||o.la==null||!fine(o.la,o.lo)||(c&&crow({la:+o.la,lo:+o.lo},c)>80))return say('That place was not found. Try a fuller address, or tap the map.');setPin(k,{n:v,la:+o.la,lo:+o.lo})}
+// ---- the trip: a list of stops, some booked and some still to find
+const cleanTrip=t=>({at:Date.now(),stops:(Array.isArray(t?.stops)?t.stops:[]).slice(0,40).map(x=>({cc:CT[x?.cc]?x.cc:null,city:str(x?.city,50),in:day(x?.in),out:day(x?.out),ad:num(x?.ad,1,8)||2,rm:num(x?.rm,1,4)||1,hotel:str(x?.hotel,90),note:str(x?.note,240)})).filter(x=>x.cc&&x.city&&x.in&&x.out&&x.out>x.in&&!/[<>|]/.test(x.city)).sort((a,b)=>a.in<b.in?-1:1)});
+const setTrip=(t,quiet)=>{trip={at:Date.now(),stops:t.stops.slice().sort((a,b)=>a.in<b.in?-1:1)};store.set('trip',trip);put('trip',trip).catch(()=>{});if(!quiet)draw()};
+const useStop=x=>{setPlace(x.cc,x.city);addTown(x.city);P={in:x.in,out:x.out,ad:x.ad,rm:x.rm,eg:false};draft()},openStop=()=>{const x=trip.stops.find(x=>!x.hotel&&x.in>=today());if(x)useStop(x);return x};
+const isNow=x=>x.cc===cc&&x.city===city&&x.in===P.in&&x.out===P.out,tripLink=()=>'https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/#trip='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({stops:trip.stops})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function takeLink(){const m=location.hash.match(/^#trip=([\w-]+)$/);if(!m)return false;history.replaceState(null,'','#plan');try{const t=cleanTrip(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()))));if(!t.stops.length)throw 0;if(trip.stops.length&&JSON.stringify(trip.stops)!==JSON.stringify(t.stops))shared=t;else{setTrip(t,true);openStop()}}catch{note='That trip link is incomplete. Ask for it again.'}return true}
+function drawTrip(){const l=trip.stops,d=x=>D(x).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+ $('addstop').hidden=!city||l.some(isNow);
+ $('trip').innerHTML=(shared?`<div class="stop open"><h3>Someone shared a trip with you</h3><p>It has ${plural(shared.stops.length,'stop')}. Using it replaces the trip saved here.</p><div class="btns"><button class="go" data-take>Use it</button><button data-keep>Keep mine</button></div></div>`:'')+(l.length?`<h2>Your trip</h2><div style="margin:8px 0 34px">${l.map((x,i)=>{const k=key(x.city,x.cc),h=x.hotel&&{id:idOf(x.hotel),name:x.hotel},n=gap(x.in,x.out);return h?`<div class="stop"><p class="soft" style="margin:0">${d(x.in)} to ${d(x.out)}, ${plural(n,'night')}</p><h3>${esc(x.city)}</h3><p>${esc(x.hotel)} <span class="tag">Booked</span></p>${x.note?`<p class="soft">${esc(x.note)}</p>`:''}<details data-k="stop${i}" ${open.has('stop'+i)?'open':''}><summary>Distances from here</summary>${GEO[h.id]||!SPOTS[k]?.length?'':'<p class="soft">Its position is not known.</p>'}${GEO[h.id]?around(h,k,x.city):''}<div class="btns"><button data-unbook="${i}">Not booked after all</button><button data-drop="${i}">${pend==='s'+i?'Tap again to remove':'Remove stop'}</button></div></details></div>`
+ :`<div class="stop open"><p class="soft" style="margin:0">${d(x.in)} to ${d(x.out)}, ${plural(n,'night')}</p><h3>${esc(x.city)}</h3><p><span class="tag on">Still to book</span> ${plural(x.ad,'adult')}, ${plural(x.rm,'room')}</p>${x.note?`<p class="soft">${esc(x.note)}</p>`:''}<div class="btns"><button class="go" data-stop-go="${i}">${isNow(x)?'See picks':'Find a place'}</button><button data-drop="${i}">${pend==='s'+i?'Tap again to remove':'Remove stop'}</button></div></div>`}).join('')}<button id="sharetrip" style="margin-top:14px">Copy a link to this trip</button><p class="soft" style="margin-top:6px">Anyone with the link can see the dates and hotels, so only send it to people you trust.</p><input id="triplink" readonly aria-label="Link to this trip" hidden style="margin-top:8px"></div>`:'')}
+// ---- recommended: the best price, rating and position among places that pass the filters
+function drawRec(){const mr=+$('mr').value,fr=farOf(),bu=on.has('Budget'),all=filt(now().stays),pool=all.filter(s=>price(s)!=null&&chk[ck(s)]?.st!=='no'&&(bu||!s.dorm)&&(mr||(rate(s)>=8&&total(s)>=100))),real=s=>chk[ck(s)]?.cost||cost(s),k=city&&key(city),pn=k&&pinOf(k);
+ const f=[$('q').value.trim()&&'named “'+$('q').value.trim()+'”',val('lo')!=null&&'from '+show(val('lo'))+' a night',val('hi')!=null&&'up to '+show(val('hi'))+' a night',mr?'rated '+mr+' or better':'rated 8 or better with 100 or more reviews',fr&&pn&&`within ${fr.slice(1)} min ${fr[0]==='w'?'walk':'drive'} of ${short(pn.n)}`,...[...on].map(c=>CH[c][0].toLowerCase())].filter(Boolean).join(', ');
+ const got=new Map(),pick=(t,c)=>{const s=pool.slice().sort(c)[0];if(!s)return;const i=s._k+s.id;got.has(i)?got.get(i).t.push(t):got.set(i,{s,t:[t]})};
+ pick('Best price',(a,b)=>real(a)-real(b));pick('Best value',(a,b)=>worth(b)-worth(a));if(pn)pick('Closest to '+short(pn.n),(a,b)=>by.near(a,b)||real(a)-real(b));pick('Highest rated',by.rate);
+ $('rec').innerHTML=`<h2>Recommended for these dates</h2><p class="soft" style="margin-top:6px">${esc(where())}, ${plural(nights(),'night')}, ${plural(P.ad,'adult')} in ${plural(P.rm,'room')}. Showing places ${esc(f)}.</p><button data-tab="compare" style="margin-top:10px">Change filters or pin</button>`+(got.size?'<div class="list">'+[...got.values()].map(({s,t})=>{const c=chk[ck(s)]||{},l=locOf(s),air=l&&spots(s._k).find(x=>x.air),st=trip.stops.findIndex(x=>isNow(x)&&!x.hotel);return`<article><p class="why" style="margin:0 0 4px">${esc(t.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', '))}</p><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${esc([s.type,s.area,!city&&s._c].filter(Boolean).join(', '))}. Rated ${rate(s)!=null?rate(s).toFixed(1):'not yet'}</p></div><div class="fare">${show(real(s))}<small>${c.cost?'total you found':'rough total'}</small></div></div>${nearLine(s)}${air&&pinOf(s._k).n!==air.n?`<p class="soft">About ${sayT(trek(l,air))} to the airport</p>`:''}${s.note?`<p class="soft">${esc(s.note)}</p>`:''}
+<details data-k="rec${esc(s._k+s.id)}" ${open.has('rec'+s._k+s.id)?'open':''}><summary>Check dates and distances</summary>${siteRows(s.name,s._c)}<h4>Getting around</h4>${around(s,s._k,s._c)}</details><div class="btns" ${st<0?'style="grid-template-columns:1fr"':''}>${favBtn(s)}${st>=0?`<button data-book="${st}" data-name="${esc(s.name)}">I booked this</button>`:''}</div></article>`}).join('')+'</div>':`<p style="margin-top:12px">${now().stays.length?'No place passes all of these. Try a higher price or a longer distance.':'No places saved here yet. Use Refresh on the Compare tab.'}</p>`)}
 function btn(){document.querySelectorAll('[data-go],[data-off],[data-find]').forEach(b=>b.disabled=!!job||ready!=='yes');prog()}
 function drawOffers(){const ord={on:0,soon:1,ended:2},l=[...now().offers.map(o=>({...o,who:now().stays.find(s=>s.id===o.stay)?.name||o.name||o._c})),...(WIDE[cc]||[]).map(o=>({who:'Any place on that site',...o}))].sort((a,b)=>ord[state(a)]-ord[state(b)]);
  $('ohead').textContent=l.length?`${where()}, checked against ${range()}. Prices elsewhere in the app do not include these.`:`No discounts saved for ${where()} yet.`;
  $('offs').innerHTML=l.map(o=>{const s=state(o);return`<article><h3>${esc(o.title)}</h3><p>${esc(o.who)}</p><p><span class="tag ${s!=='ended'&&fits(o)?'on':''}">${s==='ended'?'Ended':!fits(o)?'Not for your dates':s==='soon'?'Coming up':o.to?'Fits your dates':'On now'}</span></p><p>${esc(what(o)||'No end date given.')}</p>${o.say?`<p class="soft">${esc(o.say)}</p>`:''}<p>${link(o.url,'Open at '+esc(o.src||'the source'),'')}</p></article>`}).join('')}
 const ck=s=>[s._k,s.id,P.in,P.out,P.ad,P.rm].join('|');
 function drawSum(){const f=now().stays.filter(isFav),yes=f.filter(s=>chk[ck(s)]?.st==='yes'&&chk[ck(s)].cost).sort((a,b)=>chk[ck(a)].cost-chk[ck(b)].cost)[0],b=[...(BUSY[cc]||[]),...XMAS].find(x=>P.in<=x[1]&&P.out>=x[0]);
- $('sum').innerHTML=`<b>${esc(where())}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}</p>`:''}<p>${TAX[cc]?TAX[cc]():'Some places add a city or tourist tax at check-in, so look for it in the total.'}</p>`}
-function drawPlan(){
+ $('sum').innerHTML=`<b>${esc(where())}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}</p>`:''}${P.ad>P.rm*2?`<p><strong>Prices here are for two people in a room, so ${P.ad} adults usually need ${Math.ceil(P.ad/2)} rooms.</strong></p>`:''}<p>${TAX[cc]?TAX[cc]():'Some places add a city or tourist tax at check-in, so look for it in the total.'}</p>`}
+function drawPlan(){drawTrip();drawRec();
  $('ad').value=P.ad;$('rm').value=P.rm;$('lens').innerHTML=[3,7,14,21,28].map(n=>`<button type="button" id="len-${n}" data-len="${n}" aria-pressed="${nights()===n}">${n<7?n+' nights':plural(n/7,'week')}</button>`).join('');
  $('cityLinks').innerHTML='<h3>Everything free on your dates</h3>'+siteRows('');drawSum();
  const f=now().stays.filter(isFav).sort(by[sort]);
@@ -504,16 +631,17 @@ const core=n=>idOf(n).replace(/\b(hotel|the|kota-kinabalu|resort|and|spa|by|city
 const match=(c,n)=>c.stays.find(s=>s.id===idOf(n))||c.stays.find(s=>core(s.name)&&core(s.name)===core(n));
 // in the all-cities view each result names its own town
 function dest(o){if(city)return city;const t=str(o.city,50);if(!t)return null;const f=flat(t),l=towns(),h=l.find(x=>flat(x)===f)||l.find(x=>flat(x).replace(/ *\(.*/,'')===f||flat(x).includes('('+f+')'))||(f.length>3&&l.find(x=>f.startsWith(flat(x)+' ')||f.startsWith(flat(x)+',')));if(h)return h;if(!/^[\p{L} '’.-]+$/u.test(t))return null;addTown(t);return t}
-function merge(o,hit){const tn=dest(o);if(!tn)return false;const k=key(tn),c=get(k);if(!mergeInto(c,o))return false;hit.add(k);vw=null;return true}
+function merge(o,hit){const tn=dest(o);if(!tn)return false;const k=key(tn),c=get(k);c.city=k;if(!mergeInto(c,o))return false;hit.add(k);vw=null;return true}
 function mergeInto(c,o){const nm=str(o.name,90);
  if(o.offer){const t=str(o.offer,120),u=url(o.url);if(!t||!u)return false;const s=nm&&match(c,nm),x={stay:s?.id||null,name:nm,title:t,by:day(o.bookBy),bookFrom:day(o.bookFrom),from:day(o.stayFrom),to:day(o.stayTo),say:str(o.terms,240),src:str(o.src,50),url:u};if(state(x)==='ended')return false;const i=c.offers.findIndex(y=>y.title===t&&(y.stay===x.stay));i<0?c.offers.push(x):c.offers[i]=x;return true}
  if(!nm)return false;let s=match(c,nm),fresh=!s;s||={id:idOf(nm),name:nm,type:TY.includes(o.type)?o.type:'Hotel',area:str(o.area,60),prices:[],revs:[]};if(!s.id)return false;let got=false;
- for(const p of Array.isArray(o.prices)?o.prices.slice(0,8):[]){const lo=num(p?.low,3,5000),u=url(p?.url),site=str(p?.site,40);if(lo==null||!u||!site)continue;const x={site,lo,hi:num(p.high,lo,20000),url:u,what:str(p.what,40),at:today()},i=s.prices.findIndex(y=>y.site===site);i<0?s.prices.push(x):s.prices[i]=x;got=true}
- for(const r of Array.isArray(o.reviews)?o.reviews.slice(0,8):[]){const out=+r?.out===5?5:10,sc=num(r?.score,0,out),u=url(r?.url),site=str(r?.site,40);if(sc==null||!u||!site)continue;const x={site,score:sc,out,n:num(r.n,1,1e7),url:u},i=s.revs.findIndex(y=>y.site===site);i<0?s.revs.push(x):s.revs[i]=x;got=true}
+ for(const p of Array.isArray(o.prices)?o.prices.slice(0,8):[]){const lo=num(p?.low,3,5000),u=url(p?.url),site=SN[str(p?.site,40)?.toLowerCase()]||str(p?.site,40);if(lo==null||!u||!site)continue;const x={site,lo,hi:num(p.high,lo,20000),url:u,what:str(p.what,40),at:today()},i=s.prices.findIndex(y=>y.site===site);i<0?s.prices.push(x):s.prices[i]=x;got=true}
+ for(const r of Array.isArray(o.reviews)?o.reviews.slice(0,8):[]){const out=+r?.out===5?5:10,sc=num(r?.score,0,out),u=url(r?.url),site=SN[str(r?.site,40)?.toLowerCase()]||str(r?.site,40);if(sc==null||!u||!site)continue;const x={site,score:sc,out,n:num(r.n,1,1e7),url:u},i=s.revs.findIndex(y=>y.site===site);i<0?s.revs.push(x):s.revs[i]=x;got=true}
+ {const la=num(o.lat,-90,90),lo=num(o.lng,-180,180),z=spots(c.city||'')[0];if(got&&la!=null&&lo!=null&&!GEO[s.id]&&(!z||crow({la,lo},z)<80)){s.la=la;s.lo=lo}}
  if(got){const sy=str(o.summary,240);if(sy)s.note=sy;if(fresh)c.stays.push(s)}return got}
 const SHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary. One line per place:
-{"name":"exact name of the property",${city?'':'"city":"town or city it is in",'}"type":"Hotel" or "Resort" or "Apartment" or "Budget","area":"part of town","prices":[{"site":"Booking.com","low":lowest nightly room rate in GBP as a number,"high":highest or null,"what":"average" if it is an average, else null,"url":"https://..."}],"reviews":[{"site":"Tripadvisor","score":4.5,"out":5 or 10,"n":number of reviews,"url":"https://..."}],"summary":"one plain sentence in your own words on what recent guests say, or null"}
-Give figures from as many different travel sites as you can find for each place. Convert other currencies to GBP. Never guess a price, score or count: leave the entry out. Use only URLs from your search results.`;
+{"name":"exact name of the property",${city?'':'"city":"town or city it is in",'}"type":"Hotel" or "Resort" or "Apartment" or "Budget","area":"part of town","lat":latitude or null,"lng":longitude or null,"prices":[{"site":"Booking.com","low":lowest nightly room rate in GBP as a number,"high":highest or null,"what":"average" if it is an average, else null,"url":"https://..."}],"reviews":[{"site":"Tripadvisor","score":4.5,"out":5 or 10,"n":number of reviews,"url":"https://..."}],"summary":"one plain sentence in your own words on what recent guests say, or null"}
+Give figures from as many different travel sites as you can find for each place. Convert other currencies to GBP. Never guess a price, score, count or position: leave the entry out, and give lat and lng only if a search result shows them. Use only URLs from your search results.`;
 const OSHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary:
 {${city?'':'"city":"town or city it is in",'}"name":"exact property name, or the booking site if it covers every property","offer":"short name of the discount and its size","bookFrom":"YYYY-MM-DD or null","bookBy":"YYYY-MM-DD or null","stayFrom":"YYYY-MM-DD or null","stayTo":"YYYY-MM-DD or null","terms":"minimum nights and other conditions in one sentence","src":"site name","url":"https://..."}
 Today is ${today()}. Leave out anything that has ended. Never guess a date or size: use null. Use only URLs from your search results.`;
@@ -535,9 +663,12 @@ const find=()=>{const n=$('q').value.trim().slice(0,80);up();search([{name:'Find
 $('cc').onchange=x=>{setPlace(x.target.value,'');draw()};
 $('city').onchange=x=>{const v=x.target.value;if(v==='+'){heads();$('other').hidden=false;return $('oc').focus()}setPlace(cc,v);draw()};
 $('other').onsubmit=x=>{x.preventDefault();const v=$('oc').value.trim().replace(/[<>|]/g,'').slice(0,50);if(!v)return;const t=towns().find(y=>flat(y)===flat(v))||v;addTown(t);$('oc').value='';setPlace(cc,t);draw()};
+$('pin').onchange=x=>{const v=x.target.value,k=key(city);if(v==='+'){$('pinf').hidden=false;return $('pinq').focus()}$('pinf').hidden=true;if(v!==''&&v!=='own'){const i=+v;setPin(k,i?spots(k)[i]:null)}};
+$('pinf').onsubmit=x=>{x.preventDefault();const v=$('pinq').value.trim().replace(/[<>|]/g,'').slice(0,400);if(v)lookUp(v)};
+$('map').onclick=x=>{const g=x.target.closest('[data-dot]');if(g){dot=dot===g.dataset.dot?'':g.dataset.dot;return drawCompare()}if(!V)return;const q=new DOMPoint(x.clientX,x.clientY).matrixTransform($('map').getScreenCTM().inverse());dot='';setPin(key(city),{n:'Your pin',la:-(q.y-V.oy)/V.z,lo:(q.x-V.ox)/V.z/V.cl})};
 $('din').onchange=x=>{const v=x.target.value;if(!v||v<today())return heads();const g=Math.max(1,nights());P.in=v;P.out=add(v,g);P.eg=false;draft();draw()};
 $('dout').onchange=x=>{const v=x.target.value;if(!v||v<=P.in)return heads();P.out=v;P.eg=false;draft();draw()};
-for(const i of['q','lo','hi'])$(i).oninput=drawCompare;$('mr').onchange=drawCompare;
+for(const i of['q','lo','hi'])$(i).oninput=drawCompare;$('mr').onchange=drawCompare;$('far').onchange=drawCompare;
 $('sort').onchange=x=>{sort=x.target.value;prefs();draw()};$('cur').onchange=x=>{setCur(x.target.value);prefs();draw()};
 $('ad').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('');$('rm').innerHTML=[1,2,3,4].map(n=>`<option>${n}</option>`).join('');
 $('pf').onsubmit=x=>x.preventDefault();$('pf').onchange=x=>{P[x.target.id]=+x.target.value;draft();draw()};
@@ -546,7 +677,7 @@ $('short').onchange=x=>{const id=x.target.dataset;if(!id.cost)return;const n=par
 const text=()=>[`Stay in ${here()}`,`${nice(P.in,1)} to ${nice(P.out,1)} (${plural(nights(),'night')}), ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}${P.eg?' - example dates, tell me yours':''}`,...now().stays.filter(isFav).flatMap(s=>{const c=chk[ck(s)]||{},p=price(s);return['',`${s.name}${city?'':', '+s._c}${rate(s)!=null?', rated '+rate(s).toFixed(1):''}`,c.st==='no'?'Full on these dates':c.cost?`Available, ${show(c.cost)} in total`:(p!=null?`Roughly ${show(cost(s))} in total`:'No price yet')+(c.st==='yes'?', available':', availability not checked'),sites(s.name,s._c)[0][1]]})].join('\n');
 document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab)nav(d.tab);if('go' in d)refresh();if('off' in d){up();search([offLane()])}if('find' in d)find();if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}
- if('clear' in d){on.clear();for(const i of['q','lo','hi'])$(i).value='';$('mr').value='0';drawCompare()}
+ if('clear' in d){on.clear();for(const i of['q','lo','hi','far'])$(i).value='';$('mr').value='0';drawCompare()}
  if(d.chip){on.has(d.chip)?on.delete(d.chip):on.add(d.chip);const l=$('chips').scrollLeft;drawCompare();$('chips').scrollLeft=l;$('c-'+d.chip).focus({preventScroll:true})}
  if('town' in d){setPlace(cc,d.town);draw()}
  if(d.fav){const f=fav[d.at]||[];fav[d.at]=f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav];store.set('fav',fav);put('fav',{all:fav}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)}
@@ -554,22 +685,29 @@ document.addEventListener('click',async x=>{const b=x.target.closest('button');i
  if(d.len){P.out=add(P.in,+d.len);draft();draw();$('len-'+d.len).focus({preventScroll:true})}
  if(b.id==='save'){const p={...P,cc,city,favs:Object.fromEntries((city?[city]:towns()).map(t=>[key(t),fav[key(t)]||[]]).filter(x=>x[1].length)),id:'p-'+Date.now().toString(36)};plans.unshift(p);store.set('plans',plans);drawPlan();b.textContent='Saved';setTimeout(()=>b.textContent='Save plan',1500);push(p)}
  if(b.id==='copy'){try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy to share',1800)}
+ if('take' in d){setTrip(shared,true);shared=null;openStop();draw();scrollTo(0,0)}if('keep' in d){shared=null;drawPlan()}
+ if(d.stopGo){useStop(trip.stops[d.stopGo]);draw();$('rec').scrollIntoView()}
+ if(d.unbook){trip.stops[d.unbook].hotel=null;setTrip(trip)}
+ if(d.book){trip.stops[d.book].hotel=d.name;setTrip(trip);scrollTo(0,0)}
+ if(d.drop){if(pend!=='s'+d.drop){pend='s'+d.drop;drawPlan()}else{pend='';trip.stops.splice(+d.drop,1);setTrip(trip)}}
+ if(b.id==='addstop'){setTrip({stops:[...trip.stops,{cc,city,in:P.in,out:P.out,ad:P.ad,rm:P.rm,hotel:null,note:null}]})}
+ if(b.id==='sharetrip'){const u=tripLink(),i=$('triplink');i.value=u;i.hidden=false;i.select();try{await navigator.clipboard.writeText(u);b.textContent='Copied'}catch{b.textContent='Copy the link below'}}
  if(d.load){const p=plans.find(p=>p.id===d.load);if(p){setPlace(p.cc||'MY',p.city);if(city)addTown(city);P={in:p.in,out:p.out,ad:p.ad,rm:p.rm,eg:p.eg};if(P.in<today()){P={...first(),ad:p.ad,rm:p.rm};note='That plan’s dates have passed. Pick new ones.'}for(const[k,l]of Object.entries(p.favs||{[p.city]:p.fav||[]}))fav[k]=[...new Set([...(fav[k]||[]),...l])];store.set('fav',fav);prefs();draft();nav('plan')}}
  if(d.rm){if(pend!==d.rm){pend=d.rm;drawPlan()}else{plans=plans.filter(p=>p.id!==d.rm);pend='';store.set('plans',plans);gone.push(d.rm);store.set('gone',gone);drawPlan();drop(d.rm)}}
 });
 document.addEventListener('toggle',x=>{const k=x.target.dataset?.k;if(k)x.target.open?open.add(k):open.delete(k)},true);
-addEventListener('hashchange',()=>{go(location.hash.slice(1));scrollTo(0,0)});
+addEventListener('hashchange',()=>{takeLink();go(location.hash.slice(1));scrollTo(0,0)});
 
 // ---- private copies that follow the person between devices
 const push=p=>put(p.id,{...p,synced:true}).then(()=>{p.synced=true;store.set('plans',plans)}).catch(()=>{});
 const drop=id=>db&&uid&&db.doc('data/users/'+uid+'/'+id).delete().then(()=>{gone=gone.filter(g=>g!==id);store.set('gone',gone)}).catch(()=>{});
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const me=await u.id().catch(()=>null);if(!me)return;
  try{const s=await d.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;db=d;uid=me;const seen={};
-  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=v;store.set('c-'+v.city,v)}}else if(x.id==='extra'){for(const k in v.all)extra[k]=[...new Set([...(extra[k]||[]),...v.all[k]])];store.set('extra',extra)}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
+  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=fill(v.city,v);store.set('c-'+v.city,v)}}else if(x.id==='extra'){for(const k in v.all)extra[k]=[...new Set([...(extra[k]||[]),...v.all[k]])];store.set('extra',extra)}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='pins'){pins={...v.all,...pins};store.set('pins',pins)}else if(x.id==='trip'){if((v.at||0)>(trip.at||0)){trip=cleanTrip(v);trip.at=v.at;store.set('trip',trip);if(P.eg)openStop()}}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
   plans=plans.filter(p=>!p.synced||seen[p.id]);for(const k in seen)if(!gone.includes(k)&&!plans.some(p=>p.id===k))plans.push({...seen[k],id:k});plans.sort((a,b)=>a.id<b.id?1:-1);store.set('plans',plans);
-  for(const p of plans)if(!p.synced)await push(p);for(const g of[...gone])await drop(g);if(!typing())draw()}catch{}})();
+  if(trip.at&&!(s.docs.find(x=>x.id==='trip')?.data().at>=trip.at))put('trip',trip).catch(()=>{});for(const p of plans)if(!p.synced)await push(p);for(const g of[...gone])await drop(g);if(!typing())draw()}catch{}})();
 (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';if(ready==='no')note='Refreshing needs Claude with web search. Saved prices and booking links still work.';typing()?btn():draw()})();
-const FI=['q','lo','hi','mr'],boot=h=>{if(h?.on)on=new Set(h.on);if(h?.tab)tab=h.tab;if(h?.f)FI.forEach((i,n)=>$(i).value=h.f[n]);const lk=Object.keys(CT).find(k=>'#'+idOf(cname(k))===location.hash);if(lk&&lk!==cc)setPlace(lk,'');go(location.hash.slice(1)||tab)};
+const FI=['q','lo','hi','mr','far'],boot=h=>{if(h?.on)on=new Set(h.on);if(h?.tab)tab=h.tab;if(h?.f)FI.forEach((i,n)=>$(i).value=h.f[n]);const lk=Object.keys(CT).find(k=>'#'+idOf(cname(k))===location.hash);if(lk&&lk!==cc)setPlace(lk,'');takeLink();go(location.hash.slice(1)||tab)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({on:[...on],tab,f:FI.map(i=>$(i).value)}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
