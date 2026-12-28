@@ -81,7 +81,7 @@ nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:14p
 <div class="two"><label for="sort">Sort by<select id="sort"><option value="value">Best value</option><option value="price">Cheapest</option><option value="rate">Highest rated</option><option value="near">Nearest to your pin</option></select></label><label for="cur">Show prices in<select id="cur"></select></label></div>
 <button class="go" data-go style="margin-top:12px">Refresh prices, reviews and offers</button>
 <p class="soft" id="count" style="margin-top:12px"></p><div class="list" id="list"></div>
-<div class="foot"><p>The typical nightly figure is the middle of the lowest rates each site advertises, so one teaser price can’t skew it. It is a guide, not a quote for your dates. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p>Walking and driving times are estimates from the straight-line distance, not live routes. Traffic, hills and altitude add to them, so open the directions link for the real route.</p><p><span id="fxn"></span> Town lists use GeoNames data (CC BY 4.0). Map positions and coastline © OpenStreetMap contributors. Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
+<div class="foot"><p>Prices are the full amount with taxes and fees, read from each site for two people in a room. On dates that have not been checked, the total is an estimate from real prices for one week in May 2027. Places marked rough guide only have advertised “from” prices, which run low. Best value takes one point off the rating for every £40 a night, and another for places with under 100 reviews.</p><p>The rating puts every site on a scale of 10 and gives sites with more reviews more weight. Kayak, Momondo and HotelsCombined share the same reviews, so only one of them is counted.</p><p>Walking and driving times are estimates from the straight-line distance, not live routes. Traffic, hills and altitude add to them, so open the directions link for the real route.</p><p><span id="fxn"></span> Town lists use GeoNames data (CC BY 4.0). Map positions and coastline © OpenStreetMap contributors. Refresh asks Claude to search the web and uses your Claude allowance.</p></div></section>
 <section id="v-offers" hidden><h2>Discounts</h2><p class="soft" id="ohead" style="margin:6px 0 4px"></p><div class="list" id="offs"></div><button class="go" data-off style="margin-top:20px">Search for new discounts</button></section>
 <section id="v-plan" hidden><div id="trip"></div><h2>Plan your stay</h2><div class="cols"><form class="plan" id="pf">
 <div class="chips" id="lens" style="margin:0 -3px"></div>
@@ -521,6 +521,51 @@ Casa Andina Premium Puno|188814|casa-andina-premium-puno
 DoubleTree Resort by Hilton Paracas|286887|doubletree-resort-by-hilton-paracas
 El MaPi by Inkaterra|337566|
 Tierra Viva Machu Picchu|144506|`.split('\n').map(l=>{const[n,k,a]=l.split('|');return[idOf(n),{k,a}]}));
+// Google Hotels page, and each site's own total in US dollars with taxes and fees for two people, 3 nights from 11 May 2027 (18 May for Tierra Viva Cusco Centro), read on 28 December 2026
+const SITE={b:'Booking.com',a:'Agoda',e:'Expedia',h:'Hotels.com',t:'Trip.com',w:'Hostelworld',o:'Hotel’s own site'},SAMPLE={n:3,at:'2026-12-28'};
+const SEEN=Object.fromEntries(`Hotel Capital|ChgIifijlc25k_j6ARoLL2cvMXRmeDJmYmMQAQ|a106 t112 b113
+Promenade Service Apartment|ChkIyev5xZO_sqpPGg0vZy8xMWJ3a2huNXN2EAE|b100
+Hotel Sixty3|ChcIx7nMht_p7JlkGgsvZy8xdjNrZjA1dhAB|b234
+Dreamtel Kota Kinabalu|ChoIlpL874Ofr9vlARoNL2cvMTFiYndfdDh0bRAB|o108 b120 e140
+Hilton Kota Kinabalu|ChkIvdWult_w0IEoGg0vZy8xMWMwcGg4ZjM0EAE|o249 a256 t256 e257 b256 h257
+Le Méridien Kota Kinabalu|ChcIpJ_BuquL6fg5GgsvZy8xdnlrMDB0ZBAB|t318 e319 b318 h319
+Grandis Hotel|ChkIuubOspbLrr2jARoML2cvMXB0d2d6Y3A5EAE|o283 t235 b479
+Hyatt Centric Kota Kinabalu|CgoIjMHeh4_3qMtbEAE|b509 a509 t509 h511
+Hyatt Regency Kinabalu|ChoIsM_mmt3FjIPYARoNL2cvMTFiN3Z4Z2s4bBAB|a293 e287 b293 t293 h287
+Ming Garden Hotel & Residences|ChcIsrz2qJ3GruhUGgsvZy8xdGR4aGQwchAB|b197
+The Pacific Sutera Hotel|ChcIlsWB_Zr_7qwpGgsvZy8xdmt4anN6ZhAB|o355 a358 b398 t362
+Mercure Kota Kinabalu City Centre|ChoIwv-L3oLTo_3TARoNL2cvMTFid2t5bm5xaBAB|a143 t144 e144 b143 h144
+Kota Kinabalu Marriott Hotel|ChoI1te2oLPlt8mCARoNL2cvMTFmNWhscm42ZhAB|t365 e366 b365 h366
+Shangri-La Tanjung Aru|ChgIvZWDmonWqpc2GgwvZy8xaGhocTRnYzEQAQ|e855 t853 b853 h855
+The Magellan Sutera Resort|ChgIiM738uf54NwrGgwvZy8xMXZrOXNuNTYQAQ|o453 a460 b505 e449 t460 h449
+Viajero Kokopelli Cusco Hostel|ChkIws3vvOmY__B1Gg0vZy8xMWJ2Y3ZsXzk0EAE|b87 w102 a135
+Pariwana Hostel Lima|ChcI4NmmyO3_w5VUGgsvZy8xdGZkM2dnNxAB|b93 w121
+Casona La Recoleta|ChgI8oqN46iC76fiARoLL2cvMXRjd3hzeDYQAQ|b541 e541
+Supertramp Hostel Machupicchu|CgsItffwmcrSy57dARAB|o72 b123 w129 h178 t178
+Tierra Viva Miraflores Larco|ChgI9pes6fDm8fxsGgwvZy8xcHAydF9mbmcQAQ|b309
+Barranco Boutique Hotel by 3B|ChcIpc6S8aHfjetKGgsvZy8xdGN4a3RfcRAB|o231 b281
+Cities of the World Apartments|ChoI_d62vMKQr87EARoNL2cvMTFmajVzNThzYhAB|o351
+Tierra Viva Cusco Centro|ChkI6f6D5dP1nayEARoML2cvMXBwMng4djNyEAE|e291 b384
+Banana's Adventure Hostel|ChcI6sH47vzHvbY1GgsvZy8xdHMxdDkwMhAB|o122 w169 b187
+Tierra Viva Arequipa Plaza|ChcIiPj4iNPk7vspGgsvZy8xdGd4dm05cRAB|e233 b323
+Centro by Casa Andina Miraflores|ChcI38T2ibGgw_FQGgsvZy8xdGtwNjB4dhAB|b283
+Estelar Apartamentos Bellavista|ChgIn4yW4fKo1feLARoLL2cvMXRmcW1mbTMQAQ|b257
+Girasoles Hotel|ChcI3MGx-uuLzZc_GgsvZy8xdGQ3MzFuMhAB|b537
+ibis Lima Larco Miraflores|ChgIr7jeqMTWlvmmARoLL2cvMXRneDMyZzEQAQ|e196 b196 a191 h196 t191
+José Antonio Lima|ChkIz_T478yUzuz_ARoML2cvMXB0ejlmZDJrEAE|
+Hotel Antigua Miraflores|ChgIldK_8b2T7O_QARoLL2cvMXcwajBudmoQAQ|o629 a284 e340 h333 b359 t340
+Hotel Pakaritampu|ChgI46OCmLWpzdrgARoLL2cvMXRnY25iel8QAQ|
+Casa Andina Premium Arequipa|ChcI_fyr5_brgIRXGgsvZy8xdGoycGprchAB|o480 e491 b591 h479 t546
+Casa Andina Standard Cusco Plaza|ChcIs7aE_MPKo659GgsvZy8xd3o1M3M3MhAB|o366 e363 b448
+Casa Andina Premium Puno|ChgItta-wMvLr4ihARoLL2cvMXRkMDFrOXEQAQ|b752
+Novotel Cusco|ChoIztD6lPjar4_4ARoNL2cvMTFiNl92ZmtjcxAB|e678 b678 h678 a717 t668
+Hotel El Huacachinero|ChgI3fultu7nnoC8ARoLL2cvMXRkZDFycF8QAQ|b293
+Wyndham Grand Costa del Sol Lima Airport|ChoIrpCT1MiFnpP7ARoNL2cvMTF4MzFjOXJsNhAB|o769 e661 h661 t769
+DoubleTree Resort by Hilton Paracas|ChkI37zLhpvl3cMaGg0vZy8xMW52bWo3a3pmEAE|
+El MaPi by Inkaterra|ChcIh5mpgby79O1CGgsvZy8xdGh4cnE3dhAB|h671 e707 a718
+Tierra Viva Machu Picchu|ChoIj5Szver1s5LUARoNL2cvMTFidG1xZ3dnZhAB|
+JW Marriott Hotel Lima|ChcIroTHt9zEvLoJGgsvZy8xMjFxZ2NudhAB|b954 h954 t954
+Palacio del Inka|ChkI6vTP5Of0n4rlARoML2cvMWhjMmM0YjBkEAE|e1606 h1606 a1618 t1606 b1888`.split('\n').map(l=>{const[n,g,q]=l.split('|');return[idOf(n),{g,q:Object.fromEntries((q||'').split(' ').filter(Boolean).map(x=>[x[0],x.slice(1)/FX.USD]))}]}));
 // town: Kayak city number, Agoda city page
 const TOWNS={'Kota Kinabalu':['28359','kota-kinabalu-my'],'Cusco, Peru':['12159','cusco-pe'],'Lima, Peru':['2270','lima-pe'],'Aguas Calientes (Machu Picchu), Peru':['45618',''],'Arequipa, Peru':['10174','arequipa-pe'],'Ollantaytambo, Peru':['60335','ollantaytambo-pe'],'Puno, Peru':['47563','puno-pe'],'Paracas, Peru':['62088','paracas-pe']};
 const WIDE={PE:[{who:'15 Casa Andina hotels in Peru',title:'Casa Andina, up to 35% off',by:'2026-12-31',say:'Advertised on the chain’s own site. The search did not show which stay dates it covers.',src:'Casa Andina',url:'https://www.casa-andina.com/en'}],MY:[{title:'Agoda Christmas sale, extra 15% off',to:'2027-03-30',say:'Malaysia is on the list of countries. Check in on or before 30 March 2027.',src:'Agoda',url:'https://www.agoda.com/ChristmasSale?cid=1975663'},
@@ -554,9 +599,18 @@ const curs=()=>[...new Set(['GBP','USD','EUR',LOC[cc]].filter(Boolean))];
 
 // ---- one price and one rating per place
 const FAM=['Kayak','Momondo','HotelsCombined'];
-const price=s=>{const l=s.prices.filter(p=>p.what!=='average'&&p.what!=='teaser'&&p.what!=='private room'),v=(l.length?l:s.prices).map(p=>p.lo).sort((a,b)=>a-b),m=v.length>>1;return v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null};
+// exact totals for some dates, kept privately per person: {"in|out":{at,p:{stay:{site letter:pounds for two people}}}}
+let quotes=store.get('quotes')||{};
+// two adults to a room, whatever the room box says, because that is what the sites charge for
+const rooms=()=>Math.max(P.rm,Math.ceil(P.ad/2)),lots=s=>s.dorm?P.ad/2:rooms();
+// every site's total for the whole party and stay, cheapest first; exact on dates that were checked, otherwise scaled from the sample dates
+const offers=s=>{const k=quotes[P.in+'|'+P.out],x=k?.p?.[s.id],q=x||SEEN[s.id]?.q,m=lots(s)*(x?1:nights()/SAMPLE.n);return{exact:!!x,at:x?k.at:SAMPLE.at,rows:Object.entries(q||{}).map(([c,v])=>({c,site:SITE[c]||c,v:v*m})).sort((a,b)=>a.v-b.v)}};
+const guide=s=>{const l=s.prices.filter(p=>p.what!=='average'&&p.what!=='teaser'&&p.what!=='private room'),v=(l.length?l:s.prices).map(p=>p.lo).sort((a,b)=>a-b),m=v.length>>1;return v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null};
+const beds=s=>s.dorm?P.ad:rooms();
+const price=s=>{const o=offers(s).rows[0];return o?o.v/nights()/beds(s):guide(s)};
+const kind=s=>{const o=offers(s);return o.exact?'exact':o.rows.length?'estimate':'rough guide'};
 const counted=s=>{const f=s.revs.filter(r=>FAM.includes(r.site)).sort((a,b)=>b.n-a.n)[0];return s.revs.filter(r=>!FAM.includes(r.site)||r===f)};
-const cost=s=>price(s)*nights()*(s.dorm?P.ad:P.rm);
+const cost=s=>price(s)*nights()*beds(s);
 const total=s=>counted(s).reduce((a,r)=>a+(r.n||0),0);
 const rate=s=>{let a=0,b=0;for(const r of counted(s)){const w=Math.log10((r.n||5)+1);a+=w*r.score/r.out*10;b+=w}return b?a/b:null};
 const worth=s=>price(s)==null||rate(s)==null?-99:rate(s)-price(s)/40-(total(s)<100?1:0);
@@ -579,10 +633,10 @@ const CH={Hotel:['Hotels',s=>s.type==='Hotel'],Resort:['Resorts',s=>s.type==='Re
 // ---- booking sites opened on the planned dates
 const e=encodeURIComponent;
 // Each builder puts the chosen dates, adults and rooms into that site's own link format.
-const perRoom=()=>Array.from({length:Math.min(P.rm,P.ad)},(_,i)=>Math.floor(P.ad/P.rm)+(i<P.ad%P.rm?1:0)||1);
-const kayak=(slug,host='www.kayak.co.uk/hotels')=>`https://${host}/${slug}/${P.in}/${P.out}/${P.ad}adults/${P.rm}rooms?sort=price_a`;
-const agoda=path=>`https://www.agoda.com/${path}?checkIn=${P.in}&checkOut=${P.out}&los=${nights()}&adults=${P.ad}&rooms=${P.rm}&children=0&currency=${cur}`;
-const bookingQ=()=>`checkin=${P.in}&checkout=${P.out}&group_adults=${P.ad}&no_rooms=${P.rm}&group_children=0&selected_currency=${cur}`;
+const perRoom=()=>Array.from({length:Math.min(rooms(),P.ad)},(_,i)=>Math.floor(P.ad/rooms())+(i<P.ad%rooms()?1:0)||1);
+const kayak=(slug,host='www.kayak.co.uk/hotels')=>`https://${host}/${slug}/${P.in}/${P.out}/${P.ad}adults/${rooms()}rooms?sort=price_a`;
+const agoda=path=>`https://www.agoda.com/${path}?checkIn=${P.in}&checkOut=${P.out}&los=${nights()}&adults=${P.ad}&rooms=${rooms()}&children=0&currency=${cur}`;
+const bookingQ=()=>`checkin=${P.in}&checkout=${P.out}&group_adults=${P.ad}&no_rooms=${rooms()}&group_children=0&selected_currency=${cur}`;
 const expediaQ=()=>`chkin=${P.in}&chkout=${P.out}&`+perRoom().map((n,i)=>`rm${i+1}=a${n}`).join('&');
 // Google Hotels keeps its dates in a small packed code (it has no room for guests)
 const google=q=>{const d=x=>{const[y,m,z]=x.split('-').map(Number);return[8,y&127|128,y>>7,16,m,24,z]},n=nights(),t=[...(n<128?[24,n]:[24,n&127|128,n>>7])],a=d(P.in),b=d(P.out),day=[10,a.length,...a,18,b.length,...b,...t],mid=[18,day.length,...day,50,2,8,1],inr=[10,2,26,0,18,mid.length,...mid],all=[8,1,26,inr.length,...inr];return`https://www.google.com/travel/search?q=${e(q)}&hl=en-GB&curr=${cur}&ts=${btoa(String.fromCharCode(...all)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}`};
@@ -595,34 +649,35 @@ const dated=(u,s)=>{let m;if(/\/\/(www\.|[a-z]{2}\.)*(kayak|momondo|hotelscombin
  if(m=bkPath(u))return'https://www.booking.com'+m+'?'+bookingQ();if(/booking\.com\//.test(u))return bookSearch(s.name,s._c);
  if(m=u.match(/^https:\/\/[^/]*(?:expedia|travelocity|orbitz)\.[^/]+\/([^/?]+\.h\d+)\.Hotel/))return'https://www.expedia.co.uk/'+m[1]+'.Hotel-Information?'+expediaQ();
  if(m=u.match(/hotels\.com\/(ho\d+)/))return`https://uk.hotels.com/${m[1]}/?`+expediaQ();
- if(/trip\.com\/hotels\/[^?]*-detail-\d+\//.test(u))return u.split('?')[0].replace(/\/review\.html$/,'/')+`?checkIn=${P.in}&checkOut=${P.out}&adult=${P.ad}&crn=${P.rm}&curr=${cur}`;
- if(m=u.match(/skyscanner\.[^/]+(\/hotels\/[^?]*ht-\d+)/))return`https://www.skyscanner.net${m[1]}?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}&rooms=${P.rm}`;return null};
+ if(/trip\.com\/hotels\/[^?]*-detail-\d+\//.test(u))return u.split('?')[0].replace(/\/review\.html$/,'/')+`?checkIn=${P.in}&checkOut=${P.out}&adult=${P.ad}&crn=${rooms()}&curr=${cur}`;
+ if(m=u.match(/skyscanner\.[^/]+(\/hotels\/[^?]*ht-\d+)/))return`https://www.skyscanner.net${m[1]}?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}&rooms=${rooms()}`;return null};
 const bookSearch=(n,t)=>`https://www.booking.com/searchresults.en-gb.html?ss=${e((n?n+', ':'')+placeOf(t))}&${bookingQ()}${n?'':'&order=price'}`;
-const expSearch=(n,t)=>`https://www.expedia.co.uk/Hotel-Search?destination=${e((n?n+', ':'')+placeOf(t))}&startDate=${P.in}&endDate=${P.out}&adults=${perRoom().join(',')}&rooms=${P.rm}${n?'':'&sort=PRICE_LOW_TO_HIGH'}`;
+const expSearch=(n,t)=>`https://www.expedia.co.uk/Hotel-Search?destination=${e((n?n+', ':'')+placeOf(t))}&startDate=${P.in}&endDate=${P.out}&adults=${perRoom().join(',')}&rooms=${rooms()}${n?'':'&sort=PRICE_LOW_TO_HIGH'}`;
 // every site for one place, the price comparers first
+const gpage=s=>SEEN[s.id]&&`https://www.google.com/travel/hotels/entity/${SEEN[s.id].g}?hl=en-GB&curr=${cur}&ts=${google('').split('ts=')[1]}`;
 const sites=s=>{const all=[...s.prices,...s.revs].map(x=>x.url),ag=PAGES[s.id]?.a&&TOWNS[s._k]?.[1]?`${PAGES[s.id].a}/hotel/${TOWNS[s._k][1]}.html`:all.map(agPath).find(Boolean),bk=all.map(bkPath).find(Boolean),ex=all.find(u=>/(expedia|travelocity|orbitz)\.[^/]+\/[^/?]+\.h\d+\.Hotel/.test(u));
  return[kid(s)&&['Kayak',kayak(kslug(s))],['Booking.com',bk?'https://www.booking.com'+bk+'?'+bookingQ():bookSearch(s.name,s._c)],ag&&['Agoda',agoda(ag)],['Expedia',ex?dated(ex,s):expSearch(s.name,s._c)],kid(s)&&['HotelsCombined',kayak(kslug(s),'www.hotelscombined.co.uk/hotels')]].filter(Boolean)};
 const townSites=()=>{const t=city&&TOWNS[key(city)]||[],pl=placeOf(city);return[t[0]&&['Kayak',kayak(`${slugOf(short(city))},${slugOf(cname(cc))}-c${t[0]}`)],['Google Hotels',google('hotels in '+pl)],['Booking.com',bookSearch('',city)],t[1]&&['Agoda',agoda(`city/${t[1]}.html`)],['Expedia',expSearch('',city)],['Airbnb',`https://www.airbnb.co.uk/s/${e(pl)}/homes?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}`]].filter(Boolean)};
 const siteRows=()=>townSites().map(([s,u])=>link(u,`<b>${s}</b><span>${nice(P.in)}, ${plural(nights(),'night')}${s==='Google Hotels'&&P.ad!==2?'<br>set '+P.ad+' guests there':''}</span>`)).join('');
 const dm=x=>D(x).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const usable=x=>x.what!=='average'&&x.what!=='teaser'&&x.what!=='private room',lowest=s=>s.prices.filter(usable).sort((a,b)=>a.lo-b.lo)[0];
-const beds=s=>s.dorm?P.ad:P.rm;
 // the one box that answers "how do I get this place for least"
-function deal(s){const l=lowest(s),[top,...rest]=sites(s),c=chk[ck(s)]||{},who=(s.dorm?plural(P.ad,'bed'):plural(P.rm,'room'))+', '+plural(nights(),'night');
- return`<div class="deal">${c.cost?`<p>The price you found for your dates<br><b class="lo">${show(c.cost)}</b> in total</p>`:l?`<p>Cheapest price seen, on ${esc(l.site)}<br><b class="lo">${show(l.lo)}</b> a night${s.dorm?' a bed':''}</p><p class="soft">About ${show(l.lo*nights()*beds(s))} for ${who}. Seen ${dm(l.at||C)}, not for your dates.</p>`:'<p>No price seen yet. Check the live ones for your dates.</p>'}
-${link(top[1],`Live prices on ${top[0]}, ${dm(P.in)} to ${dm(P.out)}`,'go')}<p class="soft" style="margin-top:8px">${top[0]==='Kayak'?'Kayak lists the sites selling this place, so you can pick the cheapest.':'Opens this place on your dates.'} Or go straight to:</p><div class="sites">${rest.map(([n,u])=>link(u,n,'site')).join('')}</div></div>`}
+function deal(s){const o=offers(s),best=o.rows[0],g=gpage(s),all=sites(s),c=chk[ck(s)]||{},who=(s.dorm?plural(P.ad,'bed'):plural(beds(s),'room'))+', '+plural(nights(),'night'),d=`${dm(P.in)} to ${dm(P.out)}`,more=rooms()>P.rm&&!s.dorm?` ${P.ad} adults need ${rooms()} rooms here, at two to a room.`:'';
+ const urls=[...s.prices,...s.revs].map(x=>x.url),find=re=>urls.filter(u=>re.test(u)).map(u=>dated(u,s)).find(Boolean),to=x=>all.find(y=>y[0]===x.site)?.[1]||(x.c==='h'?find(/hotels\.com\//):x.c==='t'?find(/trip\.com\/hotels\//):null)||g;
+ const head=c.cost?`<p>The price you found for your dates<br><b class="lo">${show(c.cost)}</b> in total</p>`:best?`<p>${o.exact?'Cheapest for your dates':'Estimate for your dates'}, on ${best.c==='o'?'the hotel’s own site':esc(best.site)}<br><b class="lo">${o.exact?'':'about '}${show(best.v)}</b> in total</p><p class="soft">For ${who}, with taxes and fees.${more} ${o.exact?`Checked ${dm(o.at)}. Prices move, so tap to confirm.`:`Worked out from real prices for a few nights in May 2027, so your dates may cost quite a bit more or less.`}</p>`:price(s)!=null?`<p>Rough guide only<br><b class="lo">about ${show(cost(s))}</b> in total</p><p class="soft">For ${who}.${more} Built from advertised “from” prices, which often leave out tax. Expect to pay more.</p>`:'<p>No price seen yet. Check the live ones for your dates.</p>';
+ const priced=o.rows.map(x=>link(to(x),`<b>${esc(x.site)}${x===best?' <span class="tag on">Cheapest</span>':''}</b><span>${o.exact?'':'about '}${show(x.v)}</span>`)).join(''),rest=all.filter(([n])=>!o.rows.some(x=>x.site===n)&&(g||n!==all[0][0]));
+ return`<div class="deal">${head}${link(g||all[0][1],`See live prices, ${d}`,'go')}<p class="soft" style="margin-top:8px">${g?`Google Hotels compares the sites for this place${P.ad>2?`. It shows the price for two people, so multiply it by ${lots(s)} for your group`:''}.`:all[0][0]+' opens on your dates.'}</p>${priced?`<h4>Total on each site</h4>${priced}`:''}${rest.length?`<p class="soft" style="margin-top:10px">${priced?'Also check:':'Or go straight to:'}</p><div class="sites">${rest.map(([n,u])=>link(u,n,'site')).join('')}</div>`:''}</div>`}
 // ---- drawing
 const range=()=>`${nice(P.in)} to ${nice(P.out)}`;
 const what=o=>[o.by&&'Book by '+nice(o.by),o.bookFrom&&o.bookFrom>today()&&'Opens '+nice(o.bookFrom),o.from&&o.to?`Stay ${nice(o.from)} to ${nice(o.to)}`:o.to&&'Stay by '+nice(o.to)].filter(Boolean).join('. ');
 const favBtn=s=>`<button data-fav="${esc(s.id)}" data-at="${esc(s._k)}" aria-pressed="${isFav(s)}">${isFav(s)?'Remove from shortlist':'Add to shortlist'}</button>`;
 function card(s,max){const p=price(s),r=rate(s),n=total(s),c=counted(s),o=own(s);
- return `<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft" style="margin-top:4px">${esc([s.type,s.area,!city&&s._c].filter(Boolean).join(', '))}</p></div><div class="fare">${p!=null?show(p):''}<small>${p!=null?(s.dorm?'typical night,<br>dorm bed':'typical night'):'no price yet'}</small></div></div>
+ return `<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft" style="margin-top:4px">${esc([s.type,s.area,!city&&s._c].filter(Boolean).join(', '))}</p></div><div class="fare">${p!=null?show(p):''}<small>${p!=null?(s.dorm?'a night, a bed':'a night, a room')+'<br>'+(kind(s)==='exact'?'tax included':kind(s)):'no price yet'}</small></div></div>
 ${p!=null?`<div class="track"><i style="width:${p/max*100}%"></i></div>`:''}
 <p>${r!=null?`<span class="score">${r.toFixed(1)}</span>${n?n.toLocaleString('en-GB')+' reviews on '+plural(c.length,'site'):plural(c.length,'site')}${n&&n<100?'. Too few to rely on':''}`:'No reviews found yet'}</p>
-${p!=null?`<p>Typically about <b>${show(cost(s))}</b> for ${plural(nights(),'night')}${s.dorm?', '+plural(P.ad,'bed'):P.rm>1?', '+P.rm+' rooms':''}</p>`:''}
 ${nearLine(s)}${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${o.map(x=>`<p><span class="tag ${fits(x)?'on':''}">${esc(x.title)}</span> <span class="soft">${esc(what(x))}</span></p>`).join('')}
-${deal(s)}<details data-k="${esc(s._k+s.id)}" ${open.has(s._k+s.id)?'open':''}><summary>All prices, reviews and distances</summary>
-<h4>Prices seen, a night</h4><p class="soft">Cheapest first. Tap one to see today’s price for your dates.</p>${s.prices.slice().sort((a,b)=>usable(b)-usable(a)||a.lo-b.lo).map(x=>{const u=dated(x.url,s);return link(u||x.url,`<b>${esc(x.site)}${x===lowest(s)?' <span class="tag on">Cheapest</span>':''}</b><span>${show(x.lo)}${x.hi?' to '+show(x.hi):''}${x.what?', '+esc(x.what==='teaser'?'cheapest rate listed':x.what):''}<br>${u?'opens '+dm(P.in)+' to '+dm(P.out):'set your dates there'}</span>`)}).join('')||'<p class="soft">None yet.</p>'}
+${deal(s)}<details data-k="${esc(s._k+s.id)}" ${open.has(s._k+s.id)?'open':''}><summary>Reviews and distances</summary>
+${offers(s).rows.length?'':`<h4>Prices seen, a night</h4><p class="soft">Cheapest first. Tap one to see today’s price for your dates.</p>${s.prices.slice().sort((a,b)=>usable(b)-usable(a)||a.lo-b.lo).map(x=>{const u=dated(x.url,s);return link(u||x.url,`<b>${esc(x.site)}${x===lowest(s)?' <span class="tag on">Cheapest</span>':''}</b><span>${show(x.lo)}${x.hi?' to '+show(x.hi):''}${x.what?', '+esc(x.what==='teaser'?'cheapest rate listed':x.what):''}<br>${u?'opens '+dm(P.in)+' to '+dm(P.out):'set your dates there'}</span>`)}).join('')||'<p class="soft">None yet.</p>'}`}
 <h4>Reviews</h4>${s.revs.map(x=>link(x.url,`<b>${esc(x.site)}</b><span>${x.score} out of ${x.out}${x.n?', '+x.n.toLocaleString('en-GB')+' reviews':''}${c.includes(x)?'':'<br>not counted twice'}</span>`)).join('')}${link('https://www.google.com/search?q='+e(s.name+' '+s._c+' reviews'),'<b>More reviews</b><span>search Google</span>')}
 <h4>Getting around</h4>${around(s,s._k,s._c)}
 ${s.off?`<h4>Offers page</h4>${link(s.off,'<b>The hotel’s own promotions</b><span>open</span>')}`:''}</details>
@@ -674,7 +729,7 @@ function drawRec(){const mr=+$('mr').value,fr=farOf(),bu=on.has('Budget'),all=fi
  const f=[$('q').value.trim()&&'named “'+$('q').value.trim()+'”',val('lo')!=null&&'from '+show(val('lo'))+' a night',val('hi')!=null&&'up to '+show(val('hi'))+' a night',mr?'rated '+mr+' or better':'rated 8 or better with 100 or more reviews',fr&&pn&&`within ${fr.slice(1)} min ${fr[0]==='w'?'walk':'drive'} of ${short(pn.n)}`,...[...on].map(c=>CH[c][0].toLowerCase())].filter(Boolean).join(', ');
  const got=new Map(),pick=(t,c)=>{const s=pool.slice().sort(c)[0];if(!s)return;const i=s._k+s.id;got.has(i)?got.get(i).t.push(t):got.set(i,{s,t:[t]})};
  pick('Best price',(a,b)=>real(a)-real(b));pick('Best value',(a,b)=>worth(b)-worth(a));if(pn)pick('Closest to '+short(pn.n),(a,b)=>by.near(a,b)||real(a)-real(b));pick('Highest rated',by.rate);
- $('rec').innerHTML=`<h2>Recommended for these dates</h2><p class="soft" style="margin-top:6px">${esc(where())}, ${plural(nights(),'night')}, ${plural(P.ad,'adult')} in ${plural(P.rm,'room')}. Showing places ${esc(f)}.</p><button data-tab="compare" style="margin-top:10px">Change filters or pin</button>`+(got.size?'<div class="list">'+[...got.values()].map(({s,t})=>{const c=chk[ck(s)]||{},l=locOf(s),air=l&&spots(s._k).find(x=>x.air),st=trip.stops.findIndex(x=>isNow(x)&&!x.hotel);return`<article><p class="why" style="margin:0 0 4px">${esc(t.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', '))}</p><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${esc([s.type,s.area,!city&&s._c].filter(Boolean).join(', '))}. Rated ${rate(s)!=null?rate(s).toFixed(1):'not yet'}</p></div><div class="fare">${show(real(s))}<small>${c.cost?'total you found':'typical total'}</small></div></div>${nearLine(s)}${air&&pinOf(s._k).n!==air.n?`<p class="soft">About ${sayT(trek(l,air))} to the airport</p>`:''}${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${deal(s)}
+ $('rec').innerHTML=`<h2>Recommended for these dates</h2><p class="soft" style="margin-top:6px">${esc(where())}, ${plural(nights(),'night')}, ${plural(P.ad,'adult')} in ${plural(rooms(),'room')}. Showing places ${esc(f)}.</p><button data-tab="compare" style="margin-top:10px">Change filters or pin</button>`+(got.size?'<div class="list">'+[...got.values()].map(({s,t})=>{const c=chk[ck(s)]||{},l=locOf(s),air=l&&spots(s._k).find(x=>x.air),st=trip.stops.findIndex(x=>isNow(x)&&!x.hotel);return`<article><p class="why" style="margin:0 0 4px">${esc(t.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', '))}</p><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${esc([s.type,s.area,!city&&s._c].filter(Boolean).join(', '))}. Rated ${rate(s)!=null?rate(s).toFixed(1):'not yet'}</p></div><div class="fare">${show(real(s))}<small>${c.cost?'total you found':kind(s)==='exact'?'total, tax included':kind(s)+' total'}</small></div></div>${nearLine(s)}${air&&pinOf(s._k).n!==air.n?`<p class="soft">About ${sayT(trek(l,air))} to the airport</p>`:''}${s.note?`<p class="soft">${esc(s.note)}</p>`:''}${deal(s)}
 <details data-k="rec${esc(s._k+s.id)}" ${open.has('rec'+s._k+s.id)?'open':''}><summary>Distances from here</summary>${around(s,s._k,s._c)}</details><div class="btns" ${st<0?'style="grid-template-columns:1fr"':''}>${favBtn(s)}${st>=0?`<button data-book="${st}" data-name="${esc(s.name)}">I booked this</button>`:''}</div></article>`}).join('')+'</div>':`<p style="margin-top:12px">${now().stays.length?'No place passes all of these. Try a higher price or a longer distance.':'No places saved here yet. Use Refresh on the Compare tab.'}</p>`)}
 function btn(){document.querySelectorAll('[data-go],[data-off],[data-find]').forEach(b=>b.disabled=!!job||ready!=='yes');prog()}
 function drawOffers(){const ord={on:0,soon:1,ended:2},l=[...now().offers.map(o=>({...o,who:now().stays.find(s=>s.id===o.stay)?.name||o.name||o._c})),...(WIDE[cc]||[]).map(o=>({who:'Any place on that site',...o}))].sort((a,b)=>ord[state(a)]-ord[state(b)]);
@@ -682,12 +737,12 @@ function drawOffers(){const ord={on:0,soon:1,ended:2},l=[...now().offers.map(o=>
  $('offs').innerHTML=l.map(o=>{const s=state(o);return`<article><h3>${esc(o.title)}</h3><p>${esc(o.who)}</p><p><span class="tag ${s!=='ended'&&fits(o)?'on':''}">${s==='ended'?'Ended':!fits(o)?'Not for your dates':s==='soon'?'Coming up':o.to?'Fits your dates':'On now'}</span></p><p>${esc(what(o)||'No end date given.')}</p>${o.say?`<p class="soft">${esc(o.say)}</p>`:''}<p>${link(o.url,'Open at '+esc(o.src||'the source'),'')}</p></article>`}).join('')}
 const ck=s=>[s._k,s.id,P.in,P.out,P.ad,P.rm].join('|');
 function drawSum(){const f=now().stays.filter(isFav),yes=f.filter(s=>chk[ck(s)]?.st==='yes'&&chk[ck(s)].cost).sort((a,b)=>chk[ck(a)].cost-chk[ck(b)].cost)[0],b=[...(BUSY[cc]||[]),...XMAS].find(x=>P.in<=x[1]&&P.out>=x[0]);
- $('sum').innerHTML=`<b>${esc(where())}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}</p>`:''}${P.ad>P.rm*2?`<p><strong>Prices here are for two people in a room, so ${P.ad} adults usually need ${Math.ceil(P.ad/2)} rooms.</strong></p>`:''}<p>${TAX[cc]?TAX[cc]():'Some places add a city or tourist tax at check-in, so look for it in the total.'}</p>`}
+ $('sum').innerHTML=`<b>${esc(where())}, ${plural(nights(),'night')}</b><p>${nice(P.in,1)} to ${nice(P.out,1)}. ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}.${P.eg?' These are example dates until you pick your own.':''}</p>${yes?`<p><strong>Best available so far: ${esc(yes.name)} at ${show(chk[ck(yes)].cost)} in total.</strong></p>`:''}${b?`<p>${esc(b[2])}</p>`:''}${P.ad>P.rm*2?`<p><strong>Prices and links here use ${Math.ceil(P.ad/2)} rooms, because the sites charge two adults to a room. A family room or flat for ${P.ad} may cost less.</strong></p>`:''}<p>${TAX[cc]?TAX[cc]():'Some places add a city or tourist tax at check-in, so look for it in the total.'}</p>`}
 function drawPlan(){drawTrip();drawRec();
  $('ad').value=P.ad;$('rm').value=P.rm;$('lens').innerHTML=[3,7,14,21,28].map(n=>`<button type="button" id="len-${n}" data-len="${n}" aria-pressed="${nights()===n}">${n<7?n+' nights':plural(n/7,'week')}</button>`).join('');
  $('cityLinks').innerHTML='<h3>Everything free on your dates</h3>'+siteRows();drawSum();
  const f=now().stays.filter(isFav).sort(by[sort]);
- $('short').innerHTML=f.map(s=>{const c=chk[ck(s)]||{},p=price(s);return`<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${rate(s)!=null?'Rated '+rate(s).toFixed(1)+'. ':''}${esc([s.area,!city&&s._c].filter(Boolean).join(', '))}</p></div><div class="fare">${c.cost?show(c.cost):p!=null?show(cost(s)):''}<small>${c.cost?'total you found':p!=null?'typical total':'no price yet'}</small></div></div>${deal(s)}
+ $('short').innerHTML=f.map(s=>{const c=chk[ck(s)]||{},p=price(s);return`<article><div class="top"><div><h3>${esc(s.name)}</h3><p class="soft">${rate(s)!=null?'Rated '+rate(s).toFixed(1)+'. ':''}${esc([s.area,!city&&s._c].filter(Boolean).join(', '))}</p></div><div class="fare">${c.cost?show(c.cost):p!=null?show(cost(s)):''}<small>${c.cost?'total you found':p!=null?(kind(s)==='exact'?'total, tax included':kind(s)+' total'):'no price yet'}</small></div></div>${deal(s)}
 <div class="btns yn"><button data-st="yes" data-id="${esc(s.id)}" data-at="${esc(s._k)}" aria-pressed="${c.st==='yes'}">Available</button><button data-st="no" data-id="${esc(s.id)}" data-at="${esc(s._k)}" aria-pressed="${c.st==='no'}">Full</button></div>
 <label for="k-${esc(idOf(s._k)+s.id)}" style="margin-top:12px">Cheapest total you found (${sym(cur)})<input id="k-${esc(idOf(s._k)+s.id)}" data-cost="${esc(s.id)}" data-at="${esc(s._k)}" inputmode="decimal" placeholder="Not checked" value="${c.cost?Math.round(c.cost*FX[cur]):''}"></label><button data-fav="${esc(s.id)}" data-at="${esc(s._k)}" style="margin-top:8px">Remove from shortlist</button></article>`}).join('')||'<div style="padding:16px 0"><p>Nothing shortlisted yet.</p><button data-tab="compare" style="margin-top:10px">Compare places</button></div>';
  $('plans').innerHTML=plans.length?'<h2>Saved plans</h2><div class="list">'+plans.map(p=>`<article><h3>${esc((p.city||'All cities')+', '+cname(p.cc||'MY'))}</h3><p>${nice(p.in)} to ${nice(p.out)}</p><p class="soft">${plural(p.ad,'adult')}, ${plural(p.favs?Object.values(p.favs).flat().length:p.fav?.length||0,'place')} shortlisted</p><div class="btns"><button data-load="${esc(p.id)}">Open</button><button data-rm="${esc(p.id)}">${pend===p.id?'Tap again to delete':'Delete'}</button></div></article>`).join('')+'</div>':''}
@@ -778,7 +833,7 @@ const push=p=>put(p.id,{...p,synced:true}).then(()=>{p.synced=true;store.set('pl
 const drop=id=>db&&uid&&db.doc('data/users/'+uid+'/'+id).delete().then(()=>{gone=gone.filter(g=>g!==id);store.set('gone',gone)}).catch(()=>{});
 (async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const me=await u.id().catch(()=>null);if(!me)return;
  try{const s=await d.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;db=d;uid=me;const seen={};
-  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=fill(v.city,v);store.set('c-'+v.city,v)}}else if(x.id==='extra'){for(const k in v.all)extra[k]=[...new Set([...(extra[k]||[]),...v.all[k]])];store.set('extra',extra)}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='pins'){pins={...v.all,...pins};store.set('pins',pins)}else if(x.id==='trip'){if((v.at||0)>(trip.at||0)){trip=cleanTrip(v);trip.at=v.at;store.set('trip',trip);if(P.eg)openStop()}}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
+  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=fill(v.city,v);store.set('c-'+v.city,v)}}else if(x.id==='extra'){for(const k in v.all)extra[k]=[...new Set([...(extra[k]||[]),...v.all[k]])];store.set('extra',extra)}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='quotes'){quotes={...quotes,...v.all};store.set('quotes',quotes)}else if(x.id==='pins'){pins={...v.all,...pins};store.set('pins',pins)}else if(x.id==='trip'){if((v.at||0)>(trip.at||0)){trip=cleanTrip(v);trip.at=v.at;store.set('trip',trip);if(P.eg)openStop()}}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
   plans=plans.filter(p=>!p.synced||seen[p.id]);for(const k in seen)if(!gone.includes(k)&&!plans.some(p=>p.id===k))plans.push({...seen[k],id:k});plans.sort((a,b)=>a.id<b.id?1:-1);store.set('plans',plans);
   if(trip.at&&!(s.docs.find(x=>x.id==='trip')?.data().at>=trip.at))put('trip',trip).catch(()=>{});for(const p of plans)if(!p.synced)await push(p);for(const g of[...gone])await drop(g);if(!typing())draw()}catch{}})();
 (async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';if(ready==='no')note='Refreshing needs Claude with web search. Saved prices and booking links still work.';typing()?btn():draw()})();
