@@ -8,4 +8,6 @@ Open it at https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app
 
 The whole app is `index.html`. The refresh buttons only work in the version hosted on Claude. Run the browser test with `node tests/smoke.js`.
 
+Prices: `SEEN` in `index.html` holds each site's total for ten sample stays in 2027, read from Google Hotels. The app uses the nearest one to your dates and calls it an estimate. Sales appear only when the size, end date and property are all known.
+
 Street maps are cut down from [Overture Maps](https://overturemaps.org/) and contain data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Town lists use [GeoNames](https://www.geonames.org/) data, CC BY 4.0.
