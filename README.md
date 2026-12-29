@@ -2,7 +2,7 @@
 
 Compare places to stay in any country: prices and review scores from several travel sites, filters, discounts and a date planner. Kota Kinabalu and Peru come with places saved.
 
-The map shows real streets for the saved towns, with prices, sights, food shops, hospitals and transport as pins. Pin an area on it to see and filter by walking or driving time. The guide picks the best place at each star level, plus a hostel. The Plan tab keeps a trip of several stops and recommends places that pass your filters. Trips stay on your own device or Claude account, never in this repository.
+The map shows real streets for the saved towns, with prices, sights, food shops, hospitals and transport as pins. Pin an area on it to see and filter by walking or driving time. The guide picks the best place at each star level, plus a hostel. Filters open in their own sheet, and Compare switches between a list, the map and best picks. Shortlist and Been keep the places you like and the ones you have stayed at, with your own score and note. The Plan tab keeps a trip of several stops and recommends places that pass your filters. Trips, shortlists and notes stay on your own device or Claude account, never in this repository.
 
 Open it at https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/ (add `#peru` or another country to the end to start there).
 
