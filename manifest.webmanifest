@@ -1,0 +1,1 @@
+{"name":"Stay finder","short_name":"Stay finder","description":"Compare places to stay and plan a trip.","start_url":"./","scope":"./","display":"standalone","background_color":"#ffb066","theme_color":"#ff9a5c","icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

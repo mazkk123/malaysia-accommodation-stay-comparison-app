@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Stay finder</title>
-<meta name="claude:search" content="A phone-sized app for comparing places to stay in any country. Pick a country and filter by city, search by name, filter by nightly price, rating and type, see prices and review scores from several travel sites side by side, and browse current and upcoming discounts. Pick dates, shortlist places, open each booking site on those dates and record what is available. Illustrated header that changes with the country, such as stilt houses at sunset or Machu Picchu. Also: hotel comparison, accommodation finder, trip planner.">
+<meta name="description" content="Compare hotels, hostels and apartments in any country: prices across booking sites, guest ratings, a street map and a trip planner.">
+<meta property="og:title" content="Stay finder"><meta property="og:description" content="Compare places to stay, see which booking site is cheapest and plan your trip."><meta property="og:type" content="website"><meta property="og:url" content="https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/"><meta property="og:image" content="https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/icon-512.png">
+<link rel="canonical" href="https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Stay finder"><meta name="theme-color" content="#ff9a5c">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&display=swap">
 <style>
@@ -72,7 +74,8 @@ nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:12p
 .sl summary>span:first-child{flex:1;display:grid;gap:3px}.sl summary b{font-size:17px;line-height:1.25}.sl summary small{font-size:14px;color:var(--soft)}.sl summary .r{display:grid;justify-items:end;gap:4px;flex:none}.sl summary .r b{font-size:20px;font-weight:900}
 .sl details details{margin-top:6px}.sl .site{margin-top:12px}
 .sum summary{color:inherit;min-height:44px}.sum details{margin-bottom:-10px}.sum details p{margin:0 0 10px}.rh{display:flex;justify-content:space-between;align-items:center;gap:10px}.rh button{width:auto;flex:none;border:0;background:none;color:var(--act);font-weight:600;padding:0;min-height:44px;font-size:15px}.sl .why{font-size:14px;margin:0}#rec .guide{margin-top:4px}
-.nocl [data-go],.nocl [data-off]{display:none}.sl summary .r{text-align:right}.sl summary h3{font-size:17px;line-height:1.25}.sl .rt{font-size:14px!important;color:var(--ink)}.deal .links a{white-space:nowrap}.foot p{margin:0 0 10px;font-size:15px}.sl .deal{margin-top:0}
+.sl summary .r{text-align:right}.sl summary h3{font-size:17px;line-height:1.25}.sl .rt{font-size:14px!important;color:var(--ink)}.deal .links a{white-space:nowrap}.foot p{margin:0 0 10px;font-size:15px}.sl .deal{margin-top:0}
+.move{margin-top:28px}.move p{margin:4px 0 12px}.move input,.move form{margin-top:12px}.move form .go{margin-top:8px}
 .score2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;margin-top:12px}
 #map .bn i{background:#46585c}
 .stop{padding:14px 0;border-bottom:1px solid var(--line)}.stop.open{background:var(--panel);border:0;border-radius:12px;padding:16px;margin:10px 0}.stop p{margin-top:4px}.stop summary{min-height:40px}
@@ -100,11 +103,11 @@ nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:12p
 <section id="v-compare"><div data-slot><div id="find"><div class="bar"><input id="q" type="search" autocomplete="off" placeholder="Search hotels, areas or towns" aria-label="Search by name"><button id="fopen" aria-haspopup="dialog">Filters</button></div>
 <div class="chips" id="act" hidden></div></div></div>
 <div class="seg" role="group" aria-label="Show as"><button data-view="list">List</button><button data-view="map">Map</button><button data-view="picks">Best picks</button></div>
-<div class="meta"><p class="soft" id="count"></p><button data-go>Refresh</button></div>
+<div class="meta"><p class="soft" id="count"></p></div>
 <div id="w-map" hidden><div id="mapsec" hidden><div id="mapbox"><canvas id="mapc" role="img"></canvas><div id="map"></div><div class="chips" id="lay"></div><div id="mbtn"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button><button data-fit aria-label="Show every place">All</button></div><button id="mfull" data-full>Full screen</button><div id="mcard" role="status" hidden></div><small id="mby">© OpenStreetMap, Overture Maps</small></div><p class="soft" id="mapn" style="margin-top:6px"></p></div><p id="nomap" hidden>There are no known positions to show here yet.</p></div>
 <div id="w-picks" hidden><div id="pick"></div><div id="guide"></div></div>
 <div id="w-list"><div class="list" id="list"></div></div>
-<details class="foot"><summary>How prices and ratings work</summary><p><b>Checked</b> prices are the real totals for your exact dates. <b>Estimates</b> use real totals from the nearest of ten sample stays in 2027, read on 29 December 2026. In a test on other dates the typical estimate was close, but some were off by half or more, so tap through before you decide. <b>Rough guide</b> prices are only advertised “from” rates.</p><p>All prices come from Google Hotels, which lists the total each site charges with taxes and fees.</p><p>The rating puts every site on a scale of 10. Sites with more reviews count for more.</p><p>Walking and driving times are estimates, not live routes.</p><p><span id="fxn"></span></p><p>Town lists: GeoNames (CC BY 4.0). Map: © OpenStreetMap contributors, Overture Maps. Refreshing works only when you open this page in Claude, and uses your Claude allowance.</p></details></section>
+<details class="foot"><summary>How prices and ratings work</summary><p><b>Checked</b> prices are the real totals for your exact dates. <b>Estimates</b> use real totals from the nearest of ten sample stays in 2027, read on 29 December 2026. In a test on other dates the typical estimate was close, but some were off by half or more, so tap through before you decide. <b>Rough guide</b> prices are only advertised “from” rates.</p><p>All prices come from Google Hotels, which lists the total each site charges with taxes and fees.</p><p>The rating puts every site on a scale of 10. Sites with more reviews count for more.</p><p>Walking and driving times are estimates, not live routes.</p><p><span id="fxn"></span></p><p>Town lists: GeoNames (CC BY 4.0). Map: © OpenStreetMap contributors, Overture Maps.</p></details></section>
 <dialog id="fs" aria-labelledby="fst"><div class="fh"><h2 id="fst">Filters</h2><button data-close aria-label="Close filters">×</button></div><div class="fb">
 <div><h3>Price and rating</h3><div class="three"><label for="lo">Min a night<input id="lo" inputmode="numeric" placeholder="Any"></label><label for="hi">Max a night<input id="hi" inputmode="numeric" placeholder="Any"></label><label for="mr">Rating<select id="mr"><option value="0">Any</option><option value="7">7 up</option><option value="8">8 up</option><option value="8.5">8.5 up</option><option value="9">9 up</option></select></label></div></div>
 <div id="near" hidden><h3>Distance</h3><div class="two"><label for="pin">Pin an area<select id="pin"></select></label><label for="far">Distance from it<select id="far"><option value="">Any</option><option value="w10">10 min walk</option><option value="w20">20 min walk</option><option value="w30">30 min walk</option><option value="d10">10 min drive</option><option value="d20">20 min drive</option><option value="d30">30 min drive</option></select></label></div>
@@ -116,13 +119,14 @@ nav a{display:grid;justify-items:center;gap:2px;padding:10px 0 9px;font-size:12p
 </div><div class="ff"><button data-clear>Clear all</button><button class="go" id="fshow" data-close></button></div></dialog>
 <section id="v-shortlist" hidden><h2>Shortlist</h2><div class="chips" id="selse"></div><div data-slot></div><div class="chips" id="sst"></div><p class="soft" id="shead"></p><div class="list" id="short"></div><button id="copy" style="margin-top:20px">Copy to share</button></section>
 <section id="v-been" hidden><h2>Been</h2><div data-slot style="margin-top:12px"></div><div class="chips" id="bch"></div><p class="soft" id="bhead"></p><div class="list" id="been"></div></section>
-<section id="v-offers" hidden><h2>Deals</h2><p class="soft" id="ohead" style="margin:6px 0 4px"></p><div class="list" id="offs"></div><button class="go" data-off style="margin-top:20px">Search for sales</button></section>
+<section id="v-offers" hidden><h2>Deals</h2><p class="soft" id="ohead" style="margin:6px 0 4px"></p><div class="list" id="offs"></div></section>
 <section id="v-plan" hidden><div id="trip"></div><h2 id="ph">Plan your stay</h2><div class="cols"><form class="plan" id="pf">
 <div class="chips" id="lens" style="margin:0 -3px"></div>
 <div class="two"><label for="ad">Adults<select id="ad"></select></label><label for="rm">Rooms<select id="rm"></select></label></div>
 </form><div><div class="sum" id="sum"></div><div class="btns"><button id="save" class="go">Save plan</button><button data-tab="shortlist">See shortlist</button></div><button id="addstop" style="margin-top:8px">Add these dates to your trip</button><details data-k="cl"><summary>Search every booking site</summary><div id="cityLinks"></div></details></div></div>
 <div id="rec" style="margin-top:34px"></div>
-<div id="plans" style="margin-top:32px"></div></section></main>
+<div id="plans" style="margin-top:32px"></div>
+<details class="move"><summary>Move to another phone</summary><p>Your trip, shortlist and notes are kept only on this phone. Copy this link and open it on the other one. It shows your dates and hotels, so share it only with people you trust.</p><button id="packup">Copy my link</button><input id="packlink" readonly aria-label="Link to everything saved here" hidden><form id="unpackf"><label for="packin">Or paste a link here<input id="packin" autocomplete="off" placeholder="https://…#all="></label><button class="go">Add to this phone</button></form></details></section></main>
 <nav aria-label="Views"><div><a href="#compare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/></svg>Compare</a><a href="#shortlist"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10C19.500 15.400 12 20 12 20z"/></svg>Shortlist</a><a href="#been"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.300l2.800 2.800L16 9.700"/></svg>Been</a><a href="#offers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.500" cy="16.500" r="2.5"/></svg>Deals</a><a href="#plan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>Plan</a></div></nav>
 <script>
 {
@@ -665,32 +669,33 @@ const BUSY={MY:[['2027-02-04','2027-02-14','Chinese New Year is on 6 February 20
 const TAX={MY:()=>`Guests who are not Malaysian also pay a tourism tax of RM10 a room each night: RM${10*nights()*P.rm} for this stay.`,PE:()=>'Ask each hotel whether its price includes the IGV sales tax. Many take it off for foreign visitors who show a passport and are staying under 60 days.'};
 
 // ---- state
-const pr=store.get('prefs')||{};let cc=CT[pr.cc]?pr.cc:'MY',city=pr.city??'Kota Kinabalu',vw=null,extra=store.get('extra')||{},sort=pr.sort||'value',cur=pr.cur||'GBP',on=new Set(),tab='compare',job=null,note='',ready='',sample=null,db=null,uid=null,pend='',open=new Set();
+const pr=store.get('prefs')||{};let cc=CT[pr.cc]?pr.cc:'MY',city=pr.city??'Kota Kinabalu',vw=null,extra=store.get('extra')||{},sort=pr.sort||'value',cur=pr.cur||'GBP',on=new Set(),tab='compare',note='',pend='',open=new Set();
 const first=()=>{const d=today()<'2027-02-20'?'2027-03-08':add(today(),60);return{in:d,out:add(d,14),ad:2,rm:1,eg:true}};
 let P={...first(),...(store.get('draft')||{})};if(P.in<today())P={...first(),ad:P.ad,rm:P.rm};
-let fav=store.get('fav')||{},chk=store.get('chk')||{},plans=store.get('plans')||[],gone=store.get('gone')||[];
+let fav=store.get('fav')||{},chk=store.get('chk')||{},plans=store.get('plans')||[];
 let lays=new Set(store.get('lays')||['p','s']),aim=false,view='list';
 // places already stayed at, one record each with its own time so devices can be merged; off marks one that was taken out
 let been=store.get('been')||{},sst='',bcc='',btop=false;
 // the shortlist and the been list each keep their own filters, apart from the ones used to compare and plan
 const grp=t=>t==='shortlist'||t==='been'?t:'compare',fset={},swap=(a,b)=>{if(grp(a)===grp(b))return;fset[grp(a)]={on:[...on],f:FI.map(i=>$(i).value)};const o=fset[grp(b)];on=new Set(o?.on);FI.forEach((i,n)=>$(i).value=o?.f[n]??(i==='mr'?'0':''))};
-const bk=s=>s._k+'|'+s.id,beenAt=s=>{const b=been[bk(s)];return b&&!b.off?b:null},isBeen=s=>!!beenAt(s),setBeen=(k,v)=>{been[k]={...been[k],...v,at:Date.now()};store.set('been',been);put('been',{all:been}).catch(()=>{})};
+const bk=s=>s._k+'|'+s.id,beenAt=s=>{const b=been[bk(s)];return b&&!b.off?b:null},isBeen=s=>!!beenAt(s),setBeen=(k,v)=>{been[k]={...been[k],...v,at:Date.now()};store.set('been',been);};
 const ccOf=k=>Object.keys(CT).find(c=>c!=='MY'&&k.endsWith(', '+cname(c)))||'MY',cityOf=k=>{const c=ccOf(k);return c==='MY'?k:k.slice(0,-cname(c).length-2)};
 let pins=store.get('pins')||{},trip=store.get('trip')||{at:0,stops:[]},shared=null,dot='',pinSay='';
 // saved copies pick up places added to the app since, and one spelling per site
 const SN=Object.fromEntries(['HotelsCombined','Booking.com','Tripadvisor','Trip.com','Agoda','Kayak','Momondo','Expedia','Hotels.com'].map(n=>[n.toLowerCase(),n])),uniq=l=>[...new Map(l.map(x=>{const n=SN[x.site.toLowerCase()]||x.site;return[n,{...x,site:n}]})).values()];
 const fill=(c,v)=>{for(const x of v.stays){x.prices=uniq(x.prices||[]);x.revs=uniq(x.revs||[])}for(const x of seed[c]?.stays||[])if(!v.stays.some(y=>y.id===x.id))v.stays.push(structuredClone(x));return v};
-const data={},get=c=>data[c]??=fill(c,store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]}),ckey=c=>'c-'+idOf(c);
-const put=(id,v)=>db&&uid?db.doc('data/users/'+uid+'/'+id).set(JSON.parse(JSON.stringify(v))):Promise.reject();
+seed['Kota Kinabalu'].stays.push({id:'signel-poshtel',name:'Signel Poshtel',type:'Budget',area:'Central Business District',note:'Guests describe it as cheap, very clean and well placed in the middle of town.',prices:[{site:'Agoda',lo:29,hi:null,what:'average',at:'2026-12-28',url:'https://www.agoda.com/theme/threestars/city/kota-kinabalu-my.html'}],revs:[{site:'Agoda',score:9.2,out:10,n:2099,url:'https://www.agoda.com/theme/threestars/city/kota-kinabalu-my.html'}]});
+const data={},get=c=>data[c]??=fill(c,store.get('c-'+c)||structuredClone(seed[c])||{at:null,stays:[],offers:[]});
+
 const prefs=()=>store.set('prefs',{cc,city,sort,cur}),draft=()=>store.set('draft',P),nights=()=>gap(P.in,P.out);
 // a place is a town in a country; its saved data sits under one key ('' as the town means the whole country)
 const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),key=(t,k=cc)=>k==='MY'?t:t+', '+cname(k),towns=()=>[...new Set([...(CT[cc]||[]),...(extra[cc]||[])])];
 const where=()=>city||'All of '+cname(cc),here=()=>(city?city+', ':'')+cname(cc);
 const now=()=>vw??=(()=>{const o={at:null,stays:[],offers:[]};for(const t of city?[city]:towns()){const k=key(t),d=get(k);if(d.at>(o.at||''))o.at=d.at;for(const s of d.stays)o.stays.push({...s,_k:k,_c:t});for(const x of d.offers)o.offers.push({...x,_k:k,_c:t})}return o})();
 const isFav=s=>(fav[s._k]||[]).includes(s.id);
-const addTown=t=>{if(!towns().includes(t)){(extra[cc]??=[]).push(t);store.set('extra',extra);put('extra',{all:extra}).catch(()=>{})}};
+const addTown=t=>{if(!towns().includes(t)){(extra[cc]??=[]).push(t);store.set('extra',extra);}};
 const setCur=c=>{const o=cur;cur=c;for(const i of['lo','hi']){const n=parseFloat($(i).value);if(n)$(i).value=Math.round(n/FX[o]*FX[cur])}};
-const setPlace=(k,t)=>{if(job)job.ctl.abort();dot='';pinSay='';cc=k;city=t;vw=null;note='';open.clear();$('other').hidden=true;if(!curs().includes(cur))setCur('GBP');prefs()};
+const setPlace=(k,t)=>{dot='';pinSay='';cc=k;city=t;vw=null;note='';open.clear();$('other').hidden=true;if(!curs().includes(cur))setCur('GBP');prefs()};
 const curs=()=>[...new Set(['GBP','USD','EUR',LOC[cc]].filter(Boolean))];
 
 // ---- one price and one rating per place
@@ -724,7 +729,7 @@ const mins=n=>n<90?n+' min':Math.floor(n/60)+' h '+pad(n%60),sayT=t=>t.w<=5?mins
 const away=s=>{const l=locOf(s),p=pinOf(s._k);return l&&p?trek(l,p):null};
 const nearLine=s=>{const t=away(s);return t?`<p>About <b>${sayT(t)}</b> to ${esc(short(pinOf(s._k).n))}${locOf(s).ap?' <span class="soft">(from its street or area)</span>':''}</p>`:''};
 const dirs=(from,to,w)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${to.la},${to.lo}&travelmode=${w?'walking':'driving'}`;
-const around=(s,k,town)=>{const l=locOf(s);if(!l)return'<p class="soft">Its position is not known yet. A refresh may find it.</p>';const a=spots(k);if(pins[k]&&!a.some(x=>x.n===pins[k].n))a.unshift(pins[k]);return a.map(x=>{const t=trek(l,x);return link(dirs(s.name+', '+short(town),x,t.w<=30),`<b>${esc(x.n)}</b><span>${sayT(t)}<br>${t.km<1?Math.round(t.km*20)*50+' m':t.km.toFixed(1)+' km'}</span>`)}).join('')+(HIGH[k]?`<p class="soft" style="margin-top:8px">${HIGH[k]}</p>`:'')};
+const around=(s,k,town)=>{const l=locOf(s);if(!l)return'<p class="soft">Its position is not known yet.</p>';const a=spots(k);if(pins[k]&&!a.some(x=>x.n===pins[k].n))a.unshift(pins[k]);return a.map(x=>{const t=trek(l,x);return link(dirs(s.name+', '+short(town),x,t.w<=30),`<b>${esc(x.n)}</b><span>${sayT(t)}<br>${t.km<1?Math.round(t.km*20)*50+' m':t.km.toFixed(1)+' km'}</span>`)}).join('')+(HIGH[k]?`<p class="soft" style="margin-top:8px">${HIGH[k]}</p>`:'')};
 const by={near:(a,b)=>(away(a)?.km??1e9)-(away(b)?.km??1e9),value:(a,b)=>worth(b)-worth(a),price:(a,b)=>(price(a)??1e9)-(price(b)??1e9),rate:(a,b)=>(rate(b)??0)-(rate(a)??0)};
 // ---- offers
 const state=o=>(o.by&&o.by<today())||(o.to&&o.to<today())?'ended':(o.bookFrom||'')>today()?'soon':'on';
@@ -769,6 +774,7 @@ const sites=s=>{const all=[...s.prices,...s.revs].map(x=>x.url),ag=agOf(s,all.ma
  return[kid(s)&&['Kayak',kayak(kslug(s))],['Booking.com',bk?'https://www.booking.com'+bk+'?'+bookingQ():bookSearch(s.name,s._c)],ag&&['Agoda',ag],['Expedia',ex?dated(ex,s):expSearch(s.name,s._c)],kid(s)&&['HotelsCombined',kayak(kslug(s),'www.hotelscombined.co.uk/hotels')]].filter(Boolean)};
 const townSites=()=>{const t=city&&TOWNS[key(city)]||[],pl=placeOf(city);return[t[0]&&['Kayak',kayak(`${slugOf(short(city))},${slugOf(cname(cc))}-c${t[0]}`)],['Google Hotels',google('hotels in '+pl)],['Booking.com',bookSearch('',city)],AGTOWN[key(city)]&&['Agoda',agoda(AGTOWN[key(city)])],['Expedia',expSearch('',city)],['Airbnb',`https://www.airbnb.co.uk/s/${e(pl)}/homes?checkin=${P.in}&checkout=${P.out}&adults=${P.ad}`]].filter(Boolean)};
 const siteRows=()=>townSites().map(([s,u])=>link(u,`<b>${s}</b><span>${nice(P.in)}, ${plural(nights(),'night')}${s==='Google Hotels'&&P.ad!==2?'<br>set '+P.ad+' guests there':''}</span>`)).join('');
+const findRows=n=>[['Google Hotels',google(n+', '+placeOf(city))],['Booking.com',bookSearch(n,city)],['Expedia',expSearch(n,city)]].map(([a,u])=>link(u,`<b>${a}</b><span>${nice(P.in)}, ${plural(nights(),'night')}</span>`)).join('');
 const dm=x=>D(x).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const usable=x=>x.what!=='average'&&x.what!=='teaser'&&x.what!=='private room',lowest=s=>s.prices.filter(usable).sort((a,b)=>a.lo-b.lo)[0];
 // the one box that answers "how do I get this place for least"
@@ -805,17 +811,17 @@ function starGuide(a){const rows=LEVELS.map(([n,t])=>{const l=a.filter(s=>(n?sta
  return rows?`<div class="guide"><h2>Best pick at each star level</h2><p class="soft">Stars are the hotel class listed on Google, which reflects facilities. The number is the guest rating out of 10.</p>${rows}</div>`:''}
 function drawCompare(){const a=now().stays,q=$('q').value.trim(),l=filt(a).sort(by[sort]);$('w-map').hidden=view!=='map';drawMap(l);$('nomap').hidden=!$('mapsec').hidden;
  const best=a.filter(s=>price(s)!=null&&rate(s)>=8.5&&total(s)>=100&&!s.dorm).sort(by.price)[0],top=a.filter(s=>price(s)!=null&&total(s)>=100).sort(by.rate)[0],max=Math.max(1,...a.map(s=>price(s)||0));
- $('pick').innerHTML=best?`<div class="pick"><p>Cheapest stay rated 8.5 or better in ${esc(city||cname(cc))}</p><b>${show(price(best))} a night</b><p>${esc(best.name)}${city?'':' in '+esc(best._c)}, about ${show(cost(best))} for ${plural(nights(),'night')}.${top&&top!==best?` The highest rated is ${esc(top.name)} at ${show(price(top))}.`:''}</p></div>`:`<div class="pick"><h2>${esc(where())}</h2><p>${a.length?'Nothing here is rated 8.5 or better yet.':'No places saved here yet. Tap Refresh to search the web, or open your dates on a booking site from the List view.'}</p></div>`;
+ $('pick').innerHTML=best?`<div class="pick"><p>Cheapest stay rated 8.5 or better in ${esc(city||cname(cc))}</p><b>${show(price(best))} a night</b><p>${esc(best.name)}${city?'':' in '+esc(best._c)}, about ${show(cost(best))} for ${plural(nights(),'night')}.${top&&top!==best?` The highest rated is ${esc(top.name)} at ${show(price(top))}.`:''}</p></div>`:`<div class="pick"><h2>${esc(where())}</h2><p>${a.length?'Nothing here is rated 8.5 or better yet.':'No places saved here yet. The List view opens your dates on each booking site.'}</p></div>`;
  $('guide').innerHTML=starGuide(l)||'<p style="margin-top:16px">No rated places pass your filters.</p>';
  for(const v of['list','map','picks'])$('w-'+v).hidden=v!==view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
  const fl=[...[...on].map(k=>[k,CH[k][0]]),...val('lo')!=null?[['lo','From '+show(val('lo'))]]:[],...val('hi')!=null?[['hi','Up to '+show(val('hi'))]]:[],...+$('mr').value?[['mr','Rated '+$('mr').value+' up']]:[],...farOf()&&city?[['far',`${$('far').selectedOptions[0].text} of ${short(pinOf(key(city))?.n||'your pin')}`]]:[]];
  const a2=base();$('act').hidden=!fl.length;$('act').innerHTML=fl.map(([k,t])=>`<button data-un="${k}" aria-label="Remove filter: ${esc(t)}">${esc(t)} ×</button>`).join('')+(fl.length>1?'<button data-clear>Clear all</button>':'');
  $('fopen').textContent='Filters'+(fl.length?' '+fl.length:'');$('fopen').classList.toggle('has',!!fl.length);$('fshow').textContent=a2.length?`Show ${plural(filt(a2).length,'place')}`:'Done';$('q').placeholder={shortlist:'Search your shortlist',been:'Search places you’ve been'}[tab]||'Search hotels, areas or towns';$('q').setAttribute('aria-label',$('q').placeholder);$('near').hidden=!city||tab==='been';$('sort').parentNode.hidden=tab==='been';
  drawAmen();$('chips').innerHTML=[['Stars',SG],['Type',TY],['More',['fc','off','many','fav','nb'].filter(k=>!(k==='fav'&&tab==='shortlist'||k==='nb'&&tab==='been'))]].map(([t,ks])=>`<div><h3>${t}</h3><div class="ams">${ks.map(k=>`<button id="c-${k}" data-chip="${k}" aria-pressed="${on.has(k)}">${CH[k][0]}</button>`).join('')}</div></div>`).join('');
- if(grp(tab)!=='compare'){tab==='been'?drawBeen():drawShort();return btn()}
+ if(grp(tab)!=='compare'){tab==='been'?drawBeen():drawShort();return prog()}
  $('count').textContent=a.length?`${l.length} of ${a.length} places, checked ${dm(now().at||C)}.${P.eg?' Dates are examples.':''}`:'No places saved here yet';
- $('list').innerHTML=a.length?l.map(s=>row(s,'c')).join('')||`<div style="padding:20px 0"><p>Nothing here matches.</p>${q?`<button class="go" data-find style="margin-top:12px" ${job||ready!=='yes'?'disabled':''}>Search the web for “${esc($('q').value.trim())}”</button>`:'<button data-clear style="margin-top:12px">Clear filters</button>'}</div>`:`<div>${siteRows()}</div>`;
- btn()}
+ $('list').innerHTML=a.length?l.map(s=>row(s,'c')).join('')||`<div style="padding:20px 0"><p>Nothing here matches.</p>${q?`<p class="soft" style="margin:4px 0 8px">Look for “${esc($('q').value.trim())}” on your dates:</p>${findRows($('q').value.trim().slice(0,80))}`:'<button data-clear style="margin-top:12px">Clear filters</button>'}</div>`:`<div>${siteRows()}</div>`;
+ prog()}
 // ---- the map: real streets drawn on a canvas, with buttons on top for the pins. Works with no map service, so it also works offline.
 let V={k:null},near=[],mapL=[];
 const KINDS={p:'Places to stay',s:'Sights',f:'Food shops',h:'Hospitals',t:'Transport'},MARK={s:'★',f:'F',h:'+',t:'T'};
@@ -863,18 +869,17 @@ function pinsOn(){const at=(x,y)=>`style="transform:translate(${x.toFixed(1)}px,
 function zoomBy(f,x=V.w/2,y=V.h/2){const q=geo(x,y),lo=V.town?800:4;V.z=Math.max(lo,Math.min(V.town?1.4e5:120,V.z*f));V.x=q.lo*V.cl-(x-V.w/2)/V.z;V.y=-q.la-(y-V.h/2)/V.z;repaint()}
 function fullMap(yes){V.full=yes;$('mapbox').classList.toggle('full',yes);document.body.classList.toggle('lock',yes);$('mfull').textContent=yes?'Close map':'Full screen';V.w=$('mapbox').clientWidth;V.h=$('mapbox').clientHeight;repaint()}
 function seeStay(id,k){if(V.full)fullMap(false);if(ccOf(k)!==cc||city&&key(city)!==k)setPlace(ccOf(k),cityOf(k));view='list';open.add('c'+k+id);if(tab!=='compare')nav('compare');else draw();let el=document.getElementById('a-'+idOf(k)+id);if(!el){on.clear();for(const i of['q','lo','hi','far'])$(i).value='';$('mr').value='0';drawCompare();el=document.getElementById('a-'+idOf(k)+id)}if(!el)return;el.querySelector('details').open=true;el.tabIndex=-1;el.scrollIntoView({block:'start'});el.focus({preventScroll:true})}
-const setPin=(k,v)=>{if(v)pins[k]=v;else delete pins[k];pinSay='';store.set('pins',pins);put('pins',{all:pins}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)};
+const setPin=(k,v)=>{if(v)pins[k]=v;else delete pins[k];pinSay='';store.set('pins',pins);const y=scrollY;draw();scrollTo(0,y)};
 async function lookUp(v){const k=key(city),m=v.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||v.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/),fine=(la,lo)=>num(la,-90,90)!=null&&num(lo,-180,180)!=null,say=t=>{pinSay=t;$('pinm').hidden=false;$('pinm').textContent=t};
  if(m&&fine(m[1],m[2]))return setPin(k,{n:'Your pin',la:+m[1],lo:+m[2]});say('Looking it up…');let o=null;const q=v+', '+short(city)+', '+cname(cc);
- try{if(!window.claude){const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q))).json();if(j[0])o={la:+j[0].lat,lo:+j[0].lon}}
- else if(sample){const t=(await sample(`Search the web for the map coordinates of "${q}". Output ONLY one JSON object: {"lat":number,"lng":number}. Use null for both if your search results do not show them. Never guess.`,{webSearch:true,cache:false})).text,j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));o={la:j.lat,lo:j.lng}}}catch{}
+ try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q))).json();if(j[0])o={la:+j[0].lat,lo:+j[0].lon}}catch{}
  const c=spots(k)[0];if(key(city)!==k)return;if(!o||o.la==null||!fine(o.la,o.lo)||(c&&crow({la:+o.la,lo:+o.lo},c)>80))return say('That place was not found. Try a fuller address, or tap Move my pin on the map.');setPin(k,{n:v,la:+o.la,lo:+o.lo})}
 // ---- the trip: a list of stops, some booked and some still to find
 const cleanTrip=t=>({at:Date.now(),stops:(Array.isArray(t?.stops)?t.stops:[]).slice(0,40).map(x=>({cc:CT[x?.cc]?x.cc:null,city:str(x?.city,50),in:day(x?.in),out:day(x?.out),ad:num(x?.ad,1,8)||2,rm:num(x?.rm,1,4)||1,hotel:str(x?.hotel,90),note:str(x?.note,240)})).filter(x=>x.cc&&x.city&&x.in&&x.out&&x.out>x.in&&!/[<>|]/.test(x.city)).sort((a,b)=>a.in<b.in?-1:1)});
-const setTrip=(t,quiet)=>{trip={at:Date.now(),stops:t.stops.slice().sort((a,b)=>a.in<b.in?-1:1)};store.set('trip',trip);put('trip',trip).catch(()=>{});if(!quiet)draw()};
+const setTrip=(t,quiet)=>{trip={at:Date.now(),stops:t.stops.slice().sort((a,b)=>a.in<b.in?-1:1)};store.set('trip',trip);if(!quiet)draw()};
 const useStop=x=>{setPlace(x.cc,x.city);addTown(x.city);P={in:x.in,out:x.out,ad:x.ad,rm:x.rm,eg:false};draft()},openStop=()=>{const x=trip.stops.find(x=>!x.hotel&&x.in>=today());if(x)useStop(x);return x};
-const isNow=x=>x.cc===cc&&x.city===city&&x.in===P.in&&x.out===P.out,tripLink=()=>'https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/#trip='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({stops:trip.stops})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-function takeLink(){const m=location.hash.match(/^#trip=([\w-]+)$/);if(!m)return false;history.replaceState(null,'','#plan');try{const t=cleanTrip(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()))));if(!t.stops.length)throw 0;if(trip.stops.length&&JSON.stringify(trip.stops)!==JSON.stringify(t.stops))shared=t;else{setTrip(t,true);openStop()}}catch{note='That trip link is incomplete. Ask for it again.'}return true}
+const isNow=x=>x.cc===cc&&x.city===city&&x.in===P.in&&x.out===P.out,SITEURL='https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app/',tripLink=()=>SITEURL+'#trip='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({stops:trip.stops})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function takeLink(){const w=location.hash.match(/^#all=([\w-]+)$/);if(w){history.replaceState(null,'','#plan');unpackAll(w[1]);return true}const m=location.hash.match(/^#trip=([\w-]+)$/);if(!m)return false;history.replaceState(null,'','#plan');try{const t=cleanTrip(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()))));if(!t.stops.length)throw 0;if(trip.stops.length&&JSON.stringify(trip.stops)!==JSON.stringify(t.stops))shared=t;else{setTrip(t,true);openStop()}}catch{note='That trip link is incomplete. Ask for it again.'}return true}
 function drawTrip(){const l=trip.stops,d=x=>D(x).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
  $('addstop').hidden=!city||l.some(isNow);
  $('trip').innerHTML=(shared?`<div class="stop open"><h3>Someone shared a trip with you</h3><p>It has ${plural(shared.stops.length,'stop')}. Using it replaces the trip saved here.</p><div class="btns"><button class="go" data-take>Use it</button><button data-keep>Keep mine</button></div></div>`:'')+(l.length?`<h2>Your trip</h2><div style="margin:4px 0 30px">${l.map((x,i)=>{const k=key(x.city,x.cc),h=x.hotel&&{id:idOf(x.hotel),name:x.hotel},n=gap(x.in,x.out),dk='stop'+x.in+x.city;return`<div class="sl ${h?'':'todo'}"><details data-k="${esc(dk)}" ${open.has(dk)?'open':''}><summary><span><b>${esc(x.city)}</b><small>${dm(x.in)} to ${dm(x.out)}, ${plural(n,'night')}${h?'<br>'+esc(x.hotel):''}</small></span><span class="r">${h?'<span class="tag">Booked</span>':'<span class="tag on">To book</span>'}</span></summary>
@@ -884,8 +889,8 @@ function drawRec(){const mr=+$('mr').value,fr=farOf(),bu=on.has('Budget')||on.ha
  const f=[$('q').value.trim()&&'named “'+$('q').value.trim()+'”',val('lo')!=null&&'from '+show(val('lo'))+' a night',val('hi')!=null&&'up to '+show(val('hi'))+' a night',mr?'rated '+mr+' or better':'rated 8 or better with 100 or more reviews',fr&&pn&&`within ${fr.slice(1)} min ${fr[0]==='w'?'walk':'drive'} of ${short(pn.n)}`,...[...on].map(c=>CH[c][0].toLowerCase())].filter(Boolean).join(', ');
  const got=new Map(),pick=(t,c)=>{const s=pool.slice().sort(c)[0];if(!s)return;const i=s._k+s.id;got.has(i)?got.get(i).t.push(t):got.set(i,{s,t:[t]})};
  pick('Best price',(a,b)=>real(a)-real(b));pick('Best value',(a,b)=>worth(b)-worth(a));if(pn)pick('Closest to '+short(pn.n),(a,b)=>by.near(a,b)||real(a)-real(b));pick('Highest rated',by.rate);
- const sg=starGuide(all);$('rec').innerHTML=`<div class="rh"><h2>Recommended</h2><button data-tab="compare">Change filters</button></div><p class="soft">${esc(city||cname(cc))}, ${plural(nights(),'night')}, ${plural(P.ad,'adult')} in ${plural(rooms(),'room')}. ${esc(f[0].toUpperCase()+f.slice(1))}.</p>`+(got.size?'<div class="list">'+[...got.values()].map(({s,t})=>{const st=trip.stops.findIndex(x=>isNow(x)&&!x.hotel);return row(s,'rec',{total:1,why:esc(t.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', ')),acts:favBtn(s)+(st>=0?`<button data-book="${st}" data-name="${esc(s.name)}">I booked this</button>`:'')})}).join('')+'</div>':`<p style="margin-top:12px">${now().stays.length?'No place passes all of these. Try a higher price or a longer distance.':'No places saved here yet. Use Refresh on the Compare tab.'}</p>`)+(sg?`<details data-k="sg" ${open.has('sg')?'open':''}><summary>Best pick at each star level</summary>${sg.replace(/<h2>.*?<\/h2>/,'')}</details>`:'')}
-function btn(){document.querySelectorAll('[data-go],[data-off],[data-find]').forEach(b=>b.disabled=!!job||ready!=='yes');prog()}
+ const sg=starGuide(all);$('rec').innerHTML=`<div class="rh"><h2>Recommended</h2><button data-tab="compare">Change filters</button></div><p class="soft">${esc(city||cname(cc))}, ${plural(nights(),'night')}, ${plural(P.ad,'adult')} in ${plural(rooms(),'room')}. ${esc(f[0].toUpperCase()+f.slice(1))}.</p>`+(got.size?'<div class="list">'+[...got.values()].map(({s,t})=>{const st=trip.stops.findIndex(x=>isNow(x)&&!x.hotel);return row(s,'rec',{total:1,why:esc(t.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', ')),acts:favBtn(s)+(st>=0?`<button data-book="${st}" data-name="${esc(s.name)}">I booked this</button>`:'')})}).join('')+'</div>':`<p style="margin-top:12px">${now().stays.length?'No place passes all of these. Try a higher price or a longer distance.':'No places saved here yet. The Compare tab opens your dates on each booking site.'}</p>`)+(sg?`<details data-k="sg" ${open.has('sg')?'open':''}><summary>Best pick at each star level</summary>${sg.replace(/<h2>.*?<\/h2>/,'')}</details>`:'')}
+
 function drawOffers(){const l=[...deals().map(o=>({...o,who:now().stays.find(s=>s.id===o.stay&&s._k===o._k).name})),...SALE.filter(o=>state(o)!=='ended')].filter(fits),
  gap=now().stays.map(s=>{const o=offers(s),r=o.rows;if(r.length<2)return null;const v=r.slice(1).map(x=>x.v).sort((a,b)=>a-b),mid=v[Math.floor((v.length-1)/2)];return{s,o,r,pc:Math.round(100*(1-r[0].v/mid))}}).filter(x=>x&&x.pc>=5&&x.pc<=40).sort((a,b)=>b.pc-a.pc).slice(0,8);
  $('ohead').textContent=`${city||cname(cc)}, ${dm(P.in)} to ${dm(P.out)}`;
@@ -912,7 +917,7 @@ function drawPlan(){drawTrip();drawRec();drawShort();
  $('ad').value=P.ad;$('rm').value=P.rm;$('lens').innerHTML=[3,7,14,21,28].map(n=>`<button type="button" id="len-${n}" data-len="${n}" aria-pressed="${nights()===n}">${n<7?n+' nights':plural(n/7,'week')}</button>`).join('');
  $('cityLinks').innerHTML=siteRows();drawSum();
  $('plans').innerHTML=plans.length?'<h2>Saved plans</h2><div class="list">'+plans.map(p=>`<article><h3>${esc((p.city||'All cities')+', '+cname(p.cc||'MY'))}</h3><p>${nice(p.in)} to ${nice(p.out)}</p><p class="soft">${plural(p.ad,'adult')}, ${plural(p.favs?Object.values(p.favs).flat().length:p.fav?.length||0,'place')} shortlisted</p><div class="btns"><button data-load="${esc(p.id)}">Open</button><button data-rm="${esc(p.id)}">${pend===p.id?'Tap again to delete':'Delete'}</button></div></article>`).join('')+'</div>':''}
-function prog(){const p=$('prog');p.hidden=!job&&!note;p.innerHTML=job?job.lanes.map(l=>`<p><b>${esc(l.name)}:</b> ${esc(l.msg)}</p>`).join('')+'<button data-stop>Stop</button>':note?`<p>${esc(note)}</p><button data-ok>Dismiss</button>`:''}
+function prog(){const p=$('prog');p.hidden=!note;p.innerHTML=note?`<p>${esc(note)}</p><button data-ok>Dismiss</button>`:''}
 function heads(){const op=k=>`<option value="${k}" ${k===cc?'selected':''}>${esc(cname(k))}</option>`,n=t=>get(key(t)).stays.length;$('cc').innerHTML=`<optgroup label="With places saved">${op('MY')+op('PE')}</optgroup><optgroup label="Every country">${Object.keys(CT).filter(k=>k!=='MY'&&k!=='PE').map(op).join('')}</optgroup>`;
  $('city').innerHTML=`<option value="">All cities</option>`+towns().map(t=>`<option value="${esc(t)}" ${t===city?'selected':''}>${esc(t)}${n(t)?' ('+n(t)+')':''}</option>`).join('')+'<option value="+">Another place…</option>';
  for(const k of['MY','PE','any'])$('sc-'+k).toggleAttribute('hidden',k!==(k==='any'?(['MY','PE'].includes(cc)?'':'any'):cc));
@@ -921,48 +926,16 @@ function draw(){vw=null;const sl=$('v-'+grp(tab)).querySelector('[data-slot]');i
 const go=t=>{const n=['shortlist','been','offers','plan'].includes(t)?t:'compare';swap(tab,n);tab=n;draw()},nav=t=>{if(location.hash!=='#'+t)location.hash=t;go(t);scrollTo(0,document.querySelector('main').offsetTop-8)};
 const typing=()=>document.activeElement?.matches('main input,main select,header input');
 
-// ---- live search
+// ---- checks on anything read from a link
 const str=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null,num=(v,a,b)=>v!=null&&v!==''&&Number.isFinite(+v)&&+v>=a&&+v<=b?+v:null,url=v=>typeof v==='string'&&/^https:\/\/[^\s"<>]+$/.test(v)?v.slice(0,600):null,day=v=>typeof v==='string'&&/^20\d\d-[01]\d-[0-3]\d$/.test(v)?v:null;
-const core=n=>idOf(n).replace(/\b(hotel|the|kota-kinabalu|resort|and|spa|by|city-centre)\b/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
-const match=(c,n)=>c.stays.find(s=>s.id===idOf(n))||c.stays.find(s=>core(s.name)&&core(s.name)===core(n));
-// in the all-cities view each result names its own town
-function dest(o){if(city)return city;const t=str(o.city,50);if(!t)return null;const f=flat(t),l=towns(),h=l.find(x=>flat(x)===f)||l.find(x=>flat(x).replace(/ *\(.*/,'')===f||flat(x).includes('('+f+')'))||(f.length>3&&l.find(x=>f.startsWith(flat(x)+' ')||f.startsWith(flat(x)+',')));if(h)return h;if(!/^[\p{L} '’.-]+$/u.test(t))return null;addTown(t);return t}
-function merge(o,hit){const tn=dest(o);if(!tn)return false;const k=key(tn),c=get(k);c.city=k;if(!mergeInto(c,o))return false;hit.add(k);vw=null;return true}
-function mergeInto(c,o){const nm=str(o.name,90);
- if(o.offer){const t=str(o.offer,120),u=url(o.url);if(!t||!u)return false;const s=nm&&match(c,nm),x={stay:s?.id||null,name:nm,title:t,by:day(o.bookBy),bookFrom:day(o.bookFrom),from:day(o.stayFrom),to:day(o.stayTo),say:str(o.terms,240),src:str(o.src,50),url:u};if(!solid(x))return false;const i=c.offers.findIndex(y=>y.title===t&&(y.stay===x.stay));i<0?c.offers.push(x):c.offers[i]=x;return true}
- if(!nm)return false;let s=match(c,nm),fresh=!s;s||={id:idOf(nm),name:nm,type:TY.includes(o.type)?o.type:'Hotel',area:str(o.area,60),prices:[],revs:[]};if(!s.id)return false;let got=false;
- for(const p of Array.isArray(o.prices)?o.prices.slice(0,8):[]){const lo=num(p?.low,3,5000),u=url(p?.url),site=SN[str(p?.site,40)?.toLowerCase()]||str(p?.site,40);if(lo==null||!u||!site)continue;const x={site,lo,hi:num(p.high,lo,20000),url:u,what:str(p.what,40),at:today()},i=s.prices.findIndex(y=>y.site===site);i<0?s.prices.push(x):s.prices[i]=x;got=true}
- for(const r of Array.isArray(o.reviews)?o.reviews.slice(0,8):[]){const out=+r?.out===5?5:10,sc=num(r?.score,0,out),u=url(r?.url),site=SN[str(r?.site,40)?.toLowerCase()]||str(r?.site,40);if(sc==null||!u||!site)continue;const x={site,score:sc,out,n:num(r.n,1,1e7),url:u},i=s.revs.findIndex(y=>y.site===site);i<0?s.revs.push(x):s.revs[i]=x;got=true}
- {const la=num(o.lat,-90,90),lo=num(o.lng,-180,180),z=spots(c.city||'')[0];if(got&&la!=null&&lo!=null&&!GEO[s.id]&&(!z||crow({la,lo},z)<80)){s.la=la;s.lo=lo}}
- {const V={free:'f',extra:'x','extra charge':'x','some rooms':'s','24-hour':'d',yes:'y',no:'n'},a={};if(o.amenities&&typeof o.amenities==='object')for(const k in AM){const v=V[String(o.amenities[k]).toLowerCase()];if(v)a[k]=v}if(got&&Object.keys(a).length)s.amen={...s.amen,...a};if(got&&o.freeCancellation===true)s.canc=true}
- if(got&&num(o.stars,1,5))s.stars=Math.floor(+o.stars);
- if(got){const sy=str(o.summary,240);if(sy)s.note=sy;if(fresh)c.stays.push(s)}return got}
-const SHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary. One line per place:
-{"name":"exact name of the property",${city?'':'"city":"town or city it is in",'}"type":"Hotel" or "Resort" or "Apartment" or "Budget","area":"part of town","stars":official hotel class 1 to 5 or null,"lat":latitude or null,"lng":longitude or null,"prices":[{"site":"Booking.com","low":lowest nightly room rate in GBP as a number,"high":highest or null,"what":"average" if it is an average, else null,"url":"https://..."}],"reviews":[{"site":"Tripadvisor","score":4.5,"out":5 or 10,"n":number of reviews,"url":"https://..."}],"amenities":{"wifi":"free"},"freeCancellation":true if a search result says some rates can be cancelled free, else null,"summary":"one plain sentence in your own words on what recent guests say, or null"}
-In amenities use only these keys: ${Object.entries(AM).map(([k,v])=>k+' ('+v[0]+')').join(', ')}. Values are free, extra, some rooms, 24-hour, yes or no. Leave out any the search results do not mention.
-Give figures from as many different travel sites as you can find for each place. Convert other currencies to GBP. Never guess a price, score, count or position: leave the entry out, and give lat and lng only if a search result shows them. Use only URLs from your search results.`;
-const OSHAPE=()=>`Output ONLY JSON lines, one complete JSON object per line, no code fence or commentary:
-{${city?'':'"city":"town or city it is in",'}"name":"exact property name, or the booking site if it covers every property","offer":"short name of the discount and its size","bookFrom":"YYYY-MM-DD or null","bookBy":"YYYY-MM-DD or null","stayFrom":"YYYY-MM-DD or null","stayTo":"YYYY-MM-DD or null","terms":"minimum nights and other conditions in one sentence","src":"site name","url":"https://..."}
-Today is ${today()}. Only list a discount if a search result states its exact size and the date it ends, for one named property. Leave out card, coupon and “up to” offers and anything that has ended. Never guess a date or size. Use only URLs from your search results.`;
-const ERR={not_granted:'Claude was not allowed to search. Reload the page to be asked again.',rate_limited:'Your Claude limit was reached. Try again later.',session_expired:'Please sign in to Claude again.',cancelled:'Stopped.'};
-async function search(lanes){if(job||!sample)return;const hit=new Set(),ctl=new AbortController(),j=job={ctl,lanes:lanes.map(l=>({...l,msg:'searching the web…',got:0}))};note='';draw();let bad='',t=0;
- const later=()=>{t||=setTimeout(()=>{t=0;typing()?prog():draw()},700)};
- await Promise.all(j.lanes.map(async l=>{let done=0;const eat=(text,end)=>{const ls=text.slice(done).split('\n'),last=end?'':ls.pop();done=text.length-last.length;for(const x of ls){const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<a)continue;try{if(!ctl.signal.aborted&&merge(JSON.parse(x.slice(a,b+1)),hit)){l.got++;l.msg=l.got+' found so far…'}}catch{}}later()};
-  try{const r=await sample(l.ask+'\n\n'+l.shape,{webSearch:true,cache:false,signal:ctl.signal,onText:({text})=>eat(text)});eat(r.text,true);l.msg=l.got+' found'}catch(x){if(x?.text)eat(x.text,true);bad=x?.code||'x';l.msg=ERR[bad]||'the search failed'}}));
- clearTimeout(t);const got=j.lanes.reduce((a,l)=>a+l.got,0);for(const k of hit){const c=get(k);c.at=today();c.city=k;store.set('c-'+k,c);put(ckey(k),c).catch(()=>{})}
- job=null;note=bad?(ERR[bad]||'Part of the search failed.')+(got?' What was found has been kept.':''):got?`Done. ${plural(got,'result')} checked.`:'The search found nothing new.';typing()?btn():draw()}
-const offLane=()=>({name:'Discounts',shape:OSHAPE(),ask:`Search the web for current and upcoming discounts on hotels, resorts and apartments in ${here()}, for stays around ${P.in} to ${P.out}. Check the hotels' own offer pages, long-stay deals, and Booking.com, Agoda, Expedia and Trip.com sales. List up to 6.`});
 const up=()=>scrollTo({top:document.querySelector('main').offsetTop-8});
-const refresh=()=>{const known=now().stays.slice().sort(by[sort]).slice(0,8).map(s=>s.name).join(', ');up();search([
- {name:'Prices',shape:SHAPE(),ask:`Search the web for places to stay in ${here()}, with nightly prices for dates near ${P.in} to ${P.out}, from Booking.com, Agoda, Trip.com, Kayak, Momondo, Hotels.com and similar. List up to 12 places across budget, mid-range, apartments and resorts${city?'':', spread over the towns visitors go to most'}.${known?' Include up-to-date prices for: '+known+'.':''}`},
- {name:'Reviews',shape:SHAPE(),ask:`Search the web for guest review scores and review counts from Tripadvisor, Booking.com, Agoda, Trip.com and Google for places to stay in ${here()}${known?': '+known:', the most reviewed first'}. Prices can be an empty list. List up to 10 places.`},offLane()])};
-const find=()=>{const n=$('q').value.trim().slice(0,80);up();search([{name:'Finding “'+n+'”',shape:SHAPE(),ask:`Search the web for places to stay in ${here()}, whose name matches "${n}". Give nightly prices and review scores from several travel sites. List up to 4 matching places.`}])};
 
 // ---- events
 $('cc').onchange=x=>{setPlace(x.target.value,'');draw()};
 $('city').onchange=x=>{const v=x.target.value;if(v==='+'){heads();$('other').hidden=false;return $('oc').focus()}setPlace(cc,v);draw()};
 $('other').onsubmit=x=>{x.preventDefault();const v=$('oc').value.trim().replace(/[<>|]/g,'').slice(0,50);if(!v)return;const t=towns().find(y=>flat(y)===flat(v))||v;addTown(t);$('oc').value='';setPlace(cc,t);draw()};
 $('pin').onchange=x=>{const v=x.target.value,k=key(city);if(v==='+'){$('pinf').hidden=false;return $('pinq').focus()}$('pinf').hidden=true;if(v!==''&&v!=='own'){const i=+v;setPin(k,i?spots(k)[i]:null)}};
+$('unpackf').onsubmit=async x=>{x.preventDefault();const m=$('packin').value.match(/#all=([\w-]+)/);if(m){$('packin').value='';await unpackAll(m[1])}else{note='Paste the whole link, including the part after #all=.';prog()}scrollTo(0,document.querySelector('main').offsetTop-8)};
 $('pinf').onsubmit=x=>{x.preventDefault();const v=$('pinq').value.trim().replace(/[<>|]/g,'').slice(0,400);if(v)lookUp(v)};
 {const b=$('mapbox'),at=x=>{const r=b.getBoundingClientRect();return[x.clientX-r.left,x.clientY-r.top]},pt=new Map();let moved=0,ended=0;
  b.addEventListener('pointerdown',x=>{if(x.target.closest('#mcard,#mbtn,#lay,#mfull'))return;if(!pt.size)moved=0;pt.set(x.pointerId,at(x))});
@@ -986,13 +959,13 @@ for(const i of['q','lo','hi'])$(i).oninput=drawCompare;$('mr').onchange=drawComp
 $('sort').onchange=x=>{sort=x.target.value;prefs();draw()};$('cur').onchange=x=>{setCur(x.target.value);prefs();draw()};
 $('ad').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('');$('rm').innerHTML=[1,2,3,4].map(n=>`<option>${n}</option>`).join('');
 $('pf').onsubmit=x=>x.preventDefault();$('pf').onchange=x=>{P[x.target.id]=+x.target.value;draft();draw()};
-const find1=d=>now().stays.find(s=>s._k===d.at&&s.id===(d.id||d.cost)),setChk=(d,v)=>{const s=find1(d);if(!s)return;const k=ck(s);chk[k]={...chk[k],...v};store.set('chk',chk);put('chk',{all:chk}).catch(()=>{})};
+const find1=d=>now().stays.find(s=>s._k===d.at&&s.id===(d.id||d.cost)),setChk=(d,v)=>{const s=find1(d);if(!s)return;const k=ck(s);chk[k]={...chk[k],...v};store.set('chk',chk);};
 $('fs').onclose=()=>document.body.classList.remove('lock');$('fs').onclick=x=>{if(x.target===$('fs'))$('fs').close()};
 $('been').onchange=x=>{const{bf,bk}=x.target.dataset;if(bf)setBeen(bk,{[bf]:bf==='score'?+x.target.value||null:x.target.value.trim()||null}),setTimeout(()=>{if(!typing())drawBeen()},150)};
 $('short').onchange=x=>{const id=x.target.dataset;if(!id.cost)return;const n=parseFloat(x.target.value.replace(/[^\d.]/g,''));setChk(id,n>0?{cost:n/FX[cur],st:'yes'}:{cost:null});setTimeout(drawPlan,150)};
 const text=()=>[`Stay in ${here()}`,`${nice(P.in,1)} to ${nice(P.out,1)} (${plural(nights(),'night')}), ${plural(P.ad,'adult')}, ${plural(P.rm,'room')}${P.eg?' - example dates, tell me yours':''}`,...now().stays.filter(isFav).flatMap(s=>{const c=chk[ck(s)]||{},p=price(s);return['',`${s.name}${city?'':', '+s._c}${rate(s)!=null?', rated '+rate(s).toFixed(1):''}`,c.st==='no'?'Full on these dates':c.cost?`Available, ${show(c.cost)} in total`:(p!=null?`Roughly ${show(cost(s))} in total`:'No price yet')+(c.st==='yes'?', available':', availability not checked'),sites(s)[0][1]]})].join('\n');
 document.addEventListener('click',async x=>{const b=x.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.tab)nav(d.tab);if('go' in d)refresh();if('off' in d){up();search([offLane()])}if('find' in d)find();if('stop' in d)job?.ctl.abort();if('ok' in d){note='';prog()}
+ if(d.tab)nav(d.tab);if('ok' in d){note='';prog()}
  if('noam' in d){for(const k of[...on])if(k.startsWith('am-'))on.delete(k);drawCompare();$('amsum').focus()}if('clear' in d){on.clear();for(const i of['q','lo','hi','far'])$(i).value='';$('mr').value='0';sst='';bcc='';drawCompare()}
  if(d.chip){on.has(d.chip)?on.delete(d.chip):on.add(d.chip);drawCompare();$('c-'+d.chip).focus({preventScroll:true})}
  if(d.view){view=d.view;drawCompare()}if(b.id==='fopen'){$('fs').showModal();document.body.classList.add('lock')}if('close' in d)$('fs').close();
@@ -1001,10 +974,10 @@ document.addEventListener('click',async x=>{const b=x.target.closest('button');i
  if(d.gokey){d.gokey==='*'?setPlace(cc,''):setPlace(ccOf(d.gokey),cityOf(d.gokey));draw();up()}
  if('sst' in d){sst=d.sst;drawShort()}if('bcc' in d){bcc=d.bcc;drawBeen()}if('btop' in d){btop=!btop;drawBeen()}
  if('town' in d){setPlace(cc,d.town);draw()}
- if(d.fav){const f=fav[d.at]||[];fav[d.at]=f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav];store.set('fav',fav);put('fav',{all:fav}).catch(()=>{});const y=scrollY;draw();scrollTo(0,y)}
+ if(d.fav){const f=fav[d.at]||[];fav[d.at]=f.includes(d.fav)?f.filter(i=>i!==d.fav):[...f,d.fav];store.set('fav',fav);const y=scrollY;draw();scrollTo(0,y)}
  if(d.st){const c=chk[ck(find1(d))];setChk(d,{st:c?.st===d.st?null:d.st,...(d.st==='no'&&{cost:null})});drawPlan()}
  if(d.len){P.out=add(P.in,+d.len);draft();draw();$('len-'+d.len).focus({preventScroll:true})}
- if(b.id==='save'){const p={...P,cc,city,favs:Object.fromEntries((city?[city]:towns()).map(t=>[key(t),fav[key(t)]||[]]).filter(x=>x[1].length)),id:'p-'+Date.now().toString(36)};plans.unshift(p);store.set('plans',plans);drawPlan();b.textContent='Saved';setTimeout(()=>b.textContent='Save plan',1500);push(p)}
+ if(b.id==='save'){const p={...P,cc,city,favs:Object.fromEntries((city?[city]:towns()).map(t=>[key(t),fav[key(t)]||[]]).filter(x=>x[1].length)),id:'p-'+Date.now().toString(36)};plans.unshift(p);store.set('plans',plans);drawPlan();b.textContent='Saved';setTimeout(()=>b.textContent='Save plan',1500)}
  if(b.id==='copy'){try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy to share',1800)}
  if('take' in d){setTrip(shared,true);shared=null;openStop();draw();scrollTo(0,0)}if('keep' in d){shared=null;drawPlan()}
  if(d.stopGo){useStop(trip.stops[d.stopGo]);draw();$('rec').scrollIntoView()}
@@ -1012,24 +985,32 @@ document.addEventListener('click',async x=>{const b=x.target.closest('button');i
  if(d.book){trip.stops[d.book].hotel=d.name;setTrip(trip);scrollTo(0,0)}
  if(d.drop){if(pend!=='s'+d.drop){pend='s'+d.drop;drawPlan()}else{pend='';trip.stops.splice(+d.drop,1);setTrip(trip)}}
  if(b.id==='addstop'){setTrip({stops:[...trip.stops,{cc,city,in:P.in,out:P.out,ad:P.ad,rm:P.rm,hotel:null,note:null}]})}
+ if(b.id==='packup'){const u=await packAll(),i=$('packlink');i.value=u;i.hidden=false;i.select();try{await navigator.clipboard.writeText(u);b.textContent='Copied'}catch{b.textContent='Copy the link below'}}
  if(b.id==='sharetrip'){const u=tripLink(),i=$('triplink');i.value=u;i.hidden=false;i.select();try{await navigator.clipboard.writeText(u);b.textContent='Copied'}catch{b.textContent='Copy the link below'}}
  if(d.load){const p=plans.find(p=>p.id===d.load);if(p){setPlace(p.cc||'MY',p.city);if(city)addTown(city);P={in:p.in,out:p.out,ad:p.ad,rm:p.rm,eg:p.eg};if(P.in<today()){P={...first(),ad:p.ad,rm:p.rm};note='That plan’s dates have passed. Pick new ones.'}for(const[k,l]of Object.entries(p.favs||{[p.city]:p.fav||[]}))fav[k]=[...new Set([...(fav[k]||[]),...l])];store.set('fav',fav);prefs();draft();nav('plan')}}
- if(d.rm){if(pend!==d.rm){pend=d.rm;drawPlan()}else{plans=plans.filter(p=>p.id!==d.rm);pend='';store.set('plans',plans);gone.push(d.rm);store.set('gone',gone);drawPlan();drop(d.rm)}}
+ if(d.rm){if(pend!==d.rm){pend=d.rm;drawPlan()}else{plans=plans.filter(p=>p.id!==d.rm);pend='';store.set('plans',plans);drawPlan()}}
 });
 document.addEventListener('toggle',x=>{const k=x.target.dataset?.k;if(k)x.target.open?open.add(k):open.delete(k)},true);
 document.querySelector('nav').addEventListener('click',x=>{const a=x.target.closest('a');if(a){x.preventDefault();nav(a.hash.slice(1));scrollTo(0,0)}});
 addEventListener('hashchange',()=>{takeLink();go(location.hash.slice(1));scrollTo(0,0)});
 
-// ---- private copies that follow the person between devices
-const push=p=>put(p.id,{...p,synced:true}).then(()=>{p.synced=true;store.set('plans',plans)}).catch(()=>{});
-const drop=id=>db&&uid&&db.doc('data/users/'+uid+'/'+id).delete().then(()=>{gone=gone.filter(g=>g!==id);store.set('gone',gone)}).catch(()=>{});
-(async()=>{const[d,u]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n).catch(()=>null)));if(!d||!u)return;const me=await u.id().catch(()=>null);if(!me)return;
- try{const s=await d.collection('data/users/'+me).get();if(s.metadata?.fromCache)return;db=d;uid=me;const seen={};
-  for(const x of s.docs){const v=structuredClone(x.data());if(x.id.startsWith('p-'))seen[x.id]=v;else if(x.id.startsWith('c-')&&v.stays&&v.city&&!job){if((v.at||'')>=(get(v.city).at||'')){data[v.city]=fill(v.city,v);store.set('c-'+v.city,v)}}else if(x.id==='extra'){for(const k in v.all)extra[k]=[...new Set([...(extra[k]||[]),...v.all[k]])];store.set('extra',extra)}else if(x.id==='fav'){for(const k in v.all)fav[k]??=v.all[k];store.set('fav',fav)}else if(x.id==='been'){for(const k in v.all)if(!(been[k]?.at>=v.all[k].at))been[k]=v.all[k];store.set('been',been)}else if(x.id==='quotes'){quotes={...quotes,...v.all};store.set('quotes',quotes)}else if(x.id==='pins'){pins={...v.all,...pins};store.set('pins',pins)}else if(x.id==='trip'){if((v.at||0)>(trip.at||0)){trip=cleanTrip(v);trip.at=v.at;store.set('trip',trip);if(P.eg)openStop()}}else if(x.id==='chk'){chk={...v.all,...chk};store.set('chk',chk)}}
-  plans=plans.filter(p=>!p.synced||seen[p.id]);for(const k in seen)if(!gone.includes(k)&&!plans.some(p=>p.id===k))plans.push({...seen[k],id:k});plans.sort((a,b)=>a.id<b.id?1:-1);store.set('plans',plans);
-  if(Object.keys(been).length)put('been',{all:been}).catch(()=>{});if(trip.at&&!(s.docs.find(x=>x.id==='trip')?.data().at>=trip.at))put('trip',trip).catch(()=>{});for(const p of plans)if(!p.synced)await push(p);for(const g of[...gone])await drop(g);if(!typing())draw()}catch{}})();
-(async()=>{const s=await window.claude?.use?.('sample').catch(()=>null),l=s&&await s.limits().catch(()=>null);sample=s;ready=l?.webSearch?'yes':'no';if(ready==='no')document.documentElement.classList.add('nocl');typing()?btn():draw()})();
-const FI=['q','lo','hi','mr','far'],boot=h=>{if(h?.on)on=new Set(h.on);if(h?.tab)tab=h.tab;if(h?.view)view=h.view;if(h?.f)FI.forEach((i,n)=>$(i).value=h.f[n]);const lk=Object.keys(CT).find(k=>'#'+idOf(cname(k))===location.hash);if(lk&&lk!==cc)setPlace(lk,'');takeLink();go(location.hash.slice(1)||tab)};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({on:[...on],tab,view,f:FI.map(i=>$(i).value)}));hot?.ready?hot.ready(boot):boot(hot?.data);
+// ---- everything saved here, packed into a link that another phone can open
+const isKey=k=>/^[^_<>|"][^<>|"]{0,90}$/.test(k)&&!!CT[ccOf(k)],isId=x=>typeof x==='string'&&/^[\w-]{1,120}$/.test(x),obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.entries(x).slice(0,400):[],ids=l=>Array.isArray(l)?l.filter(isId).slice(0,200):[],pair=k=>{const[a,b]=k.split('|');return isKey(a)&&isId(b)},span=k=>/^20\d\d-\d\d-\d\d\|20\d\d-\d\d-\d\d$/.test(k);
+const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+const packAll=async()=>{const b=await pipe(new TextEncoder().encode(JSON.stringify({fav,been,pins,chk,trip,plans,extra,quotes})),CompressionStream);return SITEURL+'#all='+btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function unpackAll(t){try{const v=JSON.parse(new TextDecoder().decode(await pipe(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt()),DecompressionStream)));
+ for(const[k,l]of obj(v.fav))if(isKey(k))fav[k]=[...new Set([...(fav[k]||[]),...ids(l)])];
+ for(const[k,l]of obj(v.extra))if(CT[k]&&Array.isArray(l))extra[k]=[...new Set([...(extra[k]||[]),...l.map(x=>str(x,50)).filter(x=>x&&!/[<>|]/.test(x))])];
+ for(const[k,b]of obj(v.been)){const at=num(b?.at,1,9e15);if(pair(k)&&at&&!(been[k]?.at>=at))been[k]={at,on:num(b.on,0,9e15)??str(b.on,20),name:str(b.name,90)||k.split('|')[1],score:num(b.score,1,10),note:str(b.note,240),...(b.off?{off:b.off===true?true:1}:{})}}
+ for(const[k,p]of obj(v.pins)){const la=num(p?.la,-90,90),lo=num(p?.lo,-180,180);if(isKey(k)&&!pins[k]&&la!=null&&lo!=null)pins[k]={n:str(p.n,400)||'Your pin',la,lo}}
+ for(const[k,c]of obj(v.chk))if(pair(k)&&!chk[k])chk[k]={st:['yes','no'].includes(c?.st)?c.st:null,cost:num(c?.cost,1,1e6)};
+ for(const[k,q]of obj(v.quotes))if(span(k)&&day(q?.at)&&!(quotes[k]?.at>q.at)){const o={at:q.at,p:{},c:{}};for(const[i,l]of obj(q.p))if(isId(i)){const m=Object.fromEntries(obj(l).filter(([a,n])=>SITE[a]&&num(n,1,1e6)));if(Object.keys(m).length)o.p[i]=m}for(const[i,l]of obj(q.c))if(isId(i)&&SITE[l?.[0]]&&num(l[1],1,1e6)&&num(l[2],0,400)!=null)o.c[i]=[l[0],+l[1],+l[2]];quotes[k]=o}
+ for(const p of Array.isArray(v.plans)?v.plans.slice(0,60):[])if(isId(p?.id)&&!plans.some(x=>x.id===p.id)&&CT[p.cc||'MY']&&day(p.in)&&day(p.out)&&p.out>p.in)plans.push({id:p.id,cc:p.cc||'MY',city:str(p.city,50)||'',in:p.in,out:p.out,ad:num(p.ad,1,8)||2,rm:num(p.rm,1,4)||1,eg:!!p.eg,favs:Object.fromEntries(obj(p.favs).filter(([k])=>isKey(k)).map(([k,l])=>[k,ids(l)]))});plans.sort((a,b)=>a.id<b.id?1:-1);
+ for(const[k,x]of Object.entries({fav,extra,been,pins,chk,quotes,plans}))store.set(k,x);
+ const t2=cleanTrip(v.trip);if(t2.stops.length){if(trip.stops.length&&JSON.stringify(trip.stops)!==JSON.stringify(t2.stops))shared=t2;else{setTrip(t2,true);if(!openStop())useStop(t2.stops[0])}}
+ vw=null;note='Your saved places and trip are on this phone now.'}catch{note='That link is incomplete. Copy it again.'}draw()}
+navigator.storage?.persist?.().catch(()=>{});
+const FI=['q','lo','hi','mr','far'],boot=()=>{const lk=Object.keys(CT).find(k=>'#'+idOf(cname(k))===location.hash);if(lk&&lk!==cc)setPlace(lk,'');takeLink();go(location.hash.slice(1)||tab)};
+boot()
 }
 </script></body></html>
