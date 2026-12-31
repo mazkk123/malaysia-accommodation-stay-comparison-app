@@ -8,6 +8,8 @@ Open it at https://mazkk123.github.io/malaysia-accommodation-stay-comparison-app
 
 The whole app is `index.html`. It is a plain web page with no server or account, published by GitHub Pages from `main`. Saved prices change only when the file does; every place links to live prices for your dates. Run the browser test with `node tests/smoke.js`.
 
+The camera button finds places near a photo, using the location in the photo or where the phone is, and saves one with its picture. Nearby places come from OpenStreetMap's Nominatim, at most one request a second. Photos never leave the device. Reading a name from a photo also happens on the device, with [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) from `ocr/`, loaded only when asked for.
+
 Prices: `SEEN` in `index.html` holds each site's total for ten sample stays in 2027, read from Google Hotels. The app uses the nearest one to your dates and calls it an estimate. Sales appear only when the size, end date and property are all known.
 
 Street maps are cut down from [Overture Maps](https://overturemaps.org/) and contain data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Town lists use [GeoNames](https://www.geonames.org/) data, CC BY 4.0.
