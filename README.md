@@ -10,6 +10,8 @@ The whole app is `index.html`. It is a plain web page with no server or account,
 
 The camera button finds places near a photo, using the location in the photo or where the phone is, and saves one with its picture. Nearby places come from OpenStreetMap's Nominatim, at most one request a second. Photos never leave the device. Reading a name from a photo also happens on the device, with [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) from `ocr/`, loaded only when asked for.
 
+`sw.js` keeps a copy of the page so it opens without a signal after the first visit. A banner says when the phone is offline or the internet is not getting through, and what still works. Change the cache name in `sw.js` when a file other than `index.html` changes.
+
 Prices: `SEEN` in `index.html` holds each site's total for ten sample stays in 2027, read from Google Hotels. The app uses the nearest one to your dates and calls it an estimate. Sales appear only when the size, end date and property are all known.
 
 Street maps are cut down from [Overture Maps](https://overturemaps.org/) and contain data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Town lists use [GeoNames](https://www.geonames.org/) data, CC BY 4.0.
